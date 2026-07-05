@@ -33,6 +33,7 @@
   --shadow-lg:0 24px 70px rgba(29,29,31,.14);
   --ease:cubic-bezier(.22,1,.36,1);
   --font-display:"Sora",Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  --reveal-step:110;
   color-scheme:light;
 }
 html[data-theme="dark"]{
@@ -58,11 +59,11 @@ html[data-theme="dark"]{
 /* ---------- Base ---------- */
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;overflow-x:clip}
-@supports not (overflow: clip){html{overflow-x:hidden}}
+@supports not (overflow: clip){html,body{overflow-x:hidden}}
 body{
   margin:0;background:var(--bg);color:var(--text);
   font-family:Inter,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
-  font-size:17px;line-height:1.6;overflow-x:hidden;
+  font-size:17px;line-height:1.6;overflow-x:clip;
   -webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;
 }
 a{color:inherit;text-decoration:none}
@@ -335,7 +336,7 @@ html[data-theme="dark"] .hero{
 
 /* ---------- Journey (project process) ---------- */
 .journey-flow{display:grid;grid-template-columns:repeat(4,1fr);gap:26px;margin-top:48px}
-.journey-step{position:relative;padding:0 6px}
+.journey-step{position:relative;padding:0 6px;display:flex;flex-direction:column;height:100%}
 .journey-num{
   width:46px;height:46px;display:grid;place-items:center;border-radius:50%;
   border:1px solid var(--goldline);background:var(--panel);color:var(--gold);
@@ -353,7 +354,7 @@ html[data-theme="dark"] .hero{
 .journey-step b{display:block;margin:16px 0 8px;font-size:17px;letter-spacing:-.01em}
 .journey-step p{margin:0 0 12px;color:var(--muted);font-size:14px;line-height:1.6}
 .journey-step i{
-  font-style:normal;display:inline-block;padding:5px 11px;border-radius:999px;
+  font-style:normal;align-self:flex-start;margin-top:auto;padding:5px 11px;border-radius:999px;
   border:1px solid var(--line);background:var(--bg);color:var(--muted);
   font-size:11px;font-weight:600;
 }
@@ -897,11 +898,14 @@ html[data-theme="dark"] .mobile-menu-backdrop{background:rgba(0,0,0,.55)}
 .mobile-menu-head{display:none}
 
 /* ---------- Animation system ---------- */
+/* Scroll parallax: JS writes --parallax-y; the value composes with the pulse
+   below (and with any plain [data-parallax] element via the base rule). */
+[data-parallax]{transform:translateY(var(--parallax-y,0))}
 .network{animation:networkPulse 25s ease-in-out infinite alternate;transform-origin:center}
 @keyframes networkPulse{
-  0%{transform:scale(1) rotate(0deg) translate(0,0)}
-  50%{transform:scale(1.05) rotate(1.2deg) translate(8px,-12px)}
-  100%{transform:scale(.96) rotate(-.8deg) translate(-8px,8px)}
+  0%{transform:translateY(var(--parallax-y,0)) scale(1) rotate(0deg) translate(0,0)}
+  50%{transform:translateY(var(--parallax-y,0)) scale(1.05) rotate(1.2deg) translate(8px,-12px)}
+  100%{transform:translateY(var(--parallax-y,0)) scale(.96) rotate(-.8deg) translate(-8px,8px)}
 }
 .floating-card.chat-card{animation:floatSlow 8s ease-in-out infinite alternate}
 .floating-card.lead-card{animation:floatSlow 7s ease-in-out infinite alternate-reverse;animation-delay:1s}
@@ -945,6 +949,21 @@ html[data-theme="dark"] .mobile-menu-backdrop{background:rgba(0,0,0,.55)}
 .reveal-fade.visible,.reveal-slide-up.visible,.reveal-slide-down.visible,
 .reveal-slide-left.visible,.reveal-slide-right.visible,.reveal-scale.visible{opacity:1;transform:none}
 
+/* Phase 3 — heading shutter: kicker, headline and text settle in sequence
+   after the heading block appears. Opacity is handled by the parent reveal;
+   children only cascade on transform. Gated by :not(.visible) so the parent's
+   .visible reset keeps winning. */
+.section-heading.reveal-slide-up>*{transition:transform .6s var(--ease)}
+.section-heading.reveal-slide-up:not(.visible)>*{transform:translateY(10px)}
+.section-heading.reveal-slide-up.visible>*:nth-child(2){transition-delay:70ms}
+.section-heading.reveal-slide-up.visible>*:nth-child(3){transition-delay:140ms}
+
+/* Phase 3 — alternating depth: cards in a stagger grid enter from slightly
+   different sides with a subtle scale, so a row reads as layers rather than a
+   flat wall. :not(.visible) lets the shared reset return them to none. */
+.reveal-stagger>.reveal-slide-up:nth-child(odd):not(.visible){transform:translateY(24px) translateX(-16px) scale(.98)}
+.reveal-stagger>.reveal-slide-up:nth-child(even):not(.visible){transform:translateY(24px) translateX(16px) scale(.98)}
+
 .tilt-hover{transform-style:preserve-3d;transition:transform .25s var(--ease),box-shadow .25s ease}
 
 /* Card hover: gentle lift + shadow, soft cursor glow */
@@ -987,6 +1006,11 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .reveal,.reveal-fade,.reveal-slide-up,.reveal-slide-down,.reveal-slide-left,.reveal-slide-right,.reveal-scale{
     opacity:1!important;transform:none!important;transition:none!important;
   }
+  .section-heading.reveal-slide-up>*,
+  .section-heading.reveal-slide-up:not(.visible)>*,
+  .reveal-stagger>.reveal-slide-up:nth-child(odd):not(.visible),
+  .reveal-stagger>.reveal-slide-up:nth-child(even):not(.visible){transform:none!important;transition:none!important}
+  [data-parallax]{transform:none!important}
   .animate-draw{stroke-dashoffset:0!important}
   .btn,.feature-card,.mini-card,.outcome-card,.testimonial-card,.tilt-hover,.premium-tilt-card{transition:none}
   .hero-enter>*,.hero-enter-visual{animation:none!important}

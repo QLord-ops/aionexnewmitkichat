@@ -286,18 +286,27 @@ function animateValue(obj) {
   window.requestAnimationFrame(step);
 }
 
+// Stagger step (ms) is driven by the --reveal-step CSS variable so the
+// cadence of the "one block after another" reveal can be tuned in one place.
+const revealStep = (() => {
+  const raw = parseFloat(
+    getComputedStyle(document.documentElement).getPropertyValue('--reveal-step')
+  );
+  return Number.isFinite(raw) ? raw : 110;
+})();
+
 const observer = new IntersectionObserver(entries => {
   entries.forEach(entry => {
     if (entry.isIntersecting) {
       if (entry.target.classList.contains('reveal-stagger')) {
         const children = entry.target.querySelectorAll('.reveal-fade, .reveal-slide-up, .reveal-slide-down, .reveal-slide-left, .reveal-slide-right, .reveal-scale');
         children.forEach((child, index) => {
-          child.style.transitionDelay = `${index * 110}ms`;
+          child.style.transitionDelay = `${index * revealStep}ms`;
           child.classList.add('visible');
           if (child.classList.contains('premium-tilt-card')) {
             window.setTimeout(() => {
               child.style.transitionDelay = '0ms';
-            }, 900 + index * 110);
+            }, 900 + index * revealStep);
           }
           
           // Animate nested stats
@@ -333,7 +342,7 @@ const observer = new IntersectionObserver(entries => {
       observer.unobserve(entry.target);
     }
   });
-}, { threshold: 0.08 });
+}, { threshold: 0.08, rootMargin: '0px 0px -12% 0px' });
 
 // Observe all reveal classes
 const revealSelectors = [
@@ -880,3 +889,39 @@ window.addEventListener('scroll', () => {
     heroParallaxTicking = false;
   });
 }, { passive: true });
+
+// Generalized scroll parallax: any element with data-parallax="<speed>" drifts
+// vertically as it passes through the viewport. The offset is written to the
+// --parallax-y custom property so it composes with existing CSS animations
+// (e.g. the .network pulse). Disabled on small screens and reduced motion.
+const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
+let parallaxTicking = false;
+
+function syncParallax() {
+  if (!parallaxEls.length) return;
+  const disabled = reduceMotionQuery.matches || window.innerWidth <= 1024;
+  const viewH = window.innerHeight || document.documentElement.clientHeight;
+  parallaxEls.forEach(el => {
+    if (disabled) {
+      el.style.removeProperty('--parallax-y');
+      return;
+    }
+    const speed = parseFloat(el.dataset.parallax) || 0;
+    const rect = el.getBoundingClientRect();
+    const fromCenter = (rect.top + rect.height / 2) - viewH / 2;
+    el.style.setProperty('--parallax-y', `${(-fromCenter * speed).toFixed(1)}px`);
+  });
+}
+
+if (parallaxEls.length) {
+  window.addEventListener('scroll', () => {
+    if (parallaxTicking) return;
+    parallaxTicking = true;
+    window.requestAnimationFrame(() => {
+      syncParallax();
+      parallaxTicking = false;
+    });
+  }, { passive: true });
+  window.addEventListener('resize', syncParallax, { passive: true });
+  syncParallax();
+}
