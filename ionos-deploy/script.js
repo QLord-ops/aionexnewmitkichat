@@ -75,9 +75,30 @@ function syncLeadValidationMessages() {
   leadForm?.querySelectorAll('input').forEach(updateLeadValidationMessage);
 }
 
+const leadModalContext = leadModal?.querySelector('.lead-modal-context');
+const isEnglishPage = (document.documentElement.lang || 'de').startsWith('en');
+let currentLeadContext = '';
+
+function getLeadContext(trigger) {
+  if (!trigger || !trigger.dataset) return '';
+  if (trigger.dataset.leadContext) return trigger.dataset.leadContext;
+  const packageName = trigger.closest?.('.package-card')?.querySelector('h3')?.textContent?.trim();
+  if (packageName) return (isEnglishPage ? 'Package: ' : 'Paket: ') + packageName;
+  if (trigger.closest?.('#branchen')) {
+    const industry = document.querySelector('.industry-tabs button.active')?.textContent?.trim();
+    if (industry) return (isEnglishPage ? 'Industry solution: ' : 'Branchenlösung: ') + industry;
+  }
+  return '';
+}
+
 function openLeadModal(trigger) {
   if (!leadModal) return;
   lastModalTrigger = trigger || document.activeElement;
+  currentLeadContext = getLeadContext(trigger);
+  if (leadModalContext) {
+    leadModalContext.textContent = currentLeadContext;
+    leadModalContext.hidden = !currentLeadContext;
+  }
   leadForm?.classList.remove('submitted');
   leadForm?.classList.remove('has-error');
   syncLeadValidationMessages();
@@ -141,6 +162,7 @@ leadForm?.addEventListener('submit', async event => {
   const payload = {
     ...data,
     consent: data.consent === 'on',
+    source: currentLeadContext || (isEnglishPage ? 'Website form' : 'Website-Formular'),
   };
 
   const originalSubmitHtml = submitButton.innerHTML;
@@ -170,7 +192,7 @@ leadForm?.addEventListener('submit', async event => {
     window.setTimeout(closeLeadModal, 2600);
   } catch (error) {
     if (formSuccess) {
-      formSuccess.textContent = 'Die Anfrage konnte nicht gesendet werden. Bitte kontaktieren Sie uns direkt per E-Mail: aionex.info@gmail.com';
+      formSuccess.textContent = 'Die Anfrage konnte nicht gesendet werden. Bitte kontaktieren Sie uns direkt per E-Mail: info@aionex.studio';
     }
     leadForm.classList.add('has-error');
   } finally {
@@ -199,17 +221,11 @@ mobileMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click',
 }));
 
 function syncMobileNavOnScroll() {
-  if (!mobileNavQuery.matches) {
-    document.body.classList.remove('nav-hidden', 'nav-elevated');
-    lastNavScrollY = window.scrollY;
-    return;
-  }
-
   const currentScrollY = window.scrollY;
+  document.body.classList.toggle('nav-elevated', currentScrollY > 24);
+
   const scrollingDown = currentScrollY > lastNavScrollY + 8;
   const scrollingUp = currentScrollY < lastNavScrollY - 8;
-
-  document.body.classList.toggle('nav-elevated', currentScrollY > 24);
 
   if (currentScrollY < 72 || mobileMenu?.classList.contains('open')) {
     document.body.classList.remove('nav-hidden');
@@ -294,6 +310,7 @@ const observer = new IntersectionObserver(entries => {
             path.style.strokeDashoffset = length;
             path.getBoundingClientRect(); // trigger reflow
             path.classList.add('drawn');
+            path.style.strokeDashoffset = '0';
           });
         });
         entry.target.classList.add('visible');
@@ -310,6 +327,7 @@ const observer = new IntersectionObserver(entries => {
           path.style.strokeDashoffset = length;
           path.getBoundingClientRect(); // trigger reflow
           path.classList.add('drawn');
+          path.style.strokeDashoffset = '0';
         });
       }
       observer.unobserve(entry.target);
@@ -335,8 +353,8 @@ document.querySelectorAll('.tilt-hover, .premium-tilt-card').forEach(card => {
   let frame = 0;
   let latestEvent = null;
   const isPremiumCard = card.classList.contains('premium-tilt-card');
-  const maxTilt = isPremiumCard ? 7 : 9;
-  const lift = isPremiumCard ? -5 : 0;
+  const maxTilt = isPremiumCard ? 3.5 : 4.5;
+  const lift = isPremiumCard ? -4 : 0;
   if (isPremiumCard && card.classList.contains('visible')) {
     card.style.transitionDelay = '0ms';
   }
@@ -765,3 +783,100 @@ aiChat?.querySelector('.ai-chat-consultation')?.addEventListener('click', () => 
 });
 
 initAiChat();
+
+// Industry tabs (Für wen section)
+const industryTabs = [...document.querySelectorAll('.industry-tabs [role="tab"]')];
+const industryPanels = [...document.querySelectorAll('.industry-panel')];
+
+function activateIndustry(tab) {
+  industryTabs.forEach(t => {
+    const isActive = t === tab;
+    t.classList.toggle('active', isActive);
+    t.setAttribute('aria-selected', String(isActive));
+  });
+  industryPanels.forEach(p => {
+    const isActive = p.dataset.industry === tab.dataset.industry;
+    p.classList.toggle('active', isActive);
+    p.hidden = !isActive;
+  });
+}
+
+industryTabs.forEach((tab, index) => {
+  tab.addEventListener('click', () => activateIndustry(tab));
+  tab.addEventListener('keydown', event => {
+    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
+    event.preventDefault();
+    const offset = event.key === 'ArrowRight' ? 1 : -1;
+    const next = industryTabs[(index + offset + industryTabs.length) % industryTabs.length];
+    next.focus();
+    activateIndustry(next);
+  });
+});
+
+// Hero visual: kick counters + chart draw on load (hero has no reveal classes),
+// plus a gentle scroll parallax on desktop.
+const heroVisual = document.querySelector('.hero-visual');
+const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+window.setTimeout(() => {
+  heroVisual?.querySelectorAll('.stat-count').forEach(animateValue);
+  heroVisual?.querySelectorAll('.animate-draw').forEach(path => {
+    const length = path.getTotalLength();
+    path.style.strokeDasharray = length;
+    path.style.strokeDashoffset = length;
+    path.getBoundingClientRect();
+    path.classList.add('drawn');
+    path.style.strokeDashoffset = '0';
+  });
+}, reduceMotionQuery.matches ? 0 : 600);
+
+// Before/After slider: drag via invisible range input + one auto-sweep on reveal
+const baSlider = document.querySelector('[data-ba]');
+const baRange = baSlider?.querySelector('.ba-range');
+
+function setBaPosition(value) {
+  baSlider?.style.setProperty('--ba', `${value}%`);
+}
+
+baRange?.addEventListener('input', () => setBaPosition(baRange.value));
+
+if (baSlider && baRange) {
+  const baObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      baObserver.disconnect();
+      if (reduceMotionQuery.matches) return;
+      const start = performance.now();
+      const duration = 1800;
+      const sweep = now => {
+        const t = Math.min((now - start) / duration, 1);
+        const eased = 1 - Math.pow(1 - t, 2);
+        const value = 50 - Math.sin(eased * Math.PI * 2) * 32;
+        setBaPosition(value);
+        baRange.value = value;
+        if (t < 1) requestAnimationFrame(sweep);
+      };
+      requestAnimationFrame(sweep);
+    });
+  }, { threshold: 0.45 });
+  baObserver.observe(baSlider);
+}
+
+let heroParallaxTicking = false;
+function syncHeroParallax() {
+  if (!heroVisual) return;
+  if (reduceMotionQuery.matches || window.innerWidth <= 1024) {
+    heroVisual.style.transform = '';
+    return;
+  }
+  const y = Math.min(window.scrollY, 720);
+  heroVisual.style.transform = `translateY(${(y * 0.06).toFixed(1)}px)`;
+}
+window.addEventListener('scroll', () => {
+  if (heroParallaxTicking) return;
+  heroParallaxTicking = true;
+  window.requestAnimationFrame(() => {
+    syncHeroParallax();
+    heroParallaxTicking = false;
+  });
+}, { passive: true });

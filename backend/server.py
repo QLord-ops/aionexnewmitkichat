@@ -174,7 +174,7 @@ def format_lead_email(lead: LeadRequest) -> tuple[str, str]:
 def send_lead_email_via_resend(lead: LeadRequest):
     resend_api_key = os.getenv("RESEND_API_KEY")
     resend_from = os.getenv("RESEND_FROM_EMAIL", "AIONEX <onboarding@resend.dev>")
-    email_to = os.getenv("LEAD_TO_EMAIL", "aionex.info@gmail.com")
+    email_to = os.getenv("LEAD_TO_EMAIL", "info@aionex.studio")
     if not all([resend_api_key, resend_from, email_to]):
         raise RuntimeError("Resend is not configured")
 
@@ -200,7 +200,7 @@ def send_lead_email_via_smtp(lead: LeadRequest):
     smtp_user = os.getenv("SMTP_USER")
     smtp_password = os.getenv("SMTP_PASSWORD")
     smtp_from = os.getenv("SMTP_FROM_EMAIL") or smtp_user
-    smtp_to = os.getenv("LEAD_TO_EMAIL", "aionex.info@gmail.com")
+    smtp_to = os.getenv("LEAD_TO_EMAIL", "info@aionex.studio")
     smtp_use_ssl = os.getenv("SMTP_USE_SSL", "").lower() in {"1", "true", "yes"} or smtp_port == 465
 
     if not all([smtp_host, smtp_user, smtp_password, smtp_from, smtp_to]):
@@ -298,7 +298,7 @@ async def chat(payload: ChatRequest):
 
         try:
             stream = await client.chat.completions.create(
-                model=os.getenv("OPENAI_CHAT_MODEL", "gpt-4o-mini"),
+                model=os.getenv("OPENAI_CHAT_MODEL", "gpt-4.1-mini"),
                 messages=messages,
                 stream=True,
                 max_tokens=600,
