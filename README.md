@@ -29,3 +29,24 @@
 ```
 
 Контактные данные, ссылки на Impressum/Datenschutz и реальные логотипы компаний сейчас используются как демонстрационные и требуют замены перед публикацией.
+
+## Автоматизация WhatsApp
+
+Backend поддерживает официальный WhatsApp Business Platform / Cloud API webhook.
+Это автоматизирует сообщения, которые клиенты пишут напрямую на номер
+`+49 160 96286290` через `https://wa.me/4916096286290`.
+
+1. Подключите номер `+49 160 96286290` в Meta как WhatsApp Business Platform phone number.
+2. В `backend/.env` заполните:
+   - `WHATSAPP_ACCESS_TOKEN`
+   - `WHATSAPP_PHONE_NUMBER_ID`
+   - `WHATSAPP_VERIFY_TOKEN`
+   - `WHATSAPP_APP_SECRET` (рекомендуется для проверки подписи webhook)
+3. В настройках Meta Webhooks укажите callback URL:
+   `https://ВАШ-БЭКЕНД/api/whatsapp/webhook`
+4. В поле Verify token укажите то же значение, что в `WHATSAPP_VERIFY_TOKEN`.
+5. Подпишитесь на webhook field `messages`.
+
+После этого входящие WhatsApp-сообщения будут обрабатываться endpoint'ом
+`POST /api/whatsapp/webhook`, а ответы будут отправляться через Graph API
+`/{WHATSAPP_API_VERSION}/{WHATSAPP_PHONE_NUMBER_ID}/messages`.
