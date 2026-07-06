@@ -143,6 +143,7 @@
       <a class="logo logo-image" href="#top" aria-label="AIONEX Startseite"><img src="assets/aionex-logo.png" alt="AIONEX – Digital Systems & Automation"></a>
       <nav class="desktop-nav" aria-label="Hauptnavigation">
         <a href="#solutions">Leistungen</a>
+        <a href="#telefonassistent">Telefonassistent</a>
         <a href="#branchen">Branchen</a>
         <a href="#pakete">Pakete</a>
         <a href="#case-study">Referenzen</a>
@@ -165,7 +166,7 @@
   <div class="mobile-menu-backdrop" aria-hidden="true"></div>
   <div class="mobile-menu" aria-label="Mobile Navigation">
     <div class="mobile-menu-head"><span>Navigation</span><b>AIONEX</b></div>
-    <a href="#solutions">Leistungen</a><a href="#branchen">Branchen</a><a href="#pakete">Pakete</a><a href="#case-study">Referenzen</a><a href="#ueber">Über uns</a><a href="#faq">FAQ</a><a href="en.html" hreflang="en">English version</a>
+    <a href="#solutions">Leistungen</a><a href="#telefonassistent">Telefonassistent</a><a href="#branchen">Branchen</a><a href="#pakete">Pakete</a><a href="#case-study">Referenzen</a><a href="#ueber">Über uns</a><a href="#faq">FAQ</a><a href="en.html" hreflang="en">English version</a>
     <a class="btn btn-gold consultation-trigger" href="#contact">Kostenlose Erstberatung</a>
   </div>
 
@@ -324,6 +325,77 @@
           <div class="reveal-scale"><svg><use href="#i-bolt"/></svg><b><small>bis zu</small> +<span class="stat-count" data-target="35">0</span>%</b><span>schnellere Abläufe</span></div>
         </div>
         <p class="example-note">Richtwerte für Systeme dieser Art – Ihre konkreten Zahlen besprechen wir in der Erstberatung.</p>
+      </div>
+    </section>
+
+    <section class="section voice-assistant" id="telefonassistent">
+      <div class="network network-left" data-parallax="-0.04"></div>
+      <div class="container">
+        <div class="voice-grid">
+          <div class="voice-copy reveal-slide-left">
+            <div class="section-kicker">AI-Telefonassistent</div>
+            <h2>Ein KI-Telefonassistent, der <span>Anrufe in klare Leads verwandelt.</span></h2>
+            <p class="section-text">Wenn Ihr Team gerade nicht ans Telefon gehen kann, nimmt der Assistent den Anruf an, fragt Bedarf, Problem und Dringlichkeit ab und sendet eine strukturierte Zusammenfassung an AIONEX.</p>
+            <div class="voice-benefits">
+              <div><svg><use href="#i-phone"/></svg><span>Nimmt Anfragen rund um die Uhr entgegen</span></div>
+              <div><svg><use href="#i-target"/></svg><span>Erkennt Bedarf, Lösung und Startzeitpunkt</span></div>
+              <div><svg><use href="#i-users"/></svg><span>Übergibt qualifizierte Leads mit Score</span></div>
+            </div>
+            <div class="voice-actions">
+              <button class="btn btn-gold btn-large callbot-start" type="button" data-callbot-start>Telefonassistent testen <svg><use href="#i-arrow"/></svg></button>
+              <a class="btn btn-ghost btn-large consultation-trigger" href="#contact" data-lead-context="AI-Telefonassistent">Rückruf-Flow planen</a>
+            </div>
+          </div>
+
+          <aside class="callbot-card reveal-slide-right" id="callbot-demo" aria-label="AI-Telefonassistent Demo">
+            <div class="callbot-shell">
+              <div class="callbot-topbar">
+                <div class="callbot-agent">
+                  <span><svg><use href="#i-phone"/></svg></span>
+                  <div><b>AIONEX Voice AI</b><small data-callbot-status>Bereit für Demo-Anruf</small></div>
+                </div>
+                <div class="callbot-live"><i></i> Live Demo</div>
+              </div>
+              <div class="callbot-wave" aria-hidden="true"><span></span><span></span><span></span><span></span><span></span></div>
+              <div class="callbot-progress" aria-hidden="true"><span data-callbot-progress></span></div>
+              <div class="callbot-dialogue" data-callbot-dialogue aria-live="polite"></div>
+              <form class="callbot-form" data-callbot-form hidden>
+                <div class="callbot-form-grid">
+                  <label><span>Name</span><input name="name" type="text" autocomplete="name" required placeholder="Max Mustermann"></label>
+                  <label><span>E-Mail</span><input name="email" type="email" autocomplete="email" required placeholder="max@unternehmen.de"></label>
+                  <label><span>Telefon</span><input name="phone" type="tel" autocomplete="tel" required placeholder="+49 160 1234567"></label>
+                  <label><span>Aktuelle Website</span><input name="websiteLink" type="url" autocomplete="url" placeholder="https://ihre-firma.de"></label>
+                </div>
+                <label class="callbot-message-field"><span>Ergänzung</span><textarea name="message" rows="3" placeholder="Was sollte AIONEX vor dem Rückruf wissen?"></textarea></label>
+                <label class="callbot-consent"><input name="consent" type="checkbox" required><span>Ich bin damit einverstanden, dass Aionex meine Angaben zur Bearbeitung meiner Anfrage verwendet.</span></label>
+                <button class="btn btn-gold callbot-submit" type="submit">Lead an AIONEX senden <svg><use href="#i-arrow"/></svg></button>
+              </form>
+              <div class="callbot-result" data-callbot-result hidden></div>
+            </div>
+          </aside>
+        </div>
+
+        <div class="voice-process reveal-stagger" aria-label="So funktioniert es">
+          <article class="voice-step reveal-slide-up"><span>01</span><b>Kunde startet den AI-Assistenten</b><p>Der Anruf wird sofort angenommen, auch außerhalb der Bürozeiten.</p></article>
+          <article class="voice-step reveal-slide-up"><span>02</span><b>Der Assistent erkennt Bedarf und Problem</b><p>Er fragt Branche, Ausgangslage, Ziel und Dringlichkeit ab.</p></article>
+          <article class="voice-step reveal-slide-up"><span>03</span><b>Die Anfrage wird automatisch qualifiziert</b><p>Hot, Priority oder Cold Lead werden klar markiert.</p></article>
+          <article class="voice-step reveal-slide-up"><span>04</span><b>Aionex erhält einen klaren Lead mit Zusammenfassung</b><p>Kontaktdaten, Bedarf und nächste Schritte landen strukturiert im Postfach.</p></article>
+        </div>
+
+        <div class="voice-audience reveal-slide-up">
+          <div>
+            <div class="section-kicker">Für wen ist das geeignet?</div>
+            <h3>Für lokale Unternehmen, die keinen Anruf verlieren möchten.</h3>
+          </div>
+          <div class="voice-chips" aria-label="Geeignete Branchen">
+            <span>Bauunternehmen</span><span>Handwerker</span><span>Kosmetikstudios</span><span>Immobilienmakler</span><span>Reinigungsfirmen</span><span>Coaches &amp; Berater</span><span>Lokale Dienstleister</span>
+          </div>
+        </div>
+
+        <div class="voice-final-cta reveal-scale">
+          <p>Lassen Sie uns zeigen, wie ein AI-Assistent auch für Ihr Unternehmen arbeiten kann.</p>
+          <button class="btn btn-gold btn-large callbot-start" type="button" data-callbot-start>Demo starten <svg><use href="#i-arrow"/></svg></button>
+        </div>
       </div>
     </section>
 
@@ -678,7 +750,7 @@
       </div>
       <div class="footer-main">
         <div class="footer-brand"><a class="logo logo-image footer-logo" href="#top"><img src="assets/aionex-logo.png" alt="AIONEX – Digital Systems & Automation"></a><p>KI-Automatisierung, Websites und individuelle Software für Unternehmen, die schneller und strukturierter wachsen wollen.</p><div class="footer-contact"><a href="mailto:info@aionex.studio"><svg><use href="#i-mail"/></svg> info@aionex.studio</a><a href="tel:+491622674557"><svg><use href="#i-phone"/></svg> +49 162 2674557</a></div><div class="footer-social"><a href="https://www.instagram.com/aionex_studio/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://www.facebook.com/profile.php?id=61591053249852" target="_blank" rel="noopener noreferrer">Facebook</a></div></div>
-        <div><h4>Leistungen</h4><a href="#solutions">Websites</a><a href="#solutions">KI-Chatbots</a><a href="#solutions">CRM & Automatisierung</a><a href="#pakete">Pakete</a></div>
+        <div><h4>Leistungen</h4><a href="#solutions">Websites</a><a href="#solutions">KI-Chatbots</a><a href="#telefonassistent">AI-Telefonassistent</a><a href="#solutions">CRM & Automatisierung</a><a href="#pakete">Pakete</a></div>
         <div><h4>Unternehmen</h4><a href="#ueber">Über AIONEX</a><a href="#case-study">Referenzen</a><a href="#faq">FAQ</a><a href="#contact">Kontakt</a></div>
         <div><h4>Rechtliches</h4><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="cookies.html">Cookie-Richtlinie</a><button class="footer-cookie-link cookie-settings-trigger" type="button">Cookie-Einstellungen</button><span class="status">● Systeme operational</span></div>
       </div>

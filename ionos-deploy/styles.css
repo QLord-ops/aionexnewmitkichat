@@ -393,6 +393,169 @@ html[data-theme="dark"] .icon-pain{background:rgba(224,140,114,.12)}
 html[data-theme="dark"] .system-addon .gain{background:rgba(76,199,106,.12)}
 .system-metrics{margin-top:40px}
 
+/* ---------- AI phone assistant demo ---------- */
+.voice-assistant{
+  overflow:hidden;
+  background:
+    radial-gradient(900px 420px at 18% 18%,rgba(224,165,47,.08),transparent 68%),
+    linear-gradient(180deg,var(--bg),var(--bg-soft) 42%,var(--bg));
+}
+html[data-theme="dark"] .voice-assistant{
+  background:
+    radial-gradient(900px 420px at 18% 18%,rgba(224,165,47,.09),transparent 68%),
+    linear-gradient(180deg,var(--bg),var(--bg-soft) 42%,var(--bg));
+}
+.voice-grid{display:grid;grid-template-columns:.92fr 1.08fr;gap:56px;align-items:center}
+.voice-copy{max-width:560px}
+.voice-benefits{display:grid;gap:12px;margin:28px 0}
+.voice-benefits div{
+  display:flex;align-items:center;gap:12px;padding:12px 14px;
+  border:1px solid var(--line);border-radius:16px;background:color-mix(in srgb,var(--panel) 74%,transparent);
+  box-shadow:var(--shadow-sm);
+}
+.voice-benefits svg{width:22px;height:22px;flex:0 0 22px;fill:none;stroke:var(--gold);stroke-width:1.7}
+.voice-benefits span{font-size:14px;font-weight:600;line-height:1.35}
+.voice-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.callbot-card{
+  border:1px solid var(--line);border-radius:28px;background:var(--panel);
+  box-shadow:var(--shadow-lg);overflow:hidden;min-width:0;
+}
+.callbot-shell{
+  position:relative;padding:22px;min-height:580px;
+  background:
+    linear-gradient(180deg,rgba(224,165,47,.08),transparent 34%),
+    var(--panel);
+}
+.callbot-shell::before{
+  content:"";position:absolute;inset:16px;border:1px solid var(--line);
+  border-radius:22px;pointer-events:none;
+}
+.callbot-shell>*{position:relative;z-index:2}
+.callbot-topbar{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:20px}
+.callbot-agent{display:flex;align-items:center;gap:12px;min-width:0}
+.callbot-agent>span{
+  width:48px;height:48px;display:grid;place-items:center;border:1px solid var(--goldline);
+  border-radius:50%;background:linear-gradient(180deg,#efc35e,var(--gold-strong));color:#141414;
+}
+.callbot-agent svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8}
+.callbot-agent b{display:block;font-size:15px;letter-spacing:-.01em}
+.callbot-agent small{display:block;color:var(--muted);font-size:11px;font-weight:600;margin-top:2px}
+.callbot-live{
+  display:inline-flex;align-items:center;gap:7px;flex:0 0 auto;padding:7px 11px;
+  border:1px solid var(--line);border-radius:999px;background:var(--bg);color:var(--green);
+  font-size:11px;font-weight:700;
+}
+.callbot-live i{width:7px;height:7px;border-radius:50%;background:var(--green);box-shadow:0 0 0 5px rgba(31,138,59,.1)}
+.callbot-wave{
+  height:74px;display:flex;align-items:center;justify-content:center;gap:7px;
+  margin:2px 0 20px;padding:16px;border:1px solid var(--line);border-radius:18px;background:var(--bg-soft);
+}
+.callbot-wave span{
+  width:7px;height:20px;border-radius:999px;background:linear-gradient(180deg,#efc35e,var(--gold-strong));
+  animation:voiceWave 1.2s ease-in-out infinite;
+}
+.callbot-wave span:nth-child(2){height:38px;animation-delay:.1s}
+.callbot-wave span:nth-child(3){height:52px;animation-delay:.2s}
+.callbot-wave span:nth-child(4){height:34px;animation-delay:.3s}
+.callbot-wave span:nth-child(5){height:24px;animation-delay:.4s}
+@keyframes voiceWave{0%,100%{transform:scaleY(.65);opacity:.55}50%{transform:scaleY(1);opacity:1}}
+.callbot-progress{height:7px;border-radius:999px;background:var(--bg-soft);overflow:hidden;margin-bottom:20px}
+.callbot-progress span{
+  display:block;width:0;height:100%;border-radius:inherit;
+  background:linear-gradient(90deg,var(--gold),var(--gold-strong));
+  transition:width .32s var(--ease);
+}
+.callbot-dialogue{display:grid;gap:15px}
+.callbot-meta{
+  display:flex;align-items:center;justify-content:space-between;gap:12px;
+  color:var(--muted);font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.1em;
+}
+.callbot-meta span:last-child{color:var(--gold)}
+.callbot-question{
+  padding:20px;border:1px solid var(--line);border-radius:18px;background:var(--bg);
+}
+.callbot-question h3{margin:0 0 9px;font-size:22px;line-height:1.22}
+.callbot-question p{margin:0;color:var(--muted);font-size:14px;line-height:1.55}
+.callbot-options{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.callbot-option{
+  min-height:54px;padding:12px 13px;border:1px solid var(--line);border-radius:14px;
+  background:var(--panel);color:var(--text);text-align:left;font-size:13px;font-weight:700;
+  cursor:pointer;transition:transform .2s var(--ease),border-color .2s,box-shadow .2s,background .2s;
+}
+.callbot-option:hover,.callbot-option:focus-visible{
+  transform:translateY(-2px);border-color:var(--goldline);box-shadow:var(--shadow-sm);
+}
+.callbot-history{
+  display:flex;flex-wrap:wrap;gap:8px;padding-top:4px;
+}
+.callbot-history span{
+  display:inline-flex;align-items:center;max-width:100%;padding:6px 10px;border:1px solid var(--line);
+  border-radius:999px;background:var(--panel);color:var(--muted);font-size:11px;font-weight:600;
+}
+.callbot-form{display:grid;gap:14px}
+.callbot-form[hidden],.callbot-result[hidden]{display:none!important}
+.callbot-form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.callbot-form label{display:flex;flex-direction:column;gap:7px}
+.callbot-form label>span{font-size:12px;font-weight:700;color:var(--text)}
+.callbot-form input,.callbot-form textarea{
+  width:100%;border:1px solid var(--line);border-radius:12px;background:var(--bg);
+  color:var(--text);outline:none;font-size:14px;transition:border-color .2s,box-shadow .2s;
+}
+.callbot-form input{height:48px;padding:0 13px}
+.callbot-form textarea{min-height:86px;resize:vertical;padding:12px 13px;font-family:inherit;line-height:1.5}
+.callbot-form input:focus,.callbot-form textarea:focus{border-color:var(--gold-strong);box-shadow:0 0 0 3px rgba(224,165,47,.15)}
+.callbot-form input::placeholder,.callbot-form textarea::placeholder{color:var(--muted);opacity:.7}
+.callbot-consent{flex-direction:row!important;align-items:flex-start!important;gap:10px!important;margin:2px 0}
+.callbot-consent input{width:auto!important;height:auto!important;margin-top:4px;accent-color:var(--gold-strong);flex:0 0 auto}
+.callbot-consent span{color:var(--muted)!important;font-weight:500!important;font-size:12.5px!important;line-height:1.45}
+.callbot-submit{width:100%;margin-top:2px}
+.callbot-result{
+  padding:20px;border:1px solid var(--goldline);border-radius:18px;
+  background:linear-gradient(180deg,rgba(224,165,47,.1),var(--panel));
+}
+.callbot-result h3{margin:0 0 10px;font-size:22px}
+.callbot-result p{margin:0;color:var(--muted);font-size:14px;line-height:1.6}
+.callbot-summary{display:grid;gap:9px;margin:16px 0;padding:14px;border:1px solid var(--line);border-radius:14px;background:var(--bg)}
+.callbot-summary div{display:flex;justify-content:space-between;gap:16px;font-size:12px;border-bottom:1px solid var(--line);padding-bottom:8px}
+.callbot-summary div:last-child{border-bottom:0;padding-bottom:0}
+.callbot-summary span:first-child{color:var(--muted)}
+.callbot-summary span:last-child{font-weight:700;text-align:right}
+.callbot-score{
+  display:inline-flex;align-items:center;gap:8px;margin-top:12px;padding:7px 11px;border-radius:999px;
+  background:rgba(31,138,59,.1);color:var(--green);font-size:12px;font-weight:800;
+}
+.callbot-score::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.callbot-result.error{border-color:rgba(206,55,55,.35);background:rgba(206,55,55,.07)}
+.callbot-result.error .callbot-score{background:rgba(206,55,55,.1);color:#b32e2e}
+html[data-theme="dark"] .callbot-result.error .callbot-score{color:#e98b8b}
+.voice-process{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.voice-step{
+  padding:22px;border:1px solid var(--line);border-radius:18px;background:var(--panel);box-shadow:var(--shadow-sm);
+}
+.voice-step span{
+  display:inline-grid;place-items:center;width:38px;height:38px;margin-bottom:16px;border:1px solid var(--goldline);
+  border-radius:50%;color:var(--gold);font-family:var(--font-display);font-size:12px;font-weight:800;
+}
+.voice-step b{display:block;font-size:15px;line-height:1.35}
+.voice-step p{margin:8px 0 0;color:var(--muted);font-size:13px;line-height:1.55}
+.voice-audience{
+  display:grid;grid-template-columns:.82fr 1.18fr;gap:28px;align-items:center;
+  margin-top:30px;padding:28px;border:1px solid var(--line);border-radius:22px;background:var(--panel);box-shadow:var(--shadow-sm);
+}
+.voice-audience .section-kicker{margin-bottom:10px}
+.voice-audience h3{margin:0;font-size:24px;line-height:1.25}
+.voice-chips{display:flex;flex-wrap:wrap;gap:9px;justify-content:flex-end}
+.voice-chips span{
+  padding:8px 12px;border:1px solid var(--line);border-radius:999px;background:var(--bg);
+  color:var(--muted);font-size:12px;font-weight:700;
+}
+.voice-final-cta{
+  display:flex;align-items:center;justify-content:space-between;gap:22px;
+  margin-top:28px;padding:26px 30px;border:1px solid var(--goldline);border-radius:22px;
+  background:linear-gradient(115deg,rgba(224,165,47,.1),var(--panel) 58%);box-shadow:var(--shadow-md);
+}
+.voice-final-cta p{margin:0;font-family:var(--font-display);font-size:24px;font-weight:700;line-height:1.25;letter-spacing:-.02em;max-width:760px}
+
 /* ---------- Industries (Für wen) ---------- */
 .industry-tabs{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:38px 0 28px}
 .industry-tabs button{
@@ -934,35 +1097,38 @@ html[data-theme="dark"] .mobile-menu-backdrop{background:rgba(0,0,0,.55)}
 .hero h1 span{animation:goldShimmer 1.6s ease .9s both}
 .visible h2 span{animation:goldShimmer 1.4s ease .45s both}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.visible{opacity:1;transform:none}
-.reveal-fade,.reveal-slide-up,.reveal-slide-down,.reveal-slide-left,.reveal-slide-right,.reveal-scale{
+/* Reveal initial (hidden) state is gated on html.js so the content stays
+   visible by default when JS is off or fails; the observer only enhances an
+   already-visible page. Without .js these rules never apply. */
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.js .reveal.visible{opacity:1;transform:none}
+html.js .reveal-fade,html.js .reveal-slide-up,html.js .reveal-slide-down,html.js .reveal-slide-left,html.js .reveal-slide-right,html.js .reveal-scale{
   opacity:0;will-change:transform,opacity;
   transition:opacity .8s var(--ease),transform .8s var(--ease);
 }
-.reveal-fade{transform:none}
-.reveal-slide-up{transform:translateY(26px)}
-.reveal-slide-down{transform:translateY(-26px)}
-.reveal-slide-left{transform:translateX(-30px)}
-.reveal-slide-right{transform:translateX(30px)}
-.reveal-scale{transform:scale(.96)}
-.reveal-fade.visible,.reveal-slide-up.visible,.reveal-slide-down.visible,
-.reveal-slide-left.visible,.reveal-slide-right.visible,.reveal-scale.visible{opacity:1;transform:none}
+html.js .reveal-fade{transform:none}
+html.js .reveal-slide-up{transform:translateY(26px)}
+html.js .reveal-slide-down{transform:translateY(-26px)}
+html.js .reveal-slide-left{transform:translateX(-30px)}
+html.js .reveal-slide-right{transform:translateX(30px)}
+html.js .reveal-scale{transform:scale(.96)}
+html.js .reveal-fade.visible,html.js .reveal-slide-up.visible,html.js .reveal-slide-down.visible,
+html.js .reveal-slide-left.visible,html.js .reveal-slide-right.visible,html.js .reveal-scale.visible{opacity:1;transform:none}
 
 /* Phase 3 — heading shutter: kicker, headline and text settle in sequence
    after the heading block appears. Opacity is handled by the parent reveal;
    children only cascade on transform. Gated by :not(.visible) so the parent's
    .visible reset keeps winning. */
 .section-heading.reveal-slide-up>*{transition:transform .6s var(--ease)}
-.section-heading.reveal-slide-up:not(.visible)>*{transform:translateY(10px)}
+html.js .section-heading.reveal-slide-up:not(.visible)>*{transform:translateY(10px)}
 .section-heading.reveal-slide-up.visible>*:nth-child(2){transition-delay:70ms}
 .section-heading.reveal-slide-up.visible>*:nth-child(3){transition-delay:140ms}
 
 /* Phase 3 — alternating depth: cards in a stagger grid enter from slightly
    different sides with a subtle scale, so a row reads as layers rather than a
    flat wall. :not(.visible) lets the shared reset return them to none. */
-.reveal-stagger>.reveal-slide-up:nth-child(odd):not(.visible){transform:translateY(24px) translateX(-16px) scale(.98)}
-.reveal-stagger>.reveal-slide-up:nth-child(even):not(.visible){transform:translateY(24px) translateX(16px) scale(.98)}
+html.js .reveal-stagger>.reveal-slide-up:nth-child(odd):not(.visible){transform:translateY(24px) translateX(-16px) scale(.98)}
+html.js .reveal-stagger>.reveal-slide-up:nth-child(even):not(.visible){transform:translateY(24px) translateX(16px) scale(.98)}
 
 .tilt-hover{transform-style:preserve-3d;transition:transform .25s var(--ease),box-shadow .25s ease}
 
@@ -1002,7 +1168,7 @@ html[data-theme="dark"] .premium-tilt-card::after{
 
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .network,.floating-card.chat-card,.floating-card.lead-card,.ai-chat-launch:before{animation:none!important}
+  .network,.floating-card.chat-card,.floating-card.lead-card,.ai-chat-launch:before,.callbot-wave span{animation:none!important}
   .reveal,.reveal-fade,.reveal-slide-up,.reveal-slide-down,.reveal-slide-left,.reveal-slide-right,.reveal-scale{
     opacity:1!important;transform:none!important;transition:none!important;
   }
@@ -1032,7 +1198,8 @@ html[data-theme="dark"] .premium-tilt-card::after{
 @media(max-width:1200px){
   .container{width:min(100% - 40px,1100px)}
   .logo-image{width:160px}
-  .desktop-nav{gap:22px}
+  .desktop-nav{gap:16px;font-size:13px}
+  .desktop-only.btn{padding-inline:18px;font-size:14px}
   .hero-grid{grid-template-columns:1fr 1fr;gap:28px}
   .dashboard{width:84%;height:440px}
   .site-mock{width:86%}
@@ -1040,6 +1207,7 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .service-grid,.why-grid{gap:16px}
   .feature-card{padding:24px}
   .framed{padding:40px}
+  .voice-grid{gap:36px}
 }
 
 @media(max-width:1024px){
@@ -1057,6 +1225,9 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .solutions-grid{grid-template-columns:1fr;gap:40px}
   .system-flow{grid-template-columns:1fr;gap:22px}
   .system-connector{display:none}
+  .voice-grid{grid-template-columns:1fr;gap:34px}
+  .voice-copy{max-width:760px}
+  .callbot-card{max-width:760px;width:100%;margin-inline:auto}
   .problem-grid{gap:16px}
   .package-grid{grid-template-columns:1fr;max-width:560px;margin-inline:auto}
   .package-tagline{min-height:0}
@@ -1068,6 +1239,9 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .process-step:not(:last-child):after{right:-8px;width:14px}
   .service-grid,.why-grid{grid-template-columns:repeat(2,1fr)}
   .journey-flow{grid-template-columns:1fr 1fr;gap:30px 22px}
+  .voice-process{grid-template-columns:1fr 1fr}
+  .voice-audience{grid-template-columns:1fr;align-items:flex-start}
+  .voice-chips{justify-content:flex-start}
   .journey-step:nth-child(2)::after{display:none}
   .case-grid{grid-template-columns:1fr}
   .faq-grid{grid-template-columns:1fr;gap:40px}
@@ -1154,6 +1328,9 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .industry-tabs button{padding:10px 14px;font-size:13px}
   .wide-metrics,.case-stats{grid-template-columns:1fr 1fr}
   .wide-metrics div{border:0;padding:12px}
+  .callbot-options{grid-template-columns:1fr}
+  .voice-final-cta{align-items:flex-start;flex-direction:column}
+  .voice-final-cta .btn{width:100%}
   .footer-cta{align-items:flex-start;flex-direction:column}
   .footer-cta .btn{width:100%}
 }
@@ -1203,6 +1380,17 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .process-metrics{grid-template-columns:1fr}
   .process-metrics div{border-right:0;border-bottom:1px solid var(--line);padding:12px}
   .process-metrics div:last-child{border:0}
+  .callbot-shell{min-height:auto;padding:18px}
+  .callbot-shell::before{inset:10px;border-radius:18px}
+  .callbot-topbar{align-items:flex-start;flex-direction:column}
+  .callbot-live{align-self:flex-start}
+  .callbot-wave{height:62px}
+  .callbot-question{padding:17px}
+  .callbot-question h3{font-size:20px}
+  .callbot-form-grid{grid-template-columns:1fr}
+  .voice-process{grid-template-columns:1fr}
+  .voice-audience{padding:22px 18px}
+  .voice-audience h3,.voice-final-cta p{font-size:21px}
   .framed{padding:28px 18px}
   .wide-metrics,.case-stats,.result-row{grid-template-columns:1fr}
   .result-row div{border:0;padding:10px}
@@ -1254,6 +1442,15 @@ html[data-theme="dark"] .premium-tilt-card::after{
   .consultant{display:none}
   .framed{padding:24px 14px}
   .feature-card,.outcome-card,.mini-card,.case-copy,.contact-card{padding:20px}
+  .voice-actions{display:grid;grid-template-columns:1fr}
+  .voice-actions .btn{width:100%}
+  .callbot-card{border-radius:22px}
+  .callbot-shell{padding:15px}
+  .callbot-agent>span{width:42px;height:42px}
+  .callbot-form input{height:46px}
+  .callbot-summary div{flex-direction:column;gap:3px}
+  .callbot-summary span:last-child{text-align:left}
+  .voice-final-cta{padding:22px 18px}
   .capabilities-bar{grid-template-columns:1fr}
   .footer-cta h2{font-size:25px}
   .footer-logo{width:170px}

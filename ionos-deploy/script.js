@@ -406,6 +406,334 @@ document.querySelectorAll('.tilt-hover, .premium-tilt-card').forEach(card => {
 });
 
 
+// AI phone assistant demo: qualifies a lead before handing it to AIONEX.
+const callbotDemo = document.querySelector('#callbot-demo');
+const callbotDialogue = callbotDemo?.querySelector('[data-callbot-dialogue]');
+const callbotForm = callbotDemo?.querySelector('[data-callbot-form]');
+const callbotProgress = callbotDemo?.querySelector('[data-callbot-progress]');
+const callbotStatus = callbotDemo?.querySelector('[data-callbot-status]');
+const callbotResult = callbotDemo?.querySelector('[data-callbot-result]');
+const CALLBOT_STORAGE = 'aionex-callbot-leads';
+const callbotQuestions = [
+  {
+    key: 'companyType',
+    title: 'Welche Art von Unternehmen ruft gerade an?',
+    prompt: 'Der Assistent startet mit der Branche, damit Bedarf und Sprache direkt passen.',
+    options: [
+      'Bauunternehmen',
+      'Handwerksbetrieb',
+      'Kosmetikstudio',
+      'Immobilienmakler',
+      'Reinigungsfirma',
+      'Coach oder Beratung',
+      'Lokaler Dienstleister',
+    ],
+  },
+  {
+    key: 'currentWebsite',
+    title: 'Gibt es bereits eine Website?',
+    prompt: 'So erkennt AIONEX, ob ein Neubau, Redesign oder ein zusätzlicher Assistent sinnvoll ist.',
+    options: [
+      'Ja, aber sie bringt zu wenige Anfragen',
+      'Ja, sie ist veraltet',
+      'Ja, sie funktioniert gut',
+      'Nein, wir brauchen eine neue Website',
+    ],
+  },
+  {
+    key: 'problem',
+    title: 'Was ist aktuell das größte Problem?',
+    prompt: 'Der Assistent qualifiziert nicht nur Interesse, sondern den geschäftlichen Schmerz.',
+    options: [
+      'Zu viele verpasste Anrufe',
+      'Antworten dauern zu lange',
+      'Zu wenig qualifizierte Anfragen',
+      'Manuelle Terminabstimmung',
+      'Keine strukturierte Lead-Übersicht',
+    ],
+  },
+  {
+    key: 'interestedSolution',
+    title: 'Welche Lösung klingt am passendsten?',
+    prompt: 'Bei AI-Telefon und AI-Chatbot wird der Lead für AIONEX besonders markiert.',
+    options: [
+      'AI-Telefonassistent',
+      'AI-Chatbot',
+      'Website oder Redesign',
+      'CRM & Automatisierung',
+      'Komplettsystem',
+    ],
+  },
+  {
+    key: 'timeline',
+    title: 'Wann soll die Lösung starten?',
+    prompt: 'Dringlichkeit ist ein klares Signal für die Priorisierung.',
+    options: [
+      'Sofort oder in den nächsten 2 Wochen',
+      'In 1 bis 2 Monaten',
+      'Dieses Quartal',
+      'Nur erste Orientierung',
+    ],
+  },
+  {
+    key: 'budget',
+    title: 'Ist ein Budget grundsätzlich eingeplant?',
+    prompt: 'Der Assistent nennt keine Preise, sammelt aber den Rahmen für die Einschätzung.',
+    options: [
+      'Budget ist eingeplant',
+      'Budget wird gerade geklärt',
+      'Noch kein Budget',
+      'Erst Angebot einschätzen lassen',
+    ],
+  },
+];
+const callbotState = { step: 0, answers: {} };
+
+function createCallbotNode(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) element.className = className;
+  if (text) element.textContent = text;
+  return element;
+}
+
+function setCallbotProgress(percent) {
+  if (callbotProgress) callbotProgress.style.width = `${Math.max(0, Math.min(100, percent))}%`;
+}
+
+function getCallbotScore(answers) {
+  const urgent = /sofort|nächsten 2 wochen|dieses quartal/i.test(answers.timeline || '');
+  const hasBudget = /budget ist eingeplant|budget wird gerade geklärt/i.test(answers.budget || '');
+  const hasWebsite = /^ja/i.test(answers.currentWebsite || '');
+  const prioritySolution = /ai-telefon|ai-chatbot|automatisierung|komplettsystem/i.test(answers.interestedSolution || '');
+  const hasBusiness = Boolean((answers.companyType || '').trim());
+
+  if (urgent && hasBudget && hasWebsite) return 'hot';
+  if (prioritySolution && hasBusiness) return 'priority';
+  return 'cold';
+}
+
+function getCallbotScoreLabel(score) {
+  if (score === 'hot') return 'Hot Lead';
+  if (score === 'priority') return 'Priority Lead';
+  return 'Cold Lead';
+}
+
+function renderCallbotHistory() {
+  const entries = Object.values(callbotState.answers).filter(Boolean);
+  if (!entries.length) return null;
+  const history = createCallbotNode('div', 'callbot-history');
+  entries.slice(-4).forEach(answer => {
+    history.appendChild(createCallbotNode('span', '', answer));
+  });
+  return history;
+}
+
+function renderCallbotQuestion() {
+  if (!callbotDialogue || !callbotForm || !callbotResult) return;
+  callbotForm.hidden = true;
+  callbotResult.hidden = true;
+  callbotResult.className = 'callbot-result';
+  callbotDialogue.hidden = false;
+
+  const question = callbotQuestions[callbotState.step];
+  if (!question) {
+    renderCallbotContactStep();
+    return;
+  }
+
+  callbotDialogue.replaceChildren();
+  if (callbotStatus) callbotStatus.textContent = 'Demo-Anruf läuft';
+  setCallbotProgress(((callbotState.step + 1) / (callbotQuestions.length + 1)) * 100);
+
+  const meta = createCallbotNode('div', 'callbot-meta');
+  meta.appendChild(createCallbotNode('span', '', `Schritt ${callbotState.step + 1} von ${callbotQuestions.length + 1}`));
+  meta.appendChild(createCallbotNode('span', '', 'Qualifizierung'));
+
+  const questionBox = createCallbotNode('div', 'callbot-question');
+  questionBox.appendChild(createCallbotNode('h3', '', question.title));
+  questionBox.appendChild(createCallbotNode('p', '', question.prompt));
+
+  const options = createCallbotNode('div', 'callbot-options');
+  question.options.forEach(optionText => {
+    const option = createCallbotNode('button', 'callbot-option', optionText);
+    option.type = 'button';
+    option.addEventListener('click', () => {
+      callbotState.answers[question.key] = optionText;
+      callbotState.step += 1;
+      renderCallbotQuestion();
+    });
+    options.appendChild(option);
+  });
+
+  const history = renderCallbotHistory();
+  callbotDialogue.append(meta, questionBox, options);
+  if (history) callbotDialogue.appendChild(history);
+}
+
+function renderCallbotContactStep() {
+  if (!callbotDialogue || !callbotForm || !callbotResult) return;
+  callbotDialogue.replaceChildren();
+  callbotForm.hidden = false;
+  callbotResult.hidden = true;
+  callbotResult.className = 'callbot-result';
+  if (callbotStatus) callbotStatus.textContent = 'Kontakt wird aufgenommen';
+  setCallbotProgress(92);
+
+  const score = getCallbotScore(callbotState.answers);
+  const meta = createCallbotNode('div', 'callbot-meta');
+  meta.appendChild(createCallbotNode('span', '', `Schritt ${callbotQuestions.length + 1} von ${callbotQuestions.length + 1}`));
+  meta.appendChild(createCallbotNode('span', '', getCallbotScoreLabel(score)));
+
+  const questionBox = createCallbotNode('div', 'callbot-question');
+  questionBox.appendChild(createCallbotNode('h3', '', 'Fast fertig. Wohin soll AIONEX sich melden?'));
+  questionBox.appendChild(createCallbotNode('p', '', 'Der Assistent hat den Bedarf erkannt. Jetzt werden Kontaktdaten und Einwilligung für die Bearbeitung erfasst.'));
+
+  const history = renderCallbotHistory();
+  callbotDialogue.append(meta, questionBox);
+  if (history) callbotDialogue.appendChild(history);
+  window.setTimeout(() => callbotForm.querySelector('input')?.focus(), 80);
+}
+
+function buildCallbotSummary(payload) {
+  return [
+    `Branche: ${payload.companyType}`,
+    `Website: ${payload.currentWebsite}`,
+    `Problem: ${payload.problem}`,
+    `Lösung: ${payload.interestedSolution}`,
+    `Start: ${payload.timeline}`,
+    `Budget: ${payload.budget}`,
+    `Lead Score: ${getCallbotScoreLabel(payload.leadScore)}`,
+    payload.websiteLink ? `Website-Link: ${payload.websiteLink}` : '',
+    payload.message ? `Notiz: ${payload.message}` : '',
+  ].filter(Boolean).join('\n');
+}
+
+function saveCallbotLead(payload) {
+  try {
+    const leads = JSON.parse(localStorage.getItem(CALLBOT_STORAGE) || '[]');
+    leads.push(payload);
+    localStorage.setItem(CALLBOT_STORAGE, JSON.stringify(leads.slice(-50)));
+  } catch (error) {
+    console.warn('Callbot local lead storage failed', error);
+  }
+}
+
+function buildCallbotPayload(formData) {
+  const createdAt = new Date().toISOString();
+  const answers = { ...callbotState.answers };
+  const payload = {
+    name: String(formData.get('name') || '').trim(),
+    email: String(formData.get('email') || '').trim(),
+    phone: String(formData.get('phone') || '').trim(),
+    companyType: answers.companyType || '',
+    currentWebsite: answers.currentWebsite || '',
+    problem: answers.problem || '',
+    interestedSolution: answers.interestedSolution || '',
+    timeline: answers.timeline || '',
+    budget: answers.budget || '',
+    websiteLink: String(formData.get('websiteLink') || '').trim(),
+    message: String(formData.get('message') || '').trim(),
+    leadScore: getCallbotScore(answers),
+    consent: formData.get('consent') === 'on',
+    createdAt,
+  };
+  payload.message = [payload.message, buildCallbotSummary(payload)].filter(Boolean).join('\n\n');
+  return payload;
+}
+
+function appendCallbotSummaryRow(container, label, value) {
+  const row = createCallbotNode('div');
+  row.appendChild(createCallbotNode('span', '', label));
+  row.appendChild(createCallbotNode('span', '', value || '-'));
+  container.appendChild(row);
+}
+
+function renderCallbotResult(payload, hasError = false) {
+  if (!callbotDialogue || !callbotForm || !callbotResult) return;
+  callbotDialogue.hidden = true;
+  callbotForm.hidden = true;
+  callbotResult.hidden = false;
+  callbotResult.className = hasError ? 'callbot-result error' : 'callbot-result';
+  callbotResult.replaceChildren();
+  setCallbotProgress(100);
+  if (callbotStatus) callbotStatus.textContent = hasError ? 'Lokal gesichert' : 'Lead gesendet';
+
+  const title = hasError ? 'Lead lokal gesichert' : 'Lead wurde vorbereitet';
+  const text = hasError
+    ? 'Die Demo hat Ihre Angaben lokal gespeichert. Bitte kontaktieren Sie AIONEX zusätzlich per E-Mail, falls keine Rückmeldung kommt.'
+    : 'Vielen Dank. Ihre Anfrage wurde gesendet und kann jetzt mit einer passenden Empfehlung beantwortet werden.';
+  callbotResult.appendChild(createCallbotNode('h3', '', title));
+  callbotResult.appendChild(createCallbotNode('p', '', text));
+
+  const summary = createCallbotNode('div', 'callbot-summary');
+  appendCallbotSummaryRow(summary, 'Branche', payload.companyType);
+  appendCallbotSummaryRow(summary, 'Problem', payload.problem);
+  appendCallbotSummaryRow(summary, 'Lösung', payload.interestedSolution);
+  appendCallbotSummaryRow(summary, 'Start', payload.timeline);
+  callbotResult.appendChild(summary);
+  callbotResult.appendChild(createCallbotNode('span', 'callbot-score', getCallbotScoreLabel(payload.leadScore)));
+
+  const restart = createCallbotNode('button', 'btn btn-ghost', 'Demo neu starten');
+  restart.type = 'button';
+  restart.style.marginTop = '16px';
+  restart.addEventListener('click', resetCallbotDemo);
+  callbotResult.appendChild(restart);
+}
+
+async function submitCallbotLead(payload) {
+  const response = await fetch(`${AIONEX_API_BASE}/api/assistant-lead`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify(payload),
+  });
+  if (!response.ok) throw new Error(`HTTP ${response.status}`);
+  return response.json();
+}
+
+function resetCallbotDemo() {
+  callbotState.step = 0;
+  callbotState.answers = {};
+  callbotForm?.reset();
+  renderCallbotQuestion();
+  window.setTimeout(() => callbotDemo?.querySelector('.callbot-option')?.focus(), 140);
+}
+
+document.querySelectorAll('[data-callbot-start]').forEach(button => {
+  button.addEventListener('click', () => {
+    resetCallbotDemo();
+    callbotDemo?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  });
+});
+
+callbotForm?.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (!callbotForm.reportValidity()) return;
+  const submitButton = callbotForm.querySelector('[type="submit"]');
+  const originalSubmitHtml = submitButton?.innerHTML;
+  const payload = buildCallbotPayload(new FormData(callbotForm));
+  saveCallbotLead(payload);
+
+  if (submitButton) {
+    submitButton.disabled = true;
+    submitButton.textContent = 'Lead wird gesendet...';
+  }
+
+  try {
+    await submitCallbotLead(payload);
+    renderCallbotResult(payload);
+  } catch (error) {
+    console.warn('Callbot lead email failed', error);
+    renderCallbotResult(payload, true);
+  } finally {
+    if (submitButton) {
+      submitButton.disabled = false;
+      submitButton.innerHTML = originalSubmitHtml;
+    }
+  }
+});
+
+renderCallbotQuestion();
+
 // AIONEX AI chat — adapted from the Corex ChatWidget API contract.
 const aiChat = document.querySelector('#ai-chat');
 const aiChatLaunch = aiChat?.querySelector('.ai-chat-launch');
@@ -596,7 +924,7 @@ function containsAiPriceInfo(text) {
 function getAiConsultationReply() {
   return isAiEnglish()
     ? 'Pricing depends on your individual project scope, so we discuss that in a free consultation. Click "Book a free consultation" below, or share your name, email and phone number and the AIONEX team will get back to you within 24 hours.'
-    : 'Preise hängen vom individuellen Projektumfang ab und besprechen wir am besten in einer kostenlosen Erstberatung. Klicken Sie unten auf „Kostenlos beraten lassen“ oder nennen Sie mir Name, E-Mail und Telefon – das AIONEX Team meldet sich innerhalb von 24 Stunden.';
+    : 'Die genaue Einschätzung hängt vom Umfang ab. Nach den ersten Informationen kann das Aionex-Team Ihnen ein konkretes Angebot vorbereiten.';
 }
 
 function sanitizeAssistantReply(content, userQuestion) {

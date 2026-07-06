@@ -10,9 +10,9 @@
 
 - `index.html` — разметка сайта
 - `styles.css` — дизайн и адаптив
-- `script.js` — мобильное меню, FAQ и анимации
+- `script.js` — мобильное меню, FAQ, анимации и сайт-демо ассистентов
 - `assets/consultant.png` — оригинальное hero-изображение с прозрачным фоном
-- `backend/server.py` — потоковый API для AIONEX KI-Assistent
+- `backend/server.py` — API для сайта, WhatsApp и реального AI-Telefonassistent
 - `start-chatbot.ps1` — запуск backend чат-бота
 
 ## Запуск KI-Assistent
@@ -50,3 +50,30 @@ Backend поддерживает официальный WhatsApp Business Platfo
 После этого входящие WhatsApp-сообщения будут обрабатываться endpoint'ом
 `POST /api/whatsapp/webhook`, а ответы будут отправляться через Graph API
 `/{WHATSAPP_API_VERSION}/{WHATSAPP_PHONE_NUMBER_ID}/messages`.
+
+## Полноценный звонобот
+
+Backend поддерживает реальный входящий звонобот через Twilio Programmable Voice.
+Сценарий: клиент звонит на Twilio-номер, Twilio отправляет webhook в FastAPI,
+бот говорит по телефону, слушает речь клиента через speech input, квалифицирует
+заявку и отправляет lead на email AIONEX.
+
+1. Купите или подключите номер в Twilio Programmable Voice.
+2. В Render/сервере задайте переменные:
+   - `PUBLIC_BASE_URL=https://aionexnewmitkichat.onrender.com`
+   - `TWILIO_AUTH_TOKEN` для проверки `X-Twilio-Signature`
+   - `VOICE_BOT_LANGUAGE=de-DE`
+   - `VOICE_BOT_VOICE=alice`
+   - `VOICE_LEAD_FALLBACK_EMAIL=voice-lead@aionex.studio`
+   - email-переменные `RESEND_API_KEY` или SMTP, чтобы lead реально приходил
+3. В настройках Twilio-номера укажите:
+   - `A call comes in`: `POST https://aionexnewmitkichat.onrender.com/api/voice/incoming`
+   - `Status callback`: `POST https://aionexnewmitkichat.onrender.com/api/voice/status`
+4. Проверка backend:
+   - `GET /api/voice/health`
+   - `POST /api/voice/incoming` вызывается Twilio при входящем звонке
+   - `POST /api/voice/respond` получает `SpeechResult` после каждого ответа клиента
+
+Звонобот сначала запрашивает GDPR-согласие, затем собирает тип бизнеса, наличие
+сайта, проблему, интересующую услугу, сроки, бюджет, имя/email и формирует
+`hot`, `priority` или `cold` lead.
