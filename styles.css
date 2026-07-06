@@ -934,35 +934,38 @@ html[data-theme="dark"] .mobile-menu-backdrop{background:rgba(0,0,0,.55)}
 .hero h1 span{animation:goldShimmer 1.6s ease .9s both}
 .visible h2 span{animation:goldShimmer 1.4s ease .45s both}
 
-.reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
-.reveal.visible{opacity:1;transform:none}
-.reveal-fade,.reveal-slide-up,.reveal-slide-down,.reveal-slide-left,.reveal-slide-right,.reveal-scale{
+/* Reveal initial (hidden) state is gated on html.js so the content stays
+   visible by default when JS is off or fails; the observer only enhances an
+   already-visible page. Without .js these rules never apply. */
+html.js .reveal{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+html.js .reveal.visible{opacity:1;transform:none}
+html.js .reveal-fade,html.js .reveal-slide-up,html.js .reveal-slide-down,html.js .reveal-slide-left,html.js .reveal-slide-right,html.js .reveal-scale{
   opacity:0;will-change:transform,opacity;
   transition:opacity .8s var(--ease),transform .8s var(--ease);
 }
-.reveal-fade{transform:none}
-.reveal-slide-up{transform:translateY(26px)}
-.reveal-slide-down{transform:translateY(-26px)}
-.reveal-slide-left{transform:translateX(-30px)}
-.reveal-slide-right{transform:translateX(30px)}
-.reveal-scale{transform:scale(.96)}
-.reveal-fade.visible,.reveal-slide-up.visible,.reveal-slide-down.visible,
-.reveal-slide-left.visible,.reveal-slide-right.visible,.reveal-scale.visible{opacity:1;transform:none}
+html.js .reveal-fade{transform:none}
+html.js .reveal-slide-up{transform:translateY(26px)}
+html.js .reveal-slide-down{transform:translateY(-26px)}
+html.js .reveal-slide-left{transform:translateX(-30px)}
+html.js .reveal-slide-right{transform:translateX(30px)}
+html.js .reveal-scale{transform:scale(.96)}
+html.js .reveal-fade.visible,html.js .reveal-slide-up.visible,html.js .reveal-slide-down.visible,
+html.js .reveal-slide-left.visible,html.js .reveal-slide-right.visible,html.js .reveal-scale.visible{opacity:1;transform:none}
 
 /* Phase 3 — heading shutter: kicker, headline and text settle in sequence
    after the heading block appears. Opacity is handled by the parent reveal;
    children only cascade on transform. Gated by :not(.visible) so the parent's
    .visible reset keeps winning. */
 .section-heading.reveal-slide-up>*{transition:transform .6s var(--ease)}
-.section-heading.reveal-slide-up:not(.visible)>*{transform:translateY(10px)}
+html.js .section-heading.reveal-slide-up:not(.visible)>*{transform:translateY(10px)}
 .section-heading.reveal-slide-up.visible>*:nth-child(2){transition-delay:70ms}
 .section-heading.reveal-slide-up.visible>*:nth-child(3){transition-delay:140ms}
 
 /* Phase 3 — alternating depth: cards in a stagger grid enter from slightly
    different sides with a subtle scale, so a row reads as layers rather than a
    flat wall. :not(.visible) lets the shared reset return them to none. */
-.reveal-stagger>.reveal-slide-up:nth-child(odd):not(.visible){transform:translateY(24px) translateX(-16px) scale(.98)}
-.reveal-stagger>.reveal-slide-up:nth-child(even):not(.visible){transform:translateY(24px) translateX(16px) scale(.98)}
+html.js .reveal-stagger>.reveal-slide-up:nth-child(odd):not(.visible){transform:translateY(24px) translateX(-16px) scale(.98)}
+html.js .reveal-stagger>.reveal-slide-up:nth-child(even):not(.visible){transform:translateY(24px) translateX(16px) scale(.98)}
 
 .tilt-hover{transform-style:preserve-3d;transition:transform .25s var(--ease),box-shadow .25s ease}
 
