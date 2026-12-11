@@ -6,6 +6,7 @@ Upload the contents of this folder to the web root of your IONOS hosting
 Files to upload:
 - index.html
 - en.html
+- ru.html
 - styles.css
 - script.js
 - cookies.css
@@ -14,10 +15,19 @@ Files to upload:
 - impressum.html
 - datenschutz.html
 - cookies.html
+- favicon.ico
 - robots.txt
 - sitemap.xml
 - .htaccess
 - assets/
+
+The folder ionos-deploy/ is produced by the build. After any change to the texts
+(src/i18n/*.json), the template (src/page.html) or the CSS/JS files run
+
+  python3 scripts/build-site.py
+
+in the project root and upload the refreshed folder. Do not edit index.html,
+en.html or ru.html by hand.
 
 Important:
 This package contains the public static website only. The contact form and AI
@@ -25,7 +35,13 @@ chat require the FastAPI backend from the backend/ folder to be hosted on a
 Python-capable server (for example IONOS VPS, Render, Railway, Fly.io or another
 backend host). Standard IONOS Webhosting usually does not run FastAPI apps.
 
-If the backend is hosted on another domain/subdomain, set this before script.js:
+By default the site talks to https://aionexnewmitkichat.onrender.com. Deploy
+the current backend/server.py there together with this website: the new contact
+form sends a phone number or an e-mail address, which older backend versions
+reject.
+
+If the backend is hosted on another domain/subdomain, set this before script.js
+(in src/page.html, then rebuild):
 <script>
   window.AIONEX_CHAT_API = 'https://api.aionex.studio';
 </script>
@@ -37,6 +53,6 @@ Recommended DNS:
 
 After upload:
 1. Open https://aionex.studio/
-2. Check https://aionex.studio/en.html
+2. Check https://aionex.studio/en.html and https://aionex.studio/ru.html
 3. Check https://aionex.studio/sitemap.xml
 4. If backend is connected, test the contact form and AI chat.

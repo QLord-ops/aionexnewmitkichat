@@ -10,9 +10,9 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
   <title>Cookie-Richtlinie | AIONEX</title>
-  <script>document.documentElement.dataset.theme=localStorage.getItem('aionex-theme')||'dark';</script>
-  <link rel="stylesheet" href="legal.css">
-  <link rel="stylesheet" href="cookies.css">
+  <script>document.documentElement.dataset.theme=localStorage.getItem('aionex-theme')==='dark'?'dark':'light';</script>
+  <link rel="stylesheet" href="legal.css?v=1275221c">
+  <link rel="stylesheet" href="cookies.css?v=bf5bac3a">
 </head>
 <body>
   <header class="legal-header"><nav class="legal-nav"><a class="legal-logo" href="index.html"><img src="assets/aionex-logo.png" alt="AIONEX"></a><a class="legal-back" href="index.html">← Zur Website</a></nav></header>
@@ -23,10 +23,11 @@
     <h2>Eingesetzte Speicherungen</h2>
     <table class="legal-table"><thead><tr><th>Name</th><th>Kategorie</th><th>Zweck</th><th>Dauer</th></tr></thead><tbody>
       <tr><td>aionex-cookie-consent-v2</td><td>Notwendig</td><td>Dokumentiert Ihre Auswahl.</td><td>Bis zur Browserlöschung</td></tr>
-      <tr><td>aionex-theme</td><td>Präferenz</td><td>Merkt sich Hell- oder Dunkelmodus.</td><td>Bis zur Browserlöschung</td></tr>
+      <tr><td>aionex-theme</td><td>Präferenz</td><td>Merkt sich die gewählte Darstellung (hell oder dunkel).</td><td>Bis zur Browserlöschung</td></tr>
       <tr><td>aionex_chat_v2</td><td>Präferenz</td><td>Speichert den lokalen Chatverlauf.</td><td>Bis zur Browserlöschung</td></tr>
       <tr><td>aionex_chat_session</td><td>Funktional</td><td>Ordnet Nachrichten einer Chatsitzung zu.</td><td>Bis zur Browserlöschung</td></tr>
-      <tr><td>aionex-leads</td><td>Funktional</td><td>Speichert lokal eine Kopie erfolgreich gesendeter Formularanfragen im Browser.</td><td>Bis zur Browserlöschung</td></tr>
+      <tr><td>aionex_chat_lead_sent</td><td>Funktional</td><td>Verhindert, dass eine Rückruf-Anfrage aus dem Chat doppelt gesendet wird.</td><td>Bis zur Browserlöschung</td></tr>
+      <tr><td>aionex-chat-seen (Session Storage)</td><td>Funktional</td><td>Blendet den Chat-Hinweis nach dem ersten Öffnen aus.</td><td>Bis zum Schließen des Tabs</td></tr>
       <tr><td>_fbp / _fbc</td><td>Marketing</td><td>Meta Pixel / AIONEX Pixel zur Messung von Kampagnen und Website-Interaktionen nach Einwilligung.</td><td>Regelmäßig bis zu 90 Tage</td></tr>
     </tbody></table>
     <h2>Auswahl ändern</h2><p>Sie können Ihre Entscheidung jederzeit ändern:</p><button class="legal-back cookie-settings-trigger" type="button">Cookie-Einstellungen öffnen</button>
@@ -34,6 +35,6 @@
     <h2>Weitere Informationen</h2><p>Details zur Verarbeitung personenbezogener Daten und zum KI-Chat finden Sie in unserer <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
   </main>
   <footer class="legal-footer">© 2026 AIONEX · <a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><a href="cookies.html">Cookie-Richtlinie</a></footer>
-  <script src="cookies.js?v=3"></script>
+  <script src="cookies.js?v=813a431a"></script>
 </body>
 </html>

@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="{{lang}}" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{meta.title}}</title>
+  <meta name="description" content="{{meta.description}}">
+{{{head_links}}}
+  <link rel="icon" href="favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="assets/favicon-48.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="{{meta.og_locale}}">
+  <meta property="og:site_name" content="AIONEX">
+  <meta property="og:title" content="{{meta.title}}">
+  <meta property="og:description" content="{{meta.og_description}}">
+  <meta property="og:url" content="{{page_url}}">
+  <meta property="og:image" content="https://aionex.studio/assets/aionex-social-preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="{{meta.title}}">
+  <meta name="twitter:description" content="{{meta.og_description}}">
+  <meta name="twitter:image" content="https://aionex.studio/assets/aionex-social-preview.png">
+  <script>
+    (function () {
+      var d = document.documentElement;
+      d.classList.add('js');
+      try {
+        var t = localStorage.getItem('aionex-theme');
+        if (t === 'dark' || t === 'light') d.dataset.theme = t;
+      } catch (e) {}
+    })();
+  </script>
+{{{font_preloads}}}
+  <link rel="stylesheet" href="styles.css?v={{v.css}}">
+  <link rel="stylesheet" href="cookies.css?v={{v.cookies_css}}">
+{{{jsonld}}}
+</head>
+<body>
+<svg class="ax-sprite" aria-hidden="true" focusable="false">
+  <symbol id="ax-x" viewBox="0 0 237 189"><path fill-rule="evenodd" d="M0,0 L70,0 L123.6,60.2 L183,0 L209,0 L136.5,74.8 L237,188.8 L167.6,188.8 Z M30.6,12.3 L60.6,12.3 L115.3,73.8 L91.5,81.3 Z M100.4,91.2 L125.6,85.6 L204.6,174.9 L174.6,174.9 Z"/></symbol>
+  <symbol id="ax-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></symbol>
+  <symbol id="ax-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="ax-send" viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></symbol>
+</svg>
+
+<div class="ax-progwrap" aria-hidden="true"><div class="ax-prog"></div></div>
+
+<header class="ax-bar ax-e0">
+  <div class="ax-bar-in">
+    <a class="ax-logo-link" href="#top" data-to-top><img class="ax-logo" src="assets/aionex-logo.png" width="743" height="214" alt="{{t.logo_alt}}"></a>
+    <nav class="ax-nav" aria-label="{{t.nav_label}}">
+      <a href="#leistungen">{{t.nav.services}}</a><a href="#referenz">{{t.nav.reference}}</a><a href="#branchen">{{t.nav.industries}}</a><a href="#pakete">{{t.nav.packages}}</a><a href="#faq">{{t.nav.faq}}</a>
+    </nav>
+    <div class="ax-tools">
+      <span class="ax-lang ax-hd">{{{lang_switch}}}</span>
+      <button class="ax-ibtn ax-hd" type="button" data-theme-toggle aria-label="{{t.theme_toggle}}"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5 A7.5 7.5 0 0 1 10 17.5 Z"/></svg></button>
+      <a class="ax-ibtn ax-up" href="#top" data-to-top aria-label="{{t.to_top}}" title="{{t.to_top}}"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M10 15.5 V5 M5 9.5 L10 4.5 L15 9.5"/></svg></a>
+      <a class="ax-phone" href="tel:+491622674557">+49 162 2674557</a>
+      <a class="btn btn-fg ax-cta" href="#kontakt">{{t.cta_short}}</a>
+      <button class="ax-ibtn ax-burger" type="button" data-menu-toggle aria-expanded="false" aria-controls="ax-mnav" aria-label="{{t.menu}}"><svg aria-hidden="true" viewBox="0 0 20 20"><path d="M3 6h14M3 10h14M3 14h14"/></svg></button>
+    </div>
+  </div>
+  <nav class="ax-mnav" id="ax-mnav" aria-label="{{t.nav_label}}" hidden>
+    <a href="#leistungen">{{t.nav.services}}</a><a href="#referenz">{{t.nav.reference}}</a><a href="#branchen">{{t.nav.industries}}</a><a href="#pakete">{{t.nav.packages}}</a><a href="#faq">{{t.nav.faq}}</a><a href="#kontakt">{{t.nav.contact}}</a>
+    <a class="ax-mnav-phone" href="tel:+491622674557">+49 162 2674557</a>
+  </nav>
+</header>
+<div class="ax-hm">
+  <span class="ax-lang">{{{lang_switch}}}</span>
+  <button class="ax-ibtn" type="button" data-theme-toggle aria-label="{{t.theme_toggle}}"><svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="10" cy="10" r="7.5"/><path d="M10 2.5 A7.5 7.5 0 0 1 10 17.5 Z"/></svg></button>
+</div>
+
+<main>
+<section class="hero" id="top">
+  <svg class="ax-lines" aria-hidden="true" viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice"><g><path d="M520 0 L1319 900" opacity="0.10"/><path d="M590 0 L1389 900" opacity="0.10"/><path d="M905 0 L1440 603" opacity="0.07"/><path d="M1440 150 L690 900" opacity="0.10"/><path d="M1440 215 L755 900" opacity="0.06"/><path d="M0 520 L337 900" opacity="0.06"/></g></svg>
+  <div class="hero-glow ax-glow" aria-hidden="true"></div>
+  <div class="hero-in">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <h1 class="ax-e1">{{t.hero.h1}}</h1>
+        <p class="hero-lead ax-e2">{{t.hero.p}}</p>
+        <div class="hero-actions ax-e3">
+          <a class="btn btn-fg btn-xl" href="#kontakt">{{t.hero.cta1}}</a>
+          <a class="btn btn-pan btn-xl" href="#testen">{{t.hero.cta2}}</a>
+        </div>
+      </div>
+      <div class="hero-mark ax-par">
+        <svg class="ax-ex" aria-hidden="true" viewBox="0 0 237 189"><use href="#ax-x"/></svg>
+      </div>
+    </div>
+    <div class="wrap hero-stats ax-e4">
+      <p><span class="hero-stat-n">{{t.hero.stats.0.n}}</span><span class="hero-stat-l">{{t.hero.stats.0.l}}</span></p>
+      <p><span class="hero-stat-n">{{t.hero.stats.1.n}}</span><span class="hero-stat-l">{{t.hero.stats.1.l}}</span></p>
+      <p><span class="hero-stat-n">{{t.hero.stats.2.n}}</span><span class="hero-stat-l">{{t.hero.stats.2.l}}</span></p>
+      <p><span class="hero-stat-n">{{t.hero.stats.3.n}}</span><span class="hero-stat-l">{{t.hero.stats.3.l}}</span></p>
+    </div>
+    <ul class="wrap hero-checks ax-e5">
+      <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.hero.checks.0}}</li>
+      <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.hero.checks.1}}</li>
+      <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.hero.checks.2}}</li>
+      <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.hero.checks.3}}</li>
+    </ul>
+  </div>
+</section>
+
+<div class="marquee" aria-hidden="true">
+  <div class="ax-track">
+    <span>{{t.marquee.0}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span class="ax-outline">{{t.marquee.1}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span>{{t.marquee.2}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span class="ax-outline">{{t.marquee.3}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span>{{t.marquee.0}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span class="ax-outline">{{t.marquee.1}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span>{{t.marquee.2}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg><span class="ax-outline">{{t.marquee.3}}</span><svg viewBox="0 0 237 189"><use href="#ax-x"/></svg>
+  </div>
+</div>
+
+<section class="sec statement">
+  <div class="wrap statement-grid">
+    <p class="statement-big">{{t.statement.a}} <span>{{t.statement.b}}</span> {{t.statement.c}}</p>
+    <p class="statement-side">{{t.statement.side}}</p>
+  </div>
+</section>
+
+<section class="sec ax-cut bg2 rel clip" id="leistungen">
+  <div class="wrap rel">
+    <div class="svc">
+      <div class="vc-glow" aria-hidden="true"></div>
+      <div class="svc-copy">
+        <h2 class="h2 mw14">{{t.svc.h2}}</h2>
+        <p class="sub mw28">{{t.svc.p}}</p>
+        <div class="chips" role="group" aria-label="{{t.example_for}}"><span class="chips-label">{{t.example_for}}</span>{{{ind_chips}}}</div>
+        <div class="svc-tabs">
+{{{svc_tabs}}}
+        </div>
+        <a class="btn btn-fg btn-lg svc-cta" href="#system">{{t.svc.cta}}</a>
+      </div>
+      <div class="svc-demo">
+        <div class="vc-phone ax-fl">
+          <div class="ph-screen">
+            <p class="ph-status"><span data-p-clock>21:45</span><svg aria-hidden="true" width="26" height="13" viewBox="0 0 26 13" fill="none"><rect class="ph-bat-o" x="0.75" y="0.75" width="21.5" height="11.5" rx="3" stroke-width="1.5"/><rect class="ph-bat-i" x="3" y="3" width="13" height="7" rx="1.5"/><rect class="ph-bat-c" x="24" y="4" width="2" height="5" rx="1"/></svg></p>
+            <div class="ph-bars" data-p-bars aria-hidden="true"></div>
+            <div class="ph-head"><p class="ph-title" data-p-title></p><p class="ph-sub" data-p-sub></p></div>
+            <div class="ph-items" data-p-items aria-live="polite"></div>
+            <p class="ph-home" aria-hidden="true"></p>
+          </div>
+        </div>
+        <div class="svc-ctl">
+          <p class="svc-cap" aria-live="polite"><span class="svc-step" data-p-step></span><span data-p-caption></span></p>
+          <div class="svc-btns"><button class="btn btn-fg btn-md svc-play" type="button" data-p-play>{{js.ui.play}}</button><button class="btn-o" type="button" data-p-prev>{{t.svc.back}}</button><button class="btn-o" type="button" data-p-next>{{t.svc.next}}</button></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="cfg ax-fl" id="system">
+      <div class="cfg-main">
+        <h3 class="h3">{{t.cfg.h3}}</h3>
+        <p class="sub mw32">{{t.cfg.p}}</p>
+        <div class="cfg-opts">
+          <p class="cfg-opt"><span class="cfg-box on" aria-hidden="true"><svg class="ic-tick"><use href="#ax-check"/></svg></span><span class="cfg-txt"><b>{{t.cfg.always_a}}</b> <span>{{t.cfg.always_b}}</span></span></p>
+{{{cfg_opts}}}
+        </div>
+      </div>
+      <div class="cfg-result" aria-live="polite">
+        <p class="cfg-kicker">{{t.cfg.result_label}}</p>
+        <p class="cfg-name" data-pkg-name></p>
+        <p class="cfg-price" data-pkg-price></p>
+        <p class="cfg-sub" data-pkg-sub></p>
+        <p class="cfg-note" data-pkg-note></p>
+        <a class="btn btn-bg btn-lg btn-block" href="#kontakt" data-choose>{{t.cfg.cta}}</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-cut pap" id="referenz">
+  <div class="wrap ref">
+    <div class="ref-copy">
+      <h2 class="h2">{{t.ref.h2}}</h2>
+      <p class="sub-pap mw28">{{t.ref.p}}</p>
+      <dl class="dl dl-pap">
+        <div><dt>{{t.ref.rows.0.k}}</dt><dd>{{t.ref.rows.0.v}}</dd></div>
+        <div><dt>{{t.ref.rows.1.k}}</dt><dd>{{t.ref.rows.1.v}}</dd></div>
+        <div><dt>{{t.ref.rows.2.k}}</dt><dd>{{t.ref.rows.2.v}}</dd></div>
+        <div><dt>{{t.ref.rows.3.k}}</dt><dd>{{t.ref.rows.3.v}}</dd></div>
+      </dl>
+      <a class="btn btn-bg btn-lg btn-wide" href="https://sezam-kharkiv.com" target="_blank" rel="noopener">{{t.ref.cta}}</a>
+    </div>
+    <div class="ref-shot ax-fl">
+      <figure>
+        <figcaption>sezam-kharkiv.com</figcaption>
+        <img src="assets/sezam-site.webp" width="1400" height="875" loading="lazy" alt="{{t.ref.img_alt}}">
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-cut rel clip" id="ablauf">
+  <svg class="ax-lines" aria-hidden="true" viewBox="0 0 1440 800" preserveAspectRatio="xMidYMid slice"><g><path d="M1040 0 L1440 450" opacity="0.08"/><path d="M1110 0 L1440 372" opacity="0.08"/><path d="M0 330 L417 800" opacity="0.06"/></g></svg>
+  <div class="wrap rel vd-stage">
+    <div class="vd-top">
+      <div class="vd-intro">
+        <h2 class="h2 mw16">{{t.flow.h2}}</h2>
+        <p class="sub mw30">{{t.flow.p}}</p>
+        <div class="chips" role="group" aria-label="{{t.example_for}}"><span class="chips-label">{{t.example_for}}</span>{{{ind_chips}}}</div>
+      </div>
+      <div class="vd-ctl">
+        <div class="seg" role="group" aria-label="{{t.flow.compare_label}}"><button type="button" data-d-mode="ohne" aria-pressed="false">{{t.flow.without}}</button><button type="button" data-d-mode="mit" aria-pressed="true">{{t.flow.with}}</button></div>
+        <button class="btn btn-fg btn-lg vd-play" type="button" data-d-play><span class="vd-play-ic" aria-hidden="true"></span><span data-d-play-label>{{js.ui.d_play}}</span></button>
+        <button class="btn-o btn-o-lg" type="button" data-d-next>{{t.flow.step_next}}</button>
+      </div>
+    </div>
+    <div class="vd-rail" data-d-rail>
+{{{d_rail}}}
+    </div>
+    <div class="vd-grid">
+      <div class="vd-col-thread ax-fl">
+        <div class="vd-thread">
+          <p class="vd-thread-title" data-d-thread-title></p>
+          <div class="vd-thread-body">
+            <div class="vd-log" role="log" aria-live="polite" data-d-thread></div>
+            <div class="vd-fade" aria-hidden="true"></div>
+            <p class="vd-hint" data-d-hint>{{t.flow.hint}}</p>
+          </div>
+        </div>
+      </div>
+      <div class="vd-col-card ax-fl" aria-live="polite">
+        <div class="vd-card" data-d-card>
+          <div class="vd-card-top"><p><span class="vd-card-kind" data-d-card-kind></span><span class="vd-card-title" data-d-card-title></span></p><p class="vd-badge" data-d-badge></p></div>
+          <dl class="vd-fields" data-d-fields></dl>
+          <div class="vd-card-foot">
+            <div class="vd-bars" aria-hidden="true" data-d-bars><span></span><span></span><span></span><span></span></div>
+            <p class="vd-status" data-d-status></p>
+            <p class="vd-status-sub" data-d-status-sub></p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="vd-facts" aria-live="polite">
+      <p class="vd-facts-head"><span data-d-facts-title></span><span>{{t.flow.facts_sub}}</span></p>
+      <p class="vd-fact"><span data-d-fact-n="0"></span><span data-d-fact-l="0"></span></p>
+      <p class="vd-fact"><span data-d-fact-n="1"></span><span data-d-fact-l="1"></span></p>
+      <p class="vd-fact"><span data-d-fact-n="2"></span><span data-d-fact-l="2"></span></p>
+      <a class="btn btn-fg btn-lg" href="#kontakt" data-d-cta-mit>{{t.flow.cta_with}}</a>
+      <button class="btn btn-fg btn-lg" type="button" data-d-cta-ohne hidden>{{t.flow.cta_without}}</button>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-cut bg2" id="testen">
+  <div class="wrap">
+    <div class="sec-head mb44">
+      <h2 class="h2">{{t.test.h2}}</h2>
+      <p class="sub mw30">{{t.test.p}}</p>
+    </div>
+    <div class="test-grid">
+      <div class="test-a ax-fl ax-hv">
+        <div class="tile tile-fg notch">
+          <div class="tile-head pr30"><h3 class="h3">{{t.check.h3}}</h3><p class="sub-inv mw32">{{t.check.p}}</p></div>
+          <ul class="ticks ticks-inv">
+            <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.check.items.0}}</li>
+            <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.check.items.1}}</li>
+            <li><svg class="ic-check" aria-hidden="true"><use href="#ax-check"/></svg>{{t.check.items.2}}</li>
+          </ul>
+          <form class="check-form" data-check-form novalidate>
+            <label>{{t.check.url_label}}<input class="in in-inv" type="text" name="website" inputmode="url" autocomplete="url" placeholder="{{t.check.url_ph}}" required maxlength="220"></label>
+            <label>{{t.check.email_label}}<input class="in in-inv" type="email" name="email" autocomplete="email" required maxlength="254"></label>
+            <button class="btn btn-bg btn-lg btn-block check-btn" type="submit">{{t.check.btn}}</button>
+          </form>
+          <p class="note note-inv" data-check-note role="status" aria-live="polite" hidden></p>
+        </div>
+      </div>
+      <div class="test-b tile tile-pan ax-fl ax-hv">
+        <div class="tile-head"><h3 class="h3">{{t.try.h3}}</h3><p class="sub mw28">{{t.try.p}}</p></div>
+        <div class="try-chat" aria-hidden="true"><span class="msg msg-me">{{t.try.q}}</span><span class="msg msg-bot">{{t.try.a}}</span></div>
+        <p class="try-note">{{t.try.note}}</p>
+        <button class="btn btn-fg btn-lg try-btn" type="button" data-chat-open>{{t.try.btn}}</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-cut" id="branchen">
+  <div class="wrap">
+    <div class="sec-head mb48">
+      <h2 class="h2">{{t.ind.h2}}</h2>
+      <p class="sub mw30">{{t.ind.p}}</p>
+    </div>
+    <div class="ind-grid">
+      <div class="ax-fl ax-hv"><article class="ax-card"><h3>{{t.ind.cards.0.h}}</h3><p class="ind-q">{{t.ind.cards.0.q}}</p><p class="ind-n">{{t.ind.cards.0.n}}</p><button class="btn btn-fg btn-sm" type="button" data-ind-go="0">{{t.ind.btn}}</button></article></div>
+      <div class="ax-fl ax-hv"><article class="ax-card"><h3>{{t.ind.cards.1.h}}</h3><p class="ind-q">{{t.ind.cards.1.q}}</p><p class="ind-n">{{t.ind.cards.1.n}}</p><button class="btn btn-fg btn-sm" type="button" data-ind-go="1">{{t.ind.btn}}</button></article></div>
+      <div class="ax-fl ax-hv"><article class="ax-card"><h3>{{t.ind.cards.2.h}}</h3><p class="ind-q">{{t.ind.cards.2.q}}</p><p class="ind-n">{{t.ind.cards.2.n}}</p><button class="btn btn-fg btn-sm" type="button" data-ind-go="2">{{t.ind.btn}}</button></article></div>
+      <div class="ax-fl ax-hv"><article class="ax-card ax-card-inv"><h3>{{t.ind.cards.3.h}}</h3><p class="ind-q" lang="ru">{{t.ind.cards.3.q}}</p><p class="ind-n">{{t.ind.cards.3.n}}</p><button class="btn btn-bg btn-sm" type="button" data-ind-go="3">{{t.ind.btn}}</button></article></div>
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-cut bg2" id="pakete">
+  <div class="wrap">
+    <div class="sec-head mb48">
+      <h2 class="h2">{{t.pk.h2}}</h2>
+      <p class="sub mw30">{{t.pk.p}}</p>
+    </div>
+    <div class="pk-grid">
+      <div class="pk-col ax-pk pk-pan ax-fl ax-hv">
+        <p class="pk-badge"></p>
+        <h3>{{t.pk.items.0.name}}</h3>
+        <p class="pk-price">{{t.pk.items.0.price}}</p>
+        <p class="pk-sub">{{t.pk.items.0.sub}}</p>
+        <ul><li>{{t.pk.items.0.list.0}}</li><li>{{t.pk.items.0.list.1}}</li><li>{{t.pk.items.0.list.2}}</li><li>{{t.pk.items.0.list.3}}</li></ul>
+        <a class="btn btn-ln btn-lg btn-block" href="#kontakt" data-pick="0">{{t.pk.btn}}</a>
+      </div>
+      <div class="pk-col ax-fl ax-hv">
+        <div class="ax-pk pk-fg notch">
+          <p class="pk-badge">{{t.pk.items.1.badge}}</p>
+          <h3>{{t.pk.items.1.name}}</h3>
+          <p class="pk-price">{{t.pk.items.1.price}}</p>
+          <p class="pk-sub">{{t.pk.items.1.sub}}</p>
+          <ul><li>{{t.pk.items.1.list.0}}</li><li>{{t.pk.items.1.list.1}}</li><li>{{t.pk.items.1.list.2}}</li><li>{{t.pk.items.1.list.3}}</li></ul>
+          <a class="btn btn-bg btn-lg btn-block" href="#kontakt" data-pick="1">{{t.pk.btn}}</a>
+        </div>
+      </div>
+      <div class="pk-col ax-pk pk-pan ax-fl ax-hv">
+        <p class="pk-badge"></p>
+        <h3>{{t.pk.items.2.name}}</h3>
+        <p class="pk-price">{{t.pk.items.2.price}}</p>
+        <p class="pk-sub">{{t.pk.items.2.sub}}</p>
+        <ul><li>{{t.pk.items.2.list.0}}</li><li>{{t.pk.items.2.list.1}}</li><li>{{t.pk.items.2.list.2}}</li><li>{{t.pk.items.2.list.3}}</li></ul>
+        <a class="btn btn-ln btn-lg btn-block" href="#kontakt" data-pick="2">{{t.pk.btn}}</a>
+      </div>
+    </div>
+    <div class="pilot">
+      <p><b>{{t.pilot.strong}}</b> {{t.pilot.text}}</p>
+      <a href="#kontakt" data-context="{{t.pilot.context}}">{{t.pilot.link}}</a>
+    </div>
+    <p class="pk-fine">{{t.pk.fine}}</p>
+  </div>
+</section>
+
+<section class="sec ax-cut" id="schritte">
+  <div class="wrap two">
+    <div class="two-a">
+      <h2 class="h2 mb20">{{t.steps.h2}}</h2>
+      <p class="sub mw22 mb28">{{t.steps.p}}</p>
+      <a class="btn btn-fg btn-lg btn-wide" href="#kontakt">{{t.steps.cta}}</a>
+    </div>
+    <ol class="two-b steps">
+      <li><span class="steps-n">1</span><h3>{{t.steps.items.0.h}}</h3><p>{{t.steps.items.0.p}}</p></li>
+      <li><span class="steps-n">2</span><h3>{{t.steps.items.1.h}}</h3><p>{{t.steps.items.1.p}}</p></li>
+      <li><span class="steps-n">3</span><h3>{{t.steps.items.2.h}}</h3><p>{{t.steps.items.2.p}}</p></li>
+      <li><span class="steps-n">4</span><h3>{{t.steps.items.3.h}}</h3><p>{{t.steps.items.3.p}}</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="sec ax-cut bg2" id="faq">
+  <div class="wrap two">
+    <div class="two-a">
+      <h2 class="h2 mb16">{{t.faq.h2}}</h2>
+      <p class="sub mw24">{{t.faq.p}}</p>
+    </div>
+    <div class="two-b faq">
+{{{faq_items}}}
+    </div>
+  </div>
+</section>
+
+<section class="sec ax-cut pap" id="kontakt">
+  <div class="wrap contact">
+    <div class="contact-copy">
+      <h2 class="h2 h2-xl">{{t.contact.h2}}</h2>
+      <p class="contact-lead">{{t.contact.p}}</p>
+      <dl class="dl dl-pap">
+        <div><dt>{{t.contact.phone}}</dt><dd><a href="tel:+491622674557">+49 162 2674557</a></dd></div>
+        <div><dt>WhatsApp</dt><dd><a class="ul" href="https://wa.me/message/224RDK3ESDDQA1" target="_blank" rel="noopener">{{t.contact.wa_link}}</a></dd></div>
+        <div><dt>{{t.contact.email}}</dt><dd><a href="mailto:info@aionex.studio">info@aionex.studio</a></dd></div>
+        <div><dt>{{t.contact.address}}</dt><dd>Himmelsruh 14, 37085 Göttingen</dd></div>
+      </dl>
+    </div>
+    <div class="contact-form-col ax-fl">
+      <form class="lead-form notch" data-lead-form novalidate>
+        <p class="pick" data-pick-box hidden>{{t.form.pick_label}} <b data-pick-name></b><span data-pick-price></span></p>
+        <div class="form-row">
+          <label>{{t.form.name}}<input class="in" type="text" name="name" autocomplete="name" required maxlength="160"></label>
+          <label>{{t.form.contact}}<input class="in" type="text" name="contact" autocomplete="tel" required maxlength="254"></label>
+        </div>
+        <label>{{t.form.interest}}<select class="in" name="interest"><option>{{t.form.options.0}}</option><option>{{t.form.options.1}}</option><option>{{t.form.options.2}}</option><option>{{t.form.options.3}}</option></select></label>
+        <label>{{t.form.about}}<textarea class="in" name="message" rows="4" maxlength="1500" placeholder="{{t.form.about_ph}}"></textarea></label>
+        <label class="consent"><input type="checkbox" name="consent" required><span>{{t.form.consent_a}}<a href="datenschutz.html">{{t.form.consent_link}}</a>{{t.form.consent_c}}</span></label>
+        <button class="btn btn-fg btn-xl btn-block" type="submit">{{t.form.submit}}</button>
+        <p class="note" data-lead-note role="status" aria-live="polite" hidden></p>
+        <p class="form-fine">{{t.form.fine}}</p>
+      </form>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="ax-cut ax-cut-f foot">
+  <svg class="foot-x" aria-hidden="true" viewBox="0 0 237 189"><use href="#ax-x"/></svg>
+  <div class="wrap rel">
+    <div class="foot-grid">
+      <div class="foot-brand"><img class="ax-logo-f" src="assets/aionex-logo.png" width="743" height="214" loading="lazy" alt="{{t.logo_alt}}"><p>{{t.footer.tagline}}</p></div>
+      <nav class="foot-nav" aria-label="{{t.footer.nav_label}}"><a href="#leistungen">{{t.nav.services}}</a><a href="#referenz">{{t.nav.reference}}</a><a href="#branchen">{{t.nav.industries}}</a><a href="#pakete">{{t.nav.packages}}</a></nav>
+      <address class="foot-addr"><span>Yevhenii Stolovoii</span><span>Himmelsruh 14, 37085 Göttingen</span><a href="tel:+491622674557">+49 162 2674557</a><a href="mailto:info@aionex.studio">info@aionex.studio</a></address>
+    </div>
+    <p class="foot-legal"><span>© 2026 AIONEX</span><span class="foot-links"><a href="impressum.html">{{t.footer.impressum}}</a><a href="datenschutz.html">{{t.footer.privacy}}</a><button class="cookie-settings-trigger" type="button">{{t.footer.cookie_settings}}</button></span></p>
+  </div>
+</footer>
+
+<div class="chat" id="ax-chat" data-open="false">
+  <div class="chat-panel" role="dialog" aria-label="{{t.chat.dialog_label}}" hidden>
+    <div class="chat-head"><svg aria-hidden="true" viewBox="0 0 237 189"><use href="#ax-x"/></svg><p><span class="chat-title">{{t.chat.title}}</span><span class="chat-status"><i></i>{{t.chat.status}}</span></p><span class="chat-langs">DE EN RU</span></div>
+    <div class="chat-body" data-chat-body><div class="chat-log" role="log" aria-live="polite" data-chat-log></div><div class="chat-typing" data-chat-typing hidden>{{t.chat.typing}}</div></div>
+    <form class="chat-lead" data-chat-lead hidden novalidate>
+      <label>{{t.form.name}}<input class="in in-sm" type="text" name="name" autocomplete="name" required maxlength="160"></label>
+      <label>{{t.form.contact}}<input class="in in-sm" type="text" name="contact" autocomplete="tel" required maxlength="254"></label>
+      <button class="btn btn-fg btn-sm btn-block" type="submit">{{t.chat.callback_btn}}</button>
+    </form>
+    <div class="chat-chips" data-chat-chips></div>
+    <form class="chat-input" data-chat-form><input type="text" name="q" maxlength="500" autocomplete="off" placeholder="{{t.chat.input_ph}}" aria-label="{{t.chat.input_ph}}"><button type="submit" aria-label="{{t.chat.send}}"><svg aria-hidden="true"><use href="#ax-send"/></svg></button></form>
+    <p class="chat-fine">{{t.chat.disclaimer}} <a href="datenschutz.html">{{t.chat.disclaimer_link}}</a></p>
+  </div>
+  <p class="chat-tease" data-chat-tease>{{t.chat.tease}}</p>
+  <button class="btn btn-fg chat-toggle" type="button" data-chat-toggle aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 237 189"><use href="#ax-x"/></svg><span data-chat-toggle-label>{{t.chat.open}}</span></button>
+</div>
+
+<script type="application/json" id="ax-data">{{{js_data}}}</script>
+<script src="cookies.js?v={{v.cookies_js}}"></script>
+<script src="script.js?v={{v.js}}"></script>
+</body>
+</html>

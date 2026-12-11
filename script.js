@@ -1,1255 +1,947 @@
-const menuButton = document.querySelector('.menu-toggle');
-const mobileMenu = document.querySelector('.mobile-menu');
-const mobileMenuBackdrop = document.querySelector('.mobile-menu-backdrop');
-const themeButton = document.querySelector('.theme-toggle');
-const AIONEX_RENDER_API = 'https://aionexnewmitkichat.onrender.com';
-const AIONEX_IS_LOCAL = ['localhost', '127.0.0.1'].includes(window.location.hostname);
-const AIONEX_API_BASE = window.AIONEX_CHAT_API || (
-  AIONEX_IS_LOCAL ? 'http://127.0.0.1:8000' : AIONEX_RENDER_API
-);
-const mobileNavQuery = window.matchMedia('(max-width: 640px)');
-let lastNavScrollY = window.scrollY;
-let navScrollTicking = false;
+/* AIONEX landing page. Texts and demo data come from the #ax-data block that
+   scripts/build-site.py writes into each language version of the page. */
+(function () {
+  'use strict';
 
-function syncThemeButton() {
-  const isLight = document.documentElement.dataset.theme === 'light';
-  themeButton?.setAttribute('aria-pressed', String(isLight));
-  themeButton?.setAttribute(
-    'aria-label',
-    isLight ? 'Zur dunklen Ansicht wechseln' : 'Zur hellen Ansicht wechseln'
-  );
-  const label = themeButton?.querySelector('.theme-label');
-  if (label) label.textContent = isLight ? 'Dark' : 'Light';
-}
+  var root = document.documentElement;
+  var $ = function (sel, scope) { return (scope || document).querySelector(sel); };
+  var $$ = function (sel, scope) { return Array.prototype.slice.call((scope || document).querySelectorAll(sel)); };
 
-themeButton?.addEventListener('click', () => {
-  const nextTheme = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
-  document.documentElement.dataset.theme = nextTheme;
-  localStorage.setItem('aionex-theme', nextTheme);
-  syncThemeButton();
-});
+  var DATA = {};
+  try { DATA = JSON.parse(document.getElementById('ax-data').textContent); } catch (e) { DATA = {}; }
+  var UI = DATA.ui || null;
+  var IND = DATA.ind || [];
+  var PKG = DATA.pkg || [];
+  var LANG = DATA.lang || root.lang || 'de';
 
-syncThemeButton();
+  var RENDER_API = 'https://aionexnewmitkichat.onrender.com';
+  var IS_LOCAL = ['localhost', '127.0.0.1'].indexOf(window.location.hostname) !== -1;
+  var API_BASE = window.AIONEX_CHAT_API || (IS_LOCAL ? 'http://127.0.0.1:8000' : RENDER_API);
 
-const leadModal = document.querySelector('#lead-modal');
-const leadDialog = leadModal?.querySelector('.lead-modal-dialog');
-const leadForm = document.querySelector('#lead-form');
-let lastModalTrigger = null;
+  var reduceMotion = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 
-function getLeadValidationMessage(type) {
-  const language = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase();
-  const messages = {
-    de: {
-      consent: 'Bitte stimmen Sie der Verarbeitung Ihrer Daten zu, um fortzufahren.',
-      required: 'Bitte füllen Sie dieses Feld aus.',
-      email: 'Bitte geben Sie eine gültige E-Mail-Adresse ein.',
-    },
-    en: {
-      consent: 'Please agree to the processing of your data to continue.',
-      required: 'Please fill out this field.',
-      email: 'Please enter a valid email address.',
-    },
-    ru: {
-      consent: 'Пожалуйста, согласитесь на обработку данных, чтобы продолжить.',
-      required: 'Пожалуйста, заполните это поле.',
-      email: 'Пожалуйста, введите корректный email.',
-    },
-  };
-  return (messages[language] || messages.de)[type];
-}
-
-function updateLeadValidationMessage(input) {
-  if (!input) return;
-  input.setCustomValidity('');
-  if (input.validity.valid) return;
-  if (input.name === 'consent') {
-    input.setCustomValidity(getLeadValidationMessage('consent'));
-  } else if (input.validity.typeMismatch && input.type === 'email') {
-    input.setCustomValidity(getLeadValidationMessage('email'));
-  } else if (input.validity.valueMissing) {
-    input.setCustomValidity(getLeadValidationMessage('required'));
-  }
-}
-
-function syncLeadValidationMessages() {
-  leadForm?.querySelectorAll('input').forEach(updateLeadValidationMessage);
-}
-
-const leadModalContext = leadModal?.querySelector('.lead-modal-context');
-const isEnglishPage = (document.documentElement.lang || 'de').startsWith('en');
-let currentLeadContext = '';
-
-function getLeadContext(trigger) {
-  if (!trigger || !trigger.dataset) return '';
-  if (trigger.dataset.leadContext) return trigger.dataset.leadContext;
-  const packageName = trigger.closest?.('.package-card')?.querySelector('h3')?.textContent?.trim();
-  if (packageName) return (isEnglishPage ? 'Package: ' : 'Paket: ') + packageName;
-  if (trigger.closest?.('#branchen')) {
-    const industry = document.querySelector('.industry-tabs button.active')?.textContent?.trim();
-    if (industry) return (isEnglishPage ? 'Industry solution: ' : 'Branchenlösung: ') + industry;
-  }
-  return '';
-}
-
-function openLeadModal(trigger) {
-  if (!leadModal) return;
-  lastModalTrigger = trigger || document.activeElement;
-  currentLeadContext = getLeadContext(trigger);
-  if (leadModalContext) {
-    leadModalContext.textContent = currentLeadContext;
-    leadModalContext.hidden = !currentLeadContext;
-  }
-  leadForm?.classList.remove('submitted');
-  leadForm?.classList.remove('has-error');
-  syncLeadValidationMessages();
-  leadModal.classList.add('open');
-  leadModal.setAttribute('aria-hidden', 'false');
-  document.body.classList.add('modal-open');
-  window.setTimeout(() => leadModal.querySelector('input')?.focus(), 80);
-}
-
-function closeLeadModal() {
-  if (!leadModal) return;
-  leadModal.classList.remove('open');
-  leadModal.setAttribute('aria-hidden', 'true');
-  document.body.classList.remove('modal-open');
-  lastModalTrigger?.focus?.();
-}
-
-document.querySelectorAll('.consultation-trigger').forEach(trigger => {
-  trigger.addEventListener('click', event => {
-    event.preventDefault();
-    openLeadModal(trigger);
-  });
-});
-
-leadForm?.querySelectorAll('input').forEach(input => {
-  input.addEventListener('invalid', () => updateLeadValidationMessage(input));
-  input.addEventListener('input', () => updateLeadValidationMessage(input));
-  input.addEventListener('change', () => updateLeadValidationMessage(input));
-});
-
-leadForm?.querySelector('[type="submit"]')?.addEventListener('click', syncLeadValidationMessages);
-
-leadModal?.querySelectorAll('[data-modal-close]').forEach(control => {
-  control.addEventListener('click', closeLeadModal);
-});
-
-document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && leadModal?.classList.contains('open')) closeLeadModal();
-  if (event.key === 'Escape' && mobileMenu?.classList.contains('open')) setMobileMenuOpen(false);
-  if (event.key === 'Tab' && leadModal?.classList.contains('open')) {
-    const focusable = [...leadDialog.querySelectorAll('button,input,a')].filter(el => !el.disabled);
-    const first = focusable[0];
-    const last = focusable[focusable.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-});
-
-leadForm?.addEventListener('submit', async event => {
-  event.preventDefault();
-  syncLeadValidationMessages();
-  if (!leadForm.reportValidity()) return;
-  const submitButton = leadForm.querySelector('[type="submit"]');
-  const formSuccess = leadForm.querySelector('.form-success');
-  const data = Object.fromEntries(new FormData(leadForm).entries());
-  const payload = {
-    ...data,
-    consent: data.consent === 'on',
-    source: currentLeadContext || (isEnglishPage ? 'Website form' : 'Website-Formular'),
-  };
-
-  const originalSubmitHtml = submitButton.innerHTML;
-  const sendingText = (document.documentElement.lang || 'de').startsWith('en')
-    ? 'Sending request...'
-    : 'Anfrage wird gesendet...';
-  submitButton.disabled = true;
-  submitButton.textContent = sendingText;
-  leadForm.classList.remove('has-error');
-  if (formSuccess) formSuccess.textContent = sendingText;
-  try {
-    const response = await fetch(`${AIONEX_API_BASE}/api/lead`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(payload),
+  function fmt(text, vars) {
+    return String(text).replace(/\{(\w+)\}/g, function (match, key) {
+      return vars && typeof vars[key] !== 'undefined' ? vars[key] : match;
     });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-
-    const leads = JSON.parse(localStorage.getItem('aionex-leads') || '[]');
-    leads.push({ ...payload, createdAt: new Date().toISOString() });
-    localStorage.setItem('aionex-leads', JSON.stringify(leads));
-    if (formSuccess) {
-      formSuccess.textContent = 'Vielen Dank! Ihre Anfrage wurde gesendet. Wir melden uns innerhalb von 24 Stunden.';
-    }
-    leadForm.classList.add('submitted');
-    leadForm.reset();
-    window.setTimeout(closeLeadModal, 2600);
-  } catch (error) {
-    if (formSuccess) {
-      formSuccess.textContent = 'Die Anfrage konnte nicht gesendet werden. Bitte kontaktieren Sie uns direkt per E-Mail: info@aionex.studio';
-    }
-    leadForm.classList.add('has-error');
-  } finally {
-    submitButton.disabled = false;
-    submitButton.innerHTML = originalSubmitHtml;
   }
-});
-
-function setMobileMenuOpen(open) {
-  mobileMenu?.classList.toggle('open', open);
-  mobileMenuBackdrop?.classList.toggle('open', open);
-  document.body.classList.toggle('mobile-menu-open', open);
-  menuButton?.classList.toggle('open', open);
-  menuButton?.setAttribute('aria-expanded', String(open));
-}
-
-menuButton?.addEventListener('click', () => {
-  setMobileMenuOpen(!mobileMenu?.classList.contains('open'));
-});
-
-mobileMenuBackdrop?.addEventListener('click', () => setMobileMenuOpen(false));
-
-mobileMenu?.querySelectorAll('a').forEach(link => link.addEventListener('click', () => {
-  mobileMenu.classList.remove('open');
-  setMobileMenuOpen(false);
-}));
-
-function syncMobileNavOnScroll() {
-  const currentScrollY = window.scrollY;
-  document.body.classList.toggle('nav-elevated', currentScrollY > 24);
-
-  const scrollingDown = currentScrollY > lastNavScrollY + 8;
-  const scrollingUp = currentScrollY < lastNavScrollY - 8;
-
-  if (currentScrollY < 72 || mobileMenu?.classList.contains('open')) {
-    document.body.classList.remove('nav-hidden');
-  } else if (scrollingDown) {
-    document.body.classList.add('nav-hidden');
-  } else if (scrollingUp) {
-    document.body.classList.remove('nav-hidden');
+  function el(tag, cls, text) {
+    var node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text !== undefined && text !== null) node.textContent = text;
+    return node;
   }
-
-  if (Math.abs(currentScrollY - lastNavScrollY) > 8) {
-    lastNavScrollY = currentScrollY;
+  function fill(parent, children) {
+    while (parent.firstChild) parent.removeChild(parent.firstChild);
+    children.forEach(function (child) { parent.appendChild(child); });
   }
-}
-
-window.addEventListener('scroll', () => {
-  if (navScrollTicking) return;
-  navScrollTicking = true;
-  window.requestAnimationFrame(() => {
-    syncMobileNavOnScroll();
-    navScrollTicking = false;
-  });
-}, { passive: true });
-
-mobileNavQuery.addEventListener?.('change', syncMobileNavOnScroll);
-syncMobileNavOnScroll();
-
-document.querySelectorAll('.accordion article').forEach(item => {
-  item.querySelector('button').addEventListener('click', () => {
-    const wasOpen = item.classList.contains('open');
-    document.querySelectorAll('.accordion article').forEach(other => other.classList.remove('open'));
-    if (!wasOpen) item.classList.add('open');
-  });
-});
-
-// Premium Animation Logic
-function animateValue(obj) {
-  if (obj.classList.contains('animated')) return;
-  obj.classList.add('animated');
-  const target = parseFloat(obj.getAttribute('data-target'));
-  const decimals = parseInt(obj.getAttribute('data-decimals') || '0', 10);
-  const duration = 1200; // ms
-  let startTimestamp = null;
-  
-  const step = (timestamp) => {
-    if (!startTimestamp) startTimestamp = timestamp;
-    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
-    // easeOutCubic easing
-    const easeOutCubic = 1 - Math.pow(1 - progress, 3);
-    const currentValue = easeOutCubic * target;
-    obj.textContent = currentValue.toFixed(decimals);
-    
-    if (progress < 1) {
-      window.requestAnimationFrame(step);
-    } else {
-      obj.textContent = target.toFixed(decimals);
-    }
-  };
-  window.requestAnimationFrame(step);
-}
-
-// Stagger step (ms) is driven by the --reveal-step CSS variable so the
-// cadence of the "one block after another" reveal can be tuned in one place.
-const revealStep = (() => {
-  const raw = parseFloat(
-    getComputedStyle(document.documentElement).getPropertyValue('--reveal-step')
-  );
-  return Number.isFinite(raw) ? raw : 110;
-})();
-
-const observer = new IntersectionObserver(entries => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      if (entry.target.classList.contains('reveal-stagger')) {
-        const children = entry.target.querySelectorAll('.reveal-fade, .reveal-slide-up, .reveal-slide-down, .reveal-slide-left, .reveal-slide-right, .reveal-scale');
-        children.forEach((child, index) => {
-          child.style.transitionDelay = `${index * revealStep}ms`;
-          child.classList.add('visible');
-          if (child.classList.contains('premium-tilt-card')) {
-            window.setTimeout(() => {
-              child.style.transitionDelay = '0ms';
-            }, 900 + index * revealStep);
-          }
-          
-          // Animate nested stats
-          child.querySelectorAll('.stat-count').forEach(animateValue);
-          
-          // Animate nested SVG draw paths
-          child.querySelectorAll('.animate-draw').forEach(path => {
-            const length = path.getTotalLength();
-            path.style.strokeDasharray = length;
-            path.style.strokeDashoffset = length;
-            path.getBoundingClientRect(); // trigger reflow
-            path.classList.add('drawn');
-            path.style.strokeDashoffset = '0';
-          });
-        });
-        entry.target.classList.add('visible');
-      } else {
-        entry.target.classList.add('visible');
-        
-        // Animate stats directly in this element
-        entry.target.querySelectorAll('.stat-count').forEach(animateValue);
-        
-        // Animate SVG draw paths directly in this element
-        entry.target.querySelectorAll('.animate-draw').forEach(path => {
-          const length = path.getTotalLength();
-          path.style.strokeDasharray = length;
-          path.style.strokeDashoffset = length;
-          path.getBoundingClientRect(); // trigger reflow
-          path.classList.add('drawn');
-          path.style.strokeDashoffset = '0';
-        });
-      }
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.08, rootMargin: '0px 0px -12% 0px' });
-
-// Observe all reveal classes
-const revealSelectors = [
-  '.reveal',
-  '.reveal-fade',
-  '.reveal-slide-up',
-  '.reveal-slide-down',
-  '.reveal-slide-left',
-  '.reveal-slide-right',
-  '.reveal-scale',
-  '.reveal-stagger'
-];
-document.querySelectorAll(revealSelectors.join(',')).forEach(element => observer.observe(element));
-
-// 3D Tilt Hover Effects
-document.querySelectorAll('.tilt-hover, .premium-tilt-card').forEach(card => {
-  let frame = 0;
-  let latestEvent = null;
-  const isPremiumCard = card.classList.contains('premium-tilt-card');
-  const maxTilt = isPremiumCard ? 3.5 : 4.5;
-  const lift = isPremiumCard ? -4 : 0;
-  if (isPremiumCard && card.classList.contains('visible')) {
-    card.style.transitionDelay = '0ms';
-  }
-
-  function resetTilt() {
-    if (frame) cancelAnimationFrame(frame);
-    frame = 0;
-    latestEvent = null;
-    if (card.classList.contains('dashboard')) {
-      card.style.transform = 'perspective(1000px) rotateY(-2deg)';
-    } else {
-      card.style.transform = 'perspective(1000px) rotateX(0deg) rotateY(0deg)';
-    }
-  }
-
-  function updateTilt() {
-    frame = 0;
-    if (!latestEvent) return;
-
-    const rect = card.getBoundingClientRect();
-    const x = latestEvent.clientX - rect.left;
-    const y = latestEvent.clientY - rect.top;
-    const centerX = rect.width / 2;
-    const centerY = rect.height / 2;
-    const rotateX = -((y - centerY) / centerY) * maxTilt;
-    const rotateY = ((x - centerX) / centerX) * maxTilt;
-
-    card.style.setProperty('--mouse-x', `${x}px`);
-    card.style.setProperty('--mouse-y', `${y}px`);
-    card.style.transform = `perspective(1000px) translate3d(0, ${lift}px, 0) rotateX(${rotateX}deg) rotateY(${rotateY}deg)`;
-  }
-
-  card.addEventListener('mousemove', event => {
-    if (isPremiumCard) card.style.transitionDelay = '0ms';
-    latestEvent = event;
-    if (!frame) frame = requestAnimationFrame(updateTilt);
-  });
-
-  card.addEventListener('mouseleave', resetTilt);
-});
-
-
-// AI phone assistant demo: qualifies a lead before handing it to AIONEX.
-const callbotDemo = document.querySelector('#callbot-demo');
-const callbotDialogue = callbotDemo?.querySelector('[data-callbot-dialogue]');
-const callbotForm = callbotDemo?.querySelector('[data-callbot-form]');
-const callbotProgress = callbotDemo?.querySelector('[data-callbot-progress]');
-const callbotStatus = callbotDemo?.querySelector('[data-callbot-status]');
-const callbotResult = callbotDemo?.querySelector('[data-callbot-result]');
-const CALLBOT_STORAGE = 'aionex-callbot-leads';
-const callbotQuestions = [
-  {
-    key: 'companyType',
-    title: 'Welche Art von Unternehmen ruft gerade an?',
-    prompt: 'Der Assistent startet mit der Branche, damit Bedarf und Sprache direkt passen.',
-    options: [
-      'Bauunternehmen',
-      'Handwerksbetrieb',
-      'Kosmetikstudio',
-      'Immobilienmakler',
-      'Reinigungsfirma',
-      'Coach oder Beratung',
-      'Lokaler Dienstleister',
-    ],
-  },
-  {
-    key: 'currentWebsite',
-    title: 'Gibt es bereits eine Website?',
-    prompt: 'So erkennt AIONEX, ob ein Neubau, Redesign oder ein zusätzlicher Assistent sinnvoll ist.',
-    options: [
-      'Ja, aber sie bringt zu wenige Anfragen',
-      'Ja, sie ist veraltet',
-      'Ja, sie funktioniert gut',
-      'Nein, wir brauchen eine neue Website',
-    ],
-  },
-  {
-    key: 'problem',
-    title: 'Was ist aktuell das größte Problem?',
-    prompt: 'Der Assistent qualifiziert nicht nur Interesse, sondern den geschäftlichen Schmerz.',
-    options: [
-      'Zu viele verpasste Anrufe',
-      'Antworten dauern zu lange',
-      'Zu wenig qualifizierte Anfragen',
-      'Manuelle Terminabstimmung',
-      'Keine strukturierte Lead-Übersicht',
-    ],
-  },
-  {
-    key: 'interestedSolution',
-    title: 'Welche Lösung klingt am passendsten?',
-    prompt: 'Bei AI-Telefon und AI-Chatbot wird der Lead für AIONEX besonders markiert.',
-    options: [
-      'AI-Telefonassistent',
-      'AI-Chatbot',
-      'Website oder Redesign',
-      'CRM & Automatisierung',
-      'Komplettsystem',
-    ],
-  },
-  {
-    key: 'timeline',
-    title: 'Wann soll die Lösung starten?',
-    prompt: 'Dringlichkeit ist ein klares Signal für die Priorisierung.',
-    options: [
-      'Sofort oder in den nächsten 2 Wochen',
-      'In 1 bis 2 Monaten',
-      'Dieses Quartal',
-      'Nur erste Orientierung',
-    ],
-  },
-  {
-    key: 'budget',
-    title: 'Ist ein Budget grundsätzlich eingeplant?',
-    prompt: 'Der Assistent nennt keine Preise, sammelt aber den Rahmen für die Einschätzung.',
-    options: [
-      'Budget ist eingeplant',
-      'Budget wird gerade geklärt',
-      'Noch kein Budget',
-      'Erst Angebot einschätzen lassen',
-    ],
-  },
-];
-const callbotState = { step: 0, answers: {} };
-
-function createCallbotNode(tag, className, text) {
-  const element = document.createElement(tag);
-  if (className) element.className = className;
-  if (text) element.textContent = text;
-  return element;
-}
-
-function setCallbotProgress(percent) {
-  if (callbotProgress) callbotProgress.style.width = `${Math.max(0, Math.min(100, percent))}%`;
-}
-
-function getCallbotScore(answers) {
-  const urgent = /sofort|nächsten 2 wochen|dieses quartal/i.test(answers.timeline || '');
-  const hasBudget = /budget ist eingeplant|budget wird gerade geklärt/i.test(answers.budget || '');
-  const hasWebsite = /^ja/i.test(answers.currentWebsite || '');
-  const prioritySolution = /ai-telefon|ai-chatbot|automatisierung|komplettsystem/i.test(answers.interestedSolution || '');
-  const hasBusiness = Boolean((answers.companyType || '').trim());
-
-  if (urgent && hasBudget && hasWebsite) return 'hot';
-  if (prioritySolution && hasBusiness) return 'priority';
-  return 'cold';
-}
-
-function getCallbotScoreLabel(score) {
-  if (score === 'hot') return 'Hot Lead';
-  if (score === 'priority') return 'Priority Lead';
-  return 'Cold Lead';
-}
-
-function renderCallbotHistory() {
-  const entries = Object.values(callbotState.answers).filter(Boolean);
-  if (!entries.length) return null;
-  const history = createCallbotNode('div', 'callbot-history');
-  entries.slice(-4).forEach(answer => {
-    history.appendChild(createCallbotNode('span', '', answer));
-  });
-  return history;
-}
-
-function renderCallbotQuestion() {
-  if (!callbotDialogue || !callbotForm || !callbotResult) return;
-  callbotForm.hidden = true;
-  callbotResult.hidden = true;
-  callbotResult.className = 'callbot-result';
-  callbotDialogue.hidden = false;
-
-  const question = callbotQuestions[callbotState.step];
-  if (!question) {
-    renderCallbotContactStep();
-    return;
-  }
-
-  callbotDialogue.replaceChildren();
-  if (callbotStatus) callbotStatus.textContent = 'Demo-Anruf läuft';
-  setCallbotProgress(((callbotState.step + 1) / (callbotQuestions.length + 1)) * 100);
-
-  const meta = createCallbotNode('div', 'callbot-meta');
-  meta.appendChild(createCallbotNode('span', '', `Schritt ${callbotState.step + 1} von ${callbotQuestions.length + 1}`));
-  meta.appendChild(createCallbotNode('span', '', 'Qualifizierung'));
-
-  const questionBox = createCallbotNode('div', 'callbot-question');
-  questionBox.appendChild(createCallbotNode('h3', '', question.title));
-  questionBox.appendChild(createCallbotNode('p', '', question.prompt));
-
-  const options = createCallbotNode('div', 'callbot-options');
-  question.options.forEach(optionText => {
-    const option = createCallbotNode('button', 'callbot-option', optionText);
-    option.type = 'button';
-    option.addEventListener('click', () => {
-      callbotState.answers[question.key] = optionText;
-      callbotState.step += 1;
-      renderCallbotQuestion();
-    });
-    options.appendChild(option);
-  });
-
-  const history = renderCallbotHistory();
-  callbotDialogue.append(meta, questionBox, options);
-  if (history) callbotDialogue.appendChild(history);
-}
-
-function renderCallbotContactStep() {
-  if (!callbotDialogue || !callbotForm || !callbotResult) return;
-  callbotDialogue.replaceChildren();
-  callbotForm.hidden = false;
-  callbotResult.hidden = true;
-  callbotResult.className = 'callbot-result';
-  if (callbotStatus) callbotStatus.textContent = 'Kontakt wird aufgenommen';
-  setCallbotProgress(92);
-
-  const score = getCallbotScore(callbotState.answers);
-  const meta = createCallbotNode('div', 'callbot-meta');
-  meta.appendChild(createCallbotNode('span', '', `Schritt ${callbotQuestions.length + 1} von ${callbotQuestions.length + 1}`));
-  meta.appendChild(createCallbotNode('span', '', getCallbotScoreLabel(score)));
-
-  const questionBox = createCallbotNode('div', 'callbot-question');
-  questionBox.appendChild(createCallbotNode('h3', '', 'Fast fertig. Wohin soll AIONEX sich melden?'));
-  questionBox.appendChild(createCallbotNode('p', '', 'Der Assistent hat den Bedarf erkannt. Jetzt werden Kontaktdaten und Einwilligung für die Bearbeitung erfasst.'));
-
-  const history = renderCallbotHistory();
-  callbotDialogue.append(meta, questionBox);
-  if (history) callbotDialogue.appendChild(history);
-  window.setTimeout(() => callbotForm.querySelector('input')?.focus(), 80);
-}
-
-function buildCallbotSummary(payload) {
-  return [
-    `Branche: ${payload.companyType}`,
-    `Website: ${payload.currentWebsite}`,
-    `Problem: ${payload.problem}`,
-    `Lösung: ${payload.interestedSolution}`,
-    `Start: ${payload.timeline}`,
-    `Budget: ${payload.budget}`,
-    `Lead Score: ${getCallbotScoreLabel(payload.leadScore)}`,
-    payload.websiteLink ? `Website-Link: ${payload.websiteLink}` : '',
-    payload.message ? `Notiz: ${payload.message}` : '',
-  ].filter(Boolean).join('\n');
-}
-
-function saveCallbotLead(payload) {
-  try {
-    const leads = JSON.parse(localStorage.getItem(CALLBOT_STORAGE) || '[]');
-    leads.push(payload);
-    localStorage.setItem(CALLBOT_STORAGE, JSON.stringify(leads.slice(-50)));
-  } catch (error) {
-    console.warn('Callbot local lead storage failed', error);
-  }
-}
-
-function buildCallbotPayload(formData) {
-  const createdAt = new Date().toISOString();
-  const answers = { ...callbotState.answers };
-  const payload = {
-    name: String(formData.get('name') || '').trim(),
-    email: String(formData.get('email') || '').trim(),
-    phone: String(formData.get('phone') || '').trim(),
-    companyType: answers.companyType || '',
-    currentWebsite: answers.currentWebsite || '',
-    problem: answers.problem || '',
-    interestedSolution: answers.interestedSolution || '',
-    timeline: answers.timeline || '',
-    budget: answers.budget || '',
-    websiteLink: String(formData.get('websiteLink') || '').trim(),
-    message: String(formData.get('message') || '').trim(),
-    leadScore: getCallbotScore(answers),
-    consent: formData.get('consent') === 'on',
-    createdAt,
-  };
-  payload.message = [payload.message, buildCallbotSummary(payload)].filter(Boolean).join('\n\n');
-  return payload;
-}
-
-function appendCallbotSummaryRow(container, label, value) {
-  const row = createCallbotNode('div');
-  row.appendChild(createCallbotNode('span', '', label));
-  row.appendChild(createCallbotNode('span', '', value || '-'));
-  container.appendChild(row);
-}
-
-function renderCallbotResult(payload, hasError = false) {
-  if (!callbotDialogue || !callbotForm || !callbotResult) return;
-  callbotDialogue.hidden = true;
-  callbotForm.hidden = true;
-  callbotResult.hidden = false;
-  callbotResult.className = hasError ? 'callbot-result error' : 'callbot-result';
-  callbotResult.replaceChildren();
-  setCallbotProgress(100);
-  if (callbotStatus) callbotStatus.textContent = hasError ? 'Lokal gesichert' : 'Lead gesendet';
-
-  const title = hasError ? 'Lead lokal gesichert' : 'Lead wurde vorbereitet';
-  const text = hasError
-    ? 'Die Demo hat Ihre Angaben lokal gespeichert. Bitte kontaktieren Sie AIONEX zusätzlich per E-Mail, falls keine Rückmeldung kommt.'
-    : 'Vielen Dank. Ihre Anfrage wurde gesendet und kann jetzt mit einer passenden Empfehlung beantwortet werden.';
-  callbotResult.appendChild(createCallbotNode('h3', '', title));
-  callbotResult.appendChild(createCallbotNode('p', '', text));
-
-  const summary = createCallbotNode('div', 'callbot-summary');
-  appendCallbotSummaryRow(summary, 'Branche', payload.companyType);
-  appendCallbotSummaryRow(summary, 'Problem', payload.problem);
-  appendCallbotSummaryRow(summary, 'Lösung', payload.interestedSolution);
-  appendCallbotSummaryRow(summary, 'Start', payload.timeline);
-  callbotResult.appendChild(summary);
-  callbotResult.appendChild(createCallbotNode('span', 'callbot-score', getCallbotScoreLabel(payload.leadScore)));
-
-  const restart = createCallbotNode('button', 'btn btn-ghost', 'Demo neu starten');
-  restart.type = 'button';
-  restart.style.marginTop = '16px';
-  restart.addEventListener('click', resetCallbotDemo);
-  callbotResult.appendChild(restart);
-}
-
-async function submitCallbotLead(payload) {
-  const response = await fetch(`${AIONEX_API_BASE}/api/assistant-lead`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify(payload),
-  });
-  if (!response.ok) throw new Error(`HTTP ${response.status}`);
-  return response.json();
-}
-
-function resetCallbotDemo() {
-  callbotState.step = 0;
-  callbotState.answers = {};
-  callbotForm?.reset();
-  renderCallbotQuestion();
-  window.setTimeout(() => callbotDemo?.querySelector('.callbot-option')?.focus(), 140);
-}
-
-document.querySelectorAll('[data-callbot-start]').forEach(button => {
-  button.addEventListener('click', () => {
-    resetCallbotDemo();
-    callbotDemo?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  });
-});
-
-callbotForm?.addEventListener('submit', async event => {
-  event.preventDefault();
-  if (!callbotForm.reportValidity()) return;
-  const submitButton = callbotForm.querySelector('[type="submit"]');
-  const originalSubmitHtml = submitButton?.innerHTML;
-  const payload = buildCallbotPayload(new FormData(callbotForm));
-  saveCallbotLead(payload);
-
-  if (submitButton) {
-    submitButton.disabled = true;
-    submitButton.textContent = 'Lead wird gesendet...';
-  }
-
-  try {
-    await submitCallbotLead(payload);
-    renderCallbotResult(payload);
-  } catch (error) {
-    console.warn('Callbot lead email failed', error);
-    renderCallbotResult(payload, true);
-  } finally {
-    if (submitButton) {
-      submitButton.disabled = false;
-      submitButton.innerHTML = originalSubmitHtml;
-    }
-  }
-});
-
-renderCallbotQuestion();
-
-// AIONEX AI chat — adapted from the Corex ChatWidget API contract.
-const aiChat = document.querySelector('#ai-chat');
-const aiChatLaunch = aiChat?.querySelector('.ai-chat-launch');
-const aiChatPanel = aiChat?.querySelector('.ai-chat-panel');
-const aiChatClose = aiChat?.querySelector('.ai-chat-close');
-const aiChatBody = aiChat?.querySelector('.ai-chat-body');
-const aiChatMessages = aiChat?.querySelector('.ai-chat-messages');
-const aiChatForm = aiChat?.querySelector('.ai-chat-form');
-const aiChatInput = aiChatForm?.querySelector('input');
-const aiChatTyping = aiChat?.querySelector('.ai-chat-typing');
-const aiChatError = aiChat?.querySelector('.ai-chat-error');
-const aiEngineStatus = aiChat?.querySelector('.ai-engine-status');
-const AI_CHAT_STORAGE = 'aionex_chat_v2';
-const AI_SESSION_STORAGE = 'aionex_chat_session';
-const AI_LEAD_SENT_STORAGE = 'aionex_chat_lead_sent';
-const AI_CHAT_API = AIONEX_API_BASE;
-let aiMessages = [];
-let aiStreaming = false;
-
-function getAiSessionId() {
-  let sessionId = localStorage.getItem(AI_SESSION_STORAGE);
-  if (!sessionId) {
-    sessionId = crypto.randomUUID?.() || Math.random().toString(36).slice(2);
-    localStorage.setItem(AI_SESSION_STORAGE, sessionId);
-  }
-  return sessionId;
-}
-
-function saveAiMessages() {
-  localStorage.setItem(AI_CHAT_STORAGE, JSON.stringify(aiMessages.slice(-100)));
-}
-
-function sanitizeAiMessages(messages) {
-  if (!Array.isArray(messages)) return [];
-  return messages
-    .filter(message =>
-      message
-      && (message.role === 'user' || message.role === 'assistant')
-      && typeof message.content === 'string'
-    )
-    .map(message => ({
-      role: message.role,
-      content: message.content.trim().slice(0, 2000),
-    }))
-    .filter(message => message.content.length > 0);
-}
-
-function extractChatLead(messages) {
-  const transcript = messages.map(message => message.content).join('\n');
-  const email = transcript.match(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/i)?.[0];
-  const phone = transcript.match(/(?:\+?\d[\d\s().-]{7,}\d)/)?.[0]?.trim();
-  if (!email || !phone) return null;
-
-  const nameMatch = transcript.match(/(?:name|ich heiße|mein name ist|меня зовут|имя)\s*[:\-]?\s*([A-Za-zÀ-žА-Яа-яЁё\s'-]{2,60})/i);
-  const fullName = nameMatch?.[1]?.trim().replace(/\s+/g, ' ') || '';
-  const [firstName, ...lastNameParts] = fullName.split(' ').filter(Boolean);
-  return {
-    firstName: firstName || 'Chat',
-    lastName: lastNameParts.join(' ') || 'Kontakt',
-    phone,
-    email,
-    consent: true,
-    source: 'AI Chat',
-    message: transcript.slice(-1800),
-  };
-}
-
-async function sendChatLeadIfReady() {
-  const sessionId = getAiSessionId();
-  if (localStorage.getItem(`${AI_LEAD_SENT_STORAGE}:${sessionId}`)) return;
-  const lead = extractChatLead(aiMessages);
-  if (!lead) return;
-
-  try {
-    const response = await fetch(`${AIONEX_API_BASE}/api/lead`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify(lead),
-    });
-    if (!response.ok) throw new Error(`HTTP ${response.status}`);
-    localStorage.setItem(`${AI_LEAD_SENT_STORAGE}:${sessionId}`, new Date().toISOString());
-  } catch (error) {
-    console.warn('AI chat lead email failed', error);
-  }
-}
-
-function createAiMessage(message, streaming = false) {
-  const row = document.createElement('div');
-  row.className = `ai-message ai-message-${message.role}`;
-  if (message.role === 'assistant') {
-    const avatar = document.createElement('div');
-    avatar.className = 'ai-mini-avatar';
-    avatar.innerHTML = '<svg><use href="#i-bot"/></svg>';
-    row.appendChild(avatar);
-  }
-  const bubble = document.createElement('p');
-  bubble.textContent = message.content;
-  if (streaming) bubble.classList.add('streaming');
-  row.appendChild(bubble);
-  return { row, bubble };
-}
-
-function renderAiHistory() {
-  if (!aiChatMessages) return;
-  aiChatMessages.replaceChildren();
-  aiMessages.forEach(message => aiChatMessages.appendChild(createAiMessage(message).row));
-}
-
-try {
-  const stored = JSON.parse(localStorage.getItem(AI_CHAT_STORAGE) || '[]');
-  aiMessages = sanitizeAiMessages(stored);
-  if (!Array.isArray(stored) || stored.length !== aiMessages.length) saveAiMessages();
-} catch {
-  aiMessages = [];
-  localStorage.removeItem(AI_CHAT_STORAGE);
-}
-renderAiHistory();
-
-function isAiEnglish() {
-  return (document.documentElement.lang || 'de').startsWith('en');
-}
-
-let aiHealthChecked = false;
-
-function prewarmAiApi() {
-  fetch(`${AI_CHAT_API}/api/health`).catch(() => {});
-}
-
-async function checkAiEngineHealth() {
-  setAiEngineStatus();
-  try {
-    const controller = new AbortController();
-    const timeout = window.setTimeout(() => controller.abort(), 12000);
-    await fetch(`${AI_CHAT_API}/api/health`, { signal: controller.signal });
-    window.clearTimeout(timeout);
-  } catch {
-    window.setTimeout(prewarmAiApi, 2000);
-  }
-}
-
-function setAiChatOpen(open) {
-  aiChat?.classList.toggle('open', open);
-  aiChatPanel?.setAttribute('aria-hidden', String(!open));
-  aiChatLaunch?.setAttribute('aria-expanded', String(open));
-  if (open) {
-    if (!aiHealthChecked) {
-      aiHealthChecked = true;
-      checkAiEngineHealth();
-    }
-    window.setTimeout(() => aiChatInput?.focus(), 180);
-  }
-}
-
-function scrollAiChat() {
-  requestAnimationFrame(() => {
-    if (aiChatBody) aiChatBody.scrollTop = aiChatBody.scrollHeight;
-  });
-}
-
-function showAiError() {
-  if (!aiChatError) return;
-  aiChatError.textContent = '';
-  aiChatError.hidden = true;
-}
-
-function setAiEngineStatus() {
-  if (!aiEngineStatus) return;
-  aiEngineStatus.textContent = isAiEnglish() ? 'OpenAI connected' : 'OpenAI verbunden';
-}
-
-function getAiGracefulReply() {
-  return isAiEnglish()
-    ? 'Thanks for your message. Please send your question again in a few seconds, or click "Book a free consultation" below and our team will get back to you within 24 hours.'
-    : 'Vielen Dank für Ihre Nachricht. Bitte senden Sie Ihre Frage in wenigen Sekunden erneut, oder klicken Sie unten auf „Kostenlos beraten lassen". Das AIONEX Team meldet sich innerhalb von 24 Stunden.';
-}
-
-const AI_PRICE_QUESTION_PATTERN = /preis|kost|kosten|budget|price|cost|pricing|€|eur|was kostet|wie viel|сколько|стоим|цена/i;
-const AI_PRICE_CONTENT_PATTERN = /\d[\d\s.,]*\s*(?:€|eur|euro)|(?:ab|from|starting at)\s*\d|\b990\b|\b1[\s.]?990\b|\b2[\s.]?990\b|\b3[\s.]?990\b/i;
-
-function isAiPriceQuestion(text) {
-  return AI_PRICE_QUESTION_PATTERN.test(text || '');
-}
-
-function containsAiPriceInfo(text) {
-  return AI_PRICE_CONTENT_PATTERN.test(text || '');
-}
-
-function getAiConsultationReply() {
-  return isAiEnglish()
-    ? 'Pricing depends on your individual project scope, so we discuss that in a free consultation. Click "Book a free consultation" below, or share your name, email and phone number and the AIONEX team will get back to you within 24 hours.'
-    : 'Die genaue Einschätzung hängt vom Umfang ab. Nach den ersten Informationen kann das Aionex-Team Ihnen ein konkretes Angebot vorbereiten.';
-}
-
-function sanitizeAssistantReply(content, userQuestion) {
-  if (isAiPriceQuestion(userQuestion) || containsAiPriceInfo(content)) {
-    return getAiConsultationReply();
-  }
-  return content;
-}
-
-function removePartialAssistantMessage(assistantElements) {
-  assistantElements?.row?.remove();
-}
-
-async function appendAssistantReply(content) {
-  const assistantMessage = { role: 'assistant', content };
-  const assistantElements = createAiMessage(assistantMessage);
-  aiChatMessages.appendChild(assistantElements.row);
-  aiMessages.push(assistantMessage);
-  saveAiMessages();
-  scrollAiChat();
-}
-
-async function consumeAiChatStream(response, assistantMessage, assistantElements) {
-  const reader = response.body.getReader();
-  const decoder = new TextDecoder();
-  let buffer = '';
-  let complete = false;
-
-  while (!complete) {
-    const { done, value } = await reader.read();
-    if (done) break;
-    buffer += decoder.decode(value, { stream: true });
-    const lines = buffer.split('\n');
-    buffer = lines.pop() || '';
-    for (const line of lines) {
-      if (!line.startsWith('data: ')) continue;
-      let event;
-      try {
-        event = JSON.parse(line.slice(6));
-      } catch {
-        continue;
-      }
-      if (event.error) throw new Error(event.error);
-      if (event.done) {
-        complete = true;
-        break;
-      }
-      if (event.content) {
-        if (!assistantElements) {
-          aiChatTyping.hidden = true;
-          assistantElements = createAiMessage(assistantMessage, true);
-          aiChatMessages.appendChild(assistantElements.row);
-        }
-        assistantMessage.content += event.content;
-        assistantElements.bubble.textContent = assistantMessage.content;
-        scrollAiChat();
-      }
-    }
-  }
-
-  if (assistantElements) assistantElements.bubble.classList.remove('streaming');
-  return { assistantMessage, assistantElements };
-}
-
-async function requestAiChat(body, maxAttempts = 2) {
-  let lastError;
-  for (let attempt = 1; attempt <= maxAttempts; attempt += 1) {
+  function store(key, value) {
     try {
-      const controller = new AbortController();
-      const timeout = window.setTimeout(() => controller.abort(), 60000);
-      const response = await fetch(`${AI_CHAT_API}/api/chat`, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        signal: controller.signal,
-        body: JSON.stringify(body),
+      if (value === undefined) return window.localStorage.getItem(key);
+      if (value === null) window.localStorage.removeItem(key); else window.localStorage.setItem(key, value);
+    } catch (e) { /* storage can be blocked */ }
+    return null;
+  }
+
+  /* ---------- Colour scheme ---------- */
+  $$('[data-theme-toggle]').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+      root.dataset.theme = next;
+      store('aionex-theme', next);
+    });
+  });
+
+  /* ---------- Scroll: progress bar, back to top, hero parallax ---------- */
+  var progress = $('.ax-prog');
+  var parallax = $('.ax-par');
+  var scrollQueued = false;
+  function onScroll() {
+    if (scrollQueued) return;
+    scrollQueued = true;
+    window.requestAnimationFrame(function () {
+      scrollQueued = false;
+      var y = Math.max(0, window.scrollY || window.pageYOffset || 0);
+      var max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      if (progress) progress.style.transform = 'scaleX(' + Math.min(1, y / max).toFixed(4) + ')';
+      root.classList.toggle('ax-attop', y < 320);
+      if (parallax && !reduceMotion && y < 1400) parallax.style.transform = 'translateY(' + Math.round(y * 0.12) + 'px)';
+    });
+  }
+  root.classList.add('ax-attop');
+  onScroll();
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+
+  $$('[data-to-top]').forEach(function (link) {
+    link.addEventListener('click', function (event) {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+  });
+
+  /* ---------- Scroll reveal and floating cards ---------- */
+  (function () {
+    if (reduceMotion || !('IntersectionObserver' in window)) return;
+    var picked = $$('section h2, section h2 + p, .ax-fl, details, section ol > li').filter(function (node) {
+      return !node.closest('#top');
+    });
+    var items = picked.filter(function (node) {
+      return !picked.some(function (other) { return other !== node && other.contains(node); });
+    });
+    var seen = new Map();
+    items.forEach(function (node) {
+      var n = seen.get(node.parentNode) || 0;
+      seen.set(node.parentNode, n + 1);
+      node.style.transitionDelay = Math.min(n, 5) * 90 + 'ms';
+      node.classList.add('ax-rv');
+    });
+    root.classList.add('ax-anim');
+    var fired = false;
+    function show(node) {
+      node.classList.add('ax-in');
+      window.setTimeout(function () { node.style.transitionDelay = ''; node.classList.add('ax-done'); }, 1600);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      fired = true;
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) { show(entry.target); io.unobserve(entry.target); }
       });
-      window.clearTimeout(timeout);
-      if (response.status === 422) throw new Error('INVALID_HISTORY');
-      if (!response.ok || !response.body) throw new Error(`HTTP ${response.status}`);
+    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+    items.forEach(function (node) { io.observe(node); });
+    window.setTimeout(function () { if (!fired) items.forEach(show); }, 2500);
+
+    var floating = $$('.ax-fl');
+    floating.forEach(function (node, k) {
+      node.style.animationDuration = (5.2 + (k % 4) * 0.6) + 's';
+      node.style.animationDelay = (-(k % 5) * 1.3) + 's';
+    });
+    var io2 = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) { entry.target.classList.toggle('ax-live', entry.isIntersecting); });
+    }, { threshold: 0 });
+    floating.forEach(function (node) { io2.observe(node); });
+  })();
+
+  /* ---------- Mobile menu ---------- */
+  (function () {
+    var burger = $('[data-menu-toggle]');
+    var menu = $('#ax-mnav');
+    if (!burger || !menu) return;
+    function setOpen(open) {
+      menu.hidden = !open;
+      burger.setAttribute('aria-expanded', String(open));
+    }
+    burger.addEventListener('click', function () { setOpen(menu.hidden); });
+    menu.addEventListener('click', function (event) { if (event.target.closest('a')) setOpen(false); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !menu.hidden) { setOpen(false); burger.focus(); }
+    });
+    document.addEventListener('click', function (event) {
+      if (!menu.hidden && !event.target.closest('.ax-bar')) setOpen(false);
+    });
+    if (window.matchMedia) {
+      var wide = window.matchMedia('(min-width: 1041px)');
+      var onWide = function () { if (wide.matches) setOpen(false); };
+      if (wide.addEventListener) wide.addEventListener('change', onWide); else if (wide.addListener) wide.addListener(onWide);
+    }
+  })();
+
+  /* ---------- Backend ---------- */
+  function postJson(path, body, timeoutMs) {
+    var controller = 'AbortController' in window ? new AbortController() : null;
+    var timer = controller ? window.setTimeout(function () { controller.abort(); }, timeoutMs || 75000) : null;
+    return fetch(API_BASE + path, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify(body),
+      signal: controller ? controller.signal : undefined
+    }).then(function (response) {
+      if (timer) window.clearTimeout(timer);
+      if (!response.ok) throw new Error('HTTP ' + response.status);
       return response;
-    } catch (error) {
-      lastError = error;
-      if (attempt < maxAttempts) {
-        await new Promise(resolve => setTimeout(resolve, 2000));
-        prewarmAiApi();
-      }
-    }
-  }
-  throw lastError;
-}
-
-function initAiChat() {
-  setAiEngineStatus();
-  prewarmAiApi();
-}
-
-async function sendAiMessage(text) {
-  const content = text.trim();
-  if (!content || aiStreaming || !aiChatForm || !aiChatInput) return;
-
-  aiStreaming = true;
-  showAiError();
-  aiChatInput.value = '';
-  aiChatInput.disabled = true;
-  const submitButton = aiChatForm.querySelector('button');
-  if (submitButton) submitButton.disabled = true;
-  aiChat?.querySelector('.ai-chat-starters')?.classList.add('hidden');
-
-  const userMessage = { role: 'user', content };
-  aiMessages = sanitizeAiMessages([...aiMessages, userMessage]);
-  renderAiHistory();
-  saveAiMessages();
-  sendChatLeadIfReady();
-  aiChatTyping.hidden = false;
-  scrollAiChat();
-
-  let assistantMessage = { role: 'assistant', content: '' };
-  let assistantElements = null;
-
-  try {
-    const response = await requestAiChat({
-      messages: aiMessages,
-      sessionId: getAiSessionId(),
-      language: document.documentElement.lang || 'de',
+    }, function (error) {
+      if (timer) window.clearTimeout(timer);
+      throw error;
     });
-    setAiEngineStatus();
-    ({ assistantMessage, assistantElements } = await consumeAiChatStream(
-      response,
-      assistantMessage,
-      assistantElements
-    ));
-    assistantMessage.content = sanitizeAssistantReply(assistantMessage.content, content);
-    if (assistantElements) assistantElements.bubble.textContent = assistantMessage.content;
-    if (assistantMessage.content.trim()) {
-      aiMessages = sanitizeAiMessages([...aiMessages, assistantMessage]);
-      renderAiHistory();
-      saveAiMessages();
-      sendChatLeadIfReady();
-    }
-  } catch (error) {
-    if (String(error?.message) === 'INVALID_HISTORY') {
-      aiMessages = sanitizeAiMessages([userMessage]);
-      saveAiMessages();
-      try {
-        const retryResponse = await requestAiChat({
-          messages: aiMessages,
-          sessionId: getAiSessionId(),
-          language: document.documentElement.lang || 'de',
-        }, 1);
-        setAiEngineStatus();
-        ({ assistantMessage, assistantElements } = await consumeAiChatStream(
-          retryResponse,
-          assistantMessage,
-          assistantElements
-        ));
-        assistantMessage.content = sanitizeAssistantReply(assistantMessage.content, content);
-        if (assistantElements) assistantElements.bubble.textContent = assistantMessage.content;
-        if (assistantMessage.content.trim()) {
-          aiMessages = sanitizeAiMessages([...aiMessages, assistantMessage]);
-          renderAiHistory();
-          saveAiMessages();
-          sendChatLeadIfReady();
-        }
-        return;
-      } catch {
-        // fall through to graceful reply
-      }
-    }
-    removePartialAssistantMessage(assistantElements);
-    await appendAssistantReply(getAiGracefulReply());
-  } finally {
-    aiStreaming = false;
-    aiChatTyping.hidden = true;
-    aiChatInput.disabled = false;
-    if (submitButton) submitButton.disabled = false;
-    aiChatInput.focus();
-    scrollAiChat();
   }
-}
+  // The backend sleeps when idle. A first request wakes it up before somebody writes.
+  var warmed = false;
+  function prewarm() {
+    if (warmed) return;
+    warmed = true;
+    try { fetch(API_BASE + '/api/health').catch(function () { warmed = false; }); } catch (e) { warmed = false; }
+  }
 
-aiChatLaunch?.addEventListener('click', () => setAiChatOpen(true));
-aiChatClose?.addEventListener('click', () => setAiChatOpen(false));
-aiChatForm?.addEventListener('submit', event => {
-  event.preventDefault();
-  sendAiMessage(aiChatInput.value);
-});
-aiChat?.querySelectorAll('.ai-chat-starters button').forEach(button => {
-  button.addEventListener('click', () => sendAiMessage(button.textContent));
-});
-aiChat?.querySelector('.ai-chat-consultation')?.addEventListener('click', () => {
-  setAiChatOpen(false);
-  openLeadModal(aiChatLaunch);
-});
+  var EMAIL_RE = /[^\s@<>(),;:]+@[^\s@<>(),;:]+\.[^\s@<>(),;:.]{2,}/;
+  function parseContact(value) {
+    var text = String(value || '').trim();
+    var email = (text.match(EMAIL_RE) || [''])[0];
+    var rest = email ? text.replace(email, ' ') : text;
+    var phone = rest.replace(/\D/g, '').length >= 6 ? rest.replace(/[^\d+()\/\s.-]/g, ' ').replace(/\s+/g, ' ').trim() : '';
+    return { email: email, phone: phone };
+  }
+  function splitName(value) {
+    var parts = String(value || '').trim().split(/\s+/).filter(Boolean);
+    return { firstName: parts[0] || '', lastName: parts.slice(1).join(' ') };
+  }
+  function sendLead(fields) {
+    return postJson('/api/lead', Object.assign({ consent: true, language: LANG }, fields));
+  }
+  function markInvalid(input, invalid) {
+    if (!input) return;
+    if (invalid) input.setAttribute('aria-invalid', 'true'); else input.removeAttribute('aria-invalid');
+  }
+  function showNote(node, text) {
+    if (!node) return;
+    node.textContent = text || '';
+    node.hidden = !text;
+  }
 
-initAiChat();
+  if (!UI) return;
 
-// Industry tabs (Für wen section)
-const industryTabs = [...document.querySelectorAll('.industry-tabs [role="tab"]')];
-const industryPanels = [...document.querySelectorAll('.industry-panel')];
-
-function activateIndustry(tab) {
-  industryTabs.forEach(t => {
-    const isActive = t === tab;
-    t.classList.toggle('active', isActive);
-    t.setAttribute('aria-selected', String(isActive));
+  /* ---------- Shared state: industry ---------- */
+  var ind = 0;
+  var indListeners = [];
+  function setInd(index, reveal) {
+    ind = Math.max(0, Math.min(IND.length - 1, index));
+    $$('[data-ind]').forEach(function (chip) {
+      chip.setAttribute('aria-pressed', String(Number(chip.getAttribute('data-ind')) === ind));
+    });
+    indListeners.forEach(function (fn) { fn(); });
+    if (reveal) {
+      var target = document.getElementById('leistungen');
+      if (target) target.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'start' });
+    }
+  }
+  $$('[data-ind]').forEach(function (chip) {
+    chip.addEventListener('click', function () { setInd(Number(chip.getAttribute('data-ind'))); });
   });
-  industryPanels.forEach(p => {
-    const isActive = p.dataset.industry === tab.dataset.industry;
-    p.classList.toggle('active', isActive);
-    p.hidden = !isActive;
+  $$('[data-ind-go]').forEach(function (btn) {
+    btn.addEventListener('click', function () { setInd(Number(btn.getAttribute('data-ind-go')), true); });
   });
-}
 
-industryTabs.forEach((tab, index) => {
-  tab.addEventListener('click', () => activateIndustry(tab));
-  tab.addEventListener('keydown', event => {
-    if (event.key !== 'ArrowRight' && event.key !== 'ArrowLeft') return;
-    event.preventDefault();
-    const offset = event.key === 'ArrowRight' ? 1 : -1;
-    const next = industryTabs[(index + offset + industryTabs.length) % industryTabs.length];
-    next.focus();
-    activateIndustry(next);
-  });
-});
+  /* ---------- Phone demo ---------- */
+  (function () {
+    var itemsBox = $('[data-p-items]');
+    if (!itemsBox || !IND.length) return;
+    var P = UI.p;
+    var clockEl = $('[data-p-clock]'), barsEl = $('[data-p-bars]'), titleEl = $('[data-p-title]'), subEl = $('[data-p-sub]');
+    var stepEl = $('[data-p-step]'), capEl = $('[data-p-caption]');
+    var playBtn = $('[data-p-play]'), prevBtn = $('[data-p-prev]'), nextBtn = $('[data-p-next]');
+    var tabs = $$('[data-svc]');
+    var phone = $('.vc-phone');
 
-// Hero visual: kick counters + chart draw on load (hero has no reveal classes),
-// plus a gentle scroll parallax on desktop.
-const heroVisual = document.querySelector('.hero-visual');
-const reduceMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
-
-window.setTimeout(() => {
-  heroVisual?.querySelectorAll('.stat-count').forEach(animateValue);
-  heroVisual?.querySelectorAll('.animate-draw').forEach(path => {
-    const length = path.getTotalLength();
-    path.style.strokeDasharray = length;
-    path.style.strokeDashoffset = length;
-    path.getBoundingClientRect();
-    path.classList.add('drawn');
-    path.style.strokeDashoffset = '0';
-  });
-}, reduceMotionQuery.matches ? 0 : 600);
-
-// Before/After slider: drag via invisible range input + one auto-sweep on reveal
-const baSlider = document.querySelector('[data-ba]');
-const baRange = baSlider?.querySelector('.ba-range');
-
-function setBaPosition(value) {
-  baSlider?.style.setProperty('--ba', `${value}%`);
-}
-
-baRange?.addEventListener('input', () => setBaPosition(baRange.value));
-
-if (baSlider && baRange) {
-  const baObserver = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (!entry.isIntersecting) return;
-      baObserver.disconnect();
-      if (reduceMotionQuery.matches) return;
-      const start = performance.now();
-      const duration = 1800;
-      const sweep = now => {
-        const t = Math.min((now - start) / duration, 1);
-        const eased = 1 - Math.pow(1 - t, 2);
-        const value = 50 - Math.sin(eased * Math.PI * 2) * 32;
-        setBaPosition(value);
-        baRange.value = value;
-        if (t < 1) requestAnimationFrame(sweep);
+    function item(kind, lines, opts) { return Object.assign({ k: kind, lines: lines }, opts || {}); }
+    function build(I) {
+      var f = function (text) { return fmt(text, I); };
+      var hero = function () { return item('hero', [[I.firm, 'small'], [I.heroTitle, 'head'], [I.heroSub, 'grey']]); };
+      var lead = function (border, title, meta, status, chip, fresh) {
+        return item('lead', [[title, 'strong'], [meta, 'grey'], [status, 'chip', chip]], { b: border, fresh: fresh });
       };
-      requestAnimationFrame(sweep);
-    });
-  }, { threshold: 0.45 });
-  baObserver.observe(baSlider);
-}
-
-let heroParallaxTicking = false;
-function syncHeroParallax() {
-  if (!heroVisual) return;
-  if (reduceMotionQuery.matches || window.innerWidth <= 1024) {
-    heroVisual.style.transform = '';
-    return;
-  }
-  const y = Math.min(window.scrollY, 720);
-  heroVisual.style.transform = `translateY(${(y * 0.06).toFixed(1)}px)`;
-}
-window.addEventListener('scroll', () => {
-  if (heroParallaxTicking) return;
-  heroParallaxTicking = true;
-  window.requestAnimationFrame(() => {
-    syncHeroParallax();
-    heroParallaxTicking = false;
-  });
-}, { passive: true });
-
-// Generalized scroll parallax: any element with data-parallax="<speed>" drifts
-// vertically as it passes through the viewport. The offset is written to the
-// --parallax-y custom property so it composes with existing CSS animations
-// (e.g. the .network pulse). Disabled on small screens and reduced motion.
-const parallaxEls = Array.from(document.querySelectorAll('[data-parallax]'));
-let parallaxTicking = false;
-
-function syncParallax() {
-  if (!parallaxEls.length) return;
-  const disabled = reduceMotionQuery.matches || window.innerWidth <= 1024;
-  const viewH = window.innerHeight || document.documentElement.clientHeight;
-  parallaxEls.forEach(el => {
-    if (disabled) {
-      el.style.removeProperty('--parallax-y');
-      return;
+      var bars = function (a, b, c) { return item('card', [['', 'bar', a], ['', 'bar', b], ['', 'bar', c]]); };
+      var boxes = function (a, b, c) {
+        return item('row3', [[P.st_new + ' ' + a, 'box'], [P.st_cb + ' ' + b, 'box'], [P.st_wip + ' ' + c, 'box']]);
+      };
+      var input = function () { return item('input', [[P.write_msg]]); };
+      var n1 = function (fresh) { return item('note', [[I.n1[0], 'small'], [P.confirm_sent, 'strong'], [I.n1[1], 'grey']], { fresh: fresh }); };
+      var n2 = function (fresh) { return item('note', [[P.reminder_head, 'small'], [I.n2[0], 'strong'], [I.n2[1], 'grey']], { fresh: fresh }); };
+      var L = I.crm;
+      return [
+        { title: ['', P.google, P.site, P.site], sub: ['', P.search, P.service_page, P.request], clock: '21:45', steps: [
+          { cap: f(P.cap_search), items: [
+            item('search', [[I.query]]),
+            item('card', [[P.site + ' › ' + I.path, 'grey'], [I.resTitle, 'blue'], [I.resSnip, 'grey']], { b: 'acc' }),
+            bars('45%', '80%', '62%'),
+            bars('38%', '70%', '55%')] },
+          { cap: f(P.cap_land), items: [
+            hero(), item('btnW', [[P.btn_request]]), item('btnO', [[P.btn_wa]]), item('card', [[P.how, 'strong'], [I.proc, 'grey']])] },
+          { cap: f(P.cap_sent), clock: '21:47', items: [
+            hero(), item('sheet', [[P.your_request, 'small'], [I.req, 'strong'], [P.sent_at, 'chip', 'acc']], { fresh: true })] }] },
+        { title: ['', I.firm], sub: ['', P.bot_sub], clock: '21:47', steps: [
+          { cap: f(P.cap_chat1), items: [item('me', [[I.q1]], { fresh: true }), input()] },
+          { cap: f(P.cap_chat2), items: [item('me', [[I.q1]]), item('bot', [[I.a1]], { fresh: true }), input()] },
+          { cap: f(P.cap_chat3), clock: '21:48', items: [item('me', [[I.q1]]), item('bot', [[I.a1]]), item('me', [[I.q2]], { fresh: true }), input()] },
+          { cap: f(P.cap_chat4), clock: '21:48', items: [item('bot', [[I.a1]]), item('me', [[I.q2]]), item('bot', [[I.a2]], { fresh: true }), item('ok', [[P.sent_to_you]], { fresh: true }), input()] }] },
+        { title: ['', P.crm_title], sub: ['', I.firm], clock: '8:00', steps: [
+          { cap: f(P.cap_crm1), items: [
+            boxes(1, 1, 1),
+            lead('acc', L[0][0], L[0][1], P.st_new, 'acc'), lead('fg', L[1][0], L[1][1], P.st_cb_open, 'fg'), lead('g1', L[2][0], L[2][1], P.st_wip, 'ln')] },
+          { cap: f(P.cap_crm2), items: [
+            boxes(2, 1, 1),
+            lead('acc', I.crmNew[0], I.crmNew[1], P.st_new, 'acc', true), lead('acc', L[0][0], L[0][1], P.st_new, 'acc'), lead('fg', L[1][0], L[1][1], P.st_cb_open, 'fg')] },
+          { cap: f(P.cap_crm3), clock: '8:20', items: [
+            boxes(1, 1, 2),
+            lead('g1', I.crmNew[0], I.crmDone, P.st_wip, 'ln', true), lead('acc', L[0][0], L[0][1], P.st_new, 'acc'), lead('fg', L[1][0], L[1][1], P.st_cb_open, 'fg')] }] },
+        { title: ['', P.notif_title], sub: ['', P.notif_sub], clock: '21:48', steps: [
+          { cap: f(P.cap_auto1), items: [n1(true)] },
+          { cap: f(P.cap_auto2), clock: '9:00', items: [n2(true), n1(false)] },
+          { cap: I.n3cap, clock: '10:00', items: [item('note', [[I.n3[0], 'small'], [I.n3[1], 'strong'], [I.n3[2], 'grey']], { fresh: true }), n2(false), n1(false)] }] }
+      ];
     }
-    const speed = parseFloat(el.dataset.parallax) || 0;
-    const rect = el.getBoundingClientRect();
-    const fromCenter = (rect.top + rect.height / 2) - viewH / 2;
-    el.style.setProperty('--parallax-y', `${(-fromCenter * speed).toFixed(1)}px`);
-  });
-}
+    var cache = {};
+    function scenes() { return cache[ind] || (cache[ind] = build(IND[ind])); }
 
-if (parallaxEls.length) {
-  window.addEventListener('scroll', () => {
-    if (parallaxTicking) return;
-    parallaxTicking = true;
-    window.requestAnimationFrame(() => {
-      syncParallax();
-      parallaxTicking = false;
+    var state = { svc: 0, sp: 0, playing: false };
+    var timer = null;
+    var drawn = '';
+
+    function node(it) {
+      var box = el('div', 'ph-i ph-' + it.k + (it.b ? ' b-' + it.b : '') + (it.fresh ? ' ph-fresh' : ''));
+      it.lines.forEach(function (line) {
+        var kind = line[1];
+        var span = el('span', kind ? 'l-' + kind : '', kind === 'bar' ? '' : line[0]);
+        if (kind === 'chip') span.className += ' c-' + line[2];
+        if (kind === 'bar') span.style.width = line[2];
+        box.appendChild(span);
+      });
+      return box;
+    }
+    function render() {
+      var scene = scenes()[state.svc];
+      var count = scene.steps.length;
+      var ix = Math.min(state.sp, count - 1);
+      var step = scene.steps[ix];
+      var key = ind + ':' + state.svc + ':' + ix;
+      if (key !== drawn) {
+        drawn = key;
+        clockEl.textContent = step.clock || scene.clock;
+        titleEl.textContent = scene.title[Math.min(ix + 1, scene.title.length - 1)] || scene.title[0];
+        subEl.textContent = scene.sub[Math.min(ix + 1, scene.sub.length - 1)] || scene.sub[0];
+        fill(barsEl, scene.steps.map(function (unused, i) { return el('span', i <= ix ? 'on' : ''); }));
+        fill(itemsBox, step.items.map(node));
+        stepEl.textContent = fmt(UI.step, { n: ix + 1, m: count });
+        capEl.textContent = step.cap;
+      }
+      playBtn.textContent = state.playing ? UI.pause : ix >= count - 1 ? UI.again : UI.play;
+      tabs.forEach(function (tab) {
+        tab.setAttribute('aria-pressed', String(Number(tab.getAttribute('data-svc')) === state.svc));
+      });
+    }
+    function stop() { window.clearTimeout(timer); timer = null; }
+    function tick() {
+      if (state.sp >= scenes()[state.svc].steps.length - 1) { stop(); state.playing = false; render(); return; }
+      state.sp += 1;
+      render();
+      timer = window.setTimeout(tick, 2600);
+    }
+    function run(vals) {
+      stop();
+      Object.assign(state, { sp: 0, playing: true }, vals);
+      render();
+      timer = window.setTimeout(tick, 2200);
+    }
+    function set(vals) {
+      stop();
+      Object.assign(state, { playing: false }, vals);
+      render();
+    }
+    function reveal() {
+      if (!phone) return;
+      var rect = phone.getBoundingClientRect(), vh = window.innerHeight || 0;
+      if (rect.top > vh * 0.7 || rect.bottom < vh * 0.3) phone.scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth', block: 'center' });
+    }
+
+    tabs.forEach(function (tab) {
+      tab.addEventListener('click', function () { run({ svc: Number(tab.getAttribute('data-svc')) }); reveal(); });
     });
-  }, { passive: true });
-  window.addEventListener('resize', syncParallax, { passive: true });
-  syncParallax();
-}
+    playBtn.addEventListener('click', function () {
+      var last = scenes()[state.svc].steps.length - 1;
+      if (state.playing) set({});
+      else if (state.sp >= last) run({});
+      else { stop(); state.playing = true; render(); timer = window.setTimeout(tick, 500); }
+    });
+    prevBtn.addEventListener('click', function () { set({ sp: Math.max(0, state.sp - 1) }); });
+    nextBtn.addEventListener('click', function () { set({ sp: Math.min(scenes()[state.svc].steps.length - 1, state.sp + 1) }); });
+    indListeners.push(function () { set({ sp: 0 }); });
+    render();
+  })();
+
+  /* ---------- Package configurator and selection ---------- */
+  var pick = { pkg: null, context: '' };
+  var pickBox = $('[data-pick-box]');
+  var leadForm = $('[data-lead-form]');
+  function pkgLine(index) { return PKG[index].price + ', ' + PKG[index].sub; }
+  function renderPick() {
+    if (!pickBox) return;
+    var hasPkg = typeof pick.pkg === 'number';
+    pickBox.hidden = !hasPkg && !pick.context;
+    var nameEl = $('[data-pick-name]', pickBox), priceEl = $('[data-pick-price]', pickBox);
+    if (hasPkg) {
+      nameEl.textContent = PKG[pick.pkg].name;
+      priceEl.textContent = ', ' + pkgLine(pick.pkg) + (pick.context ? ' · ' + pick.context : '');
+    } else {
+      nameEl.textContent = pick.context;
+      priceEl.textContent = '';
+    }
+  }
+  function choosePkg(index) {
+    pick.pkg = index;
+    var select = leadForm && leadForm.elements.interest;
+    if (select && select.options[index]) select.selectedIndex = index;
+    renderPick();
+  }
+  $$('[data-pick]').forEach(function (link) {
+    link.addEventListener('click', function () { choosePkg(Number(link.getAttribute('data-pick'))); });
+  });
+  $$('[data-context]').forEach(function (link) {
+    link.addEventListener('click', function () { pick.context = link.getAttribute('data-context') || ''; renderPick(); });
+  });
+
+  (function () {
+    var opts = $$('[data-opt]');
+    if (!opts.length || PKG.length < 3) return;
+    var cfg = {};
+    opts.forEach(function (btn) { cfg[btn.getAttribute('data-opt')] = btn.getAttribute('aria-checked') === 'true'; });
+    var hints = {};
+    (DATA.opts || []).forEach(function (opt) { hints[opt.key] = opt.hint; });
+    function current() { return cfg.crm || cfg.auto ? 2 : cfg.ki ? 1 : 0; }
+    function render() {
+      var pk = current();
+      opts.forEach(function (btn) {
+        var key = btn.getAttribute('data-opt');
+        var implied = !cfg[key] && key === 'ki' && pk === 2;
+        btn.setAttribute('aria-checked', String(!!cfg[key] || implied));
+        var hint = $('[data-opt-hint]', btn);
+        if (hint) hint.textContent = implied ? UI.implied : hints[key] || hint.textContent;
+      });
+      $('[data-pkg-name]').textContent = PKG[pk].name;
+      $('[data-pkg-price]').textContent = PKG[pk].price;
+      $('[data-pkg-sub]').textContent = PKG[pk].sub;
+      $('[data-pkg-note]').textContent = PKG[pk].note;
+    }
+    opts.forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var key = btn.getAttribute('data-opt');
+        cfg[key] = !cfg[key];
+        render();
+      });
+    });
+    var choose = $('[data-choose]');
+    if (choose) choose.addEventListener('click', function () { choosePkg(current()); });
+    render();
+  })();
+
+  /* ---------- Request timeline: with and without a system ---------- */
+  (function () {
+    var stage = $('.vd-stage');
+    var logEl = $('[data-d-thread]');
+    if (!stage || !logEl || !IND.length) return;
+    var D = UI.d;
+    var TIMES = ['21:47', '21:48', '21:52', '8:00'];
+    var stops = $$('[data-d-stop]');
+    var modeBtns = $$('[data-d-mode]');
+    var playBtn = $('[data-d-play]'), playLabel = $('[data-d-play-label]'), nextBtn = $('[data-d-next]');
+    var hintEl = $('[data-d-hint]'), threadTitle = $('[data-d-thread-title]');
+    var cardKind = $('[data-d-card-kind]'), cardTitle = $('[data-d-card-title]'), badge = $('[data-d-badge]');
+    var fieldsEl = $('[data-d-fields]'), barEls = $$('[data-d-bars] span');
+    var statusEl = $('[data-d-status]'), statusSub = $('[data-d-status-sub]'), factsTitle = $('[data-d-facts-title]');
+    var ctaMit = $('[data-d-cta-mit]'), ctaOhne = $('[data-d-cta-ohne]');
+
+    function build(I) {
+      var f = function (text) { return fmt(text, I); };
+      var pairs = function (rows) { return rows.map(function (row) { return [f(row[0]), f(row[1])]; }); };
+      return {
+        titles: { mit: D.titles_mit.map(f), ohne: D.titles_ohne.map(f) },
+        status: { mit: pairs(D.status_mit), ohne: pairs(D.status_ohne) },
+        mit: [
+          { t: 0, who: 'sys', text: D.sys_chat, d: 700 },
+          { t: 0, who: 'kundin', label: I.who, text: I.k1, fill: [0], status: 0, d: 1500 },
+          { t: 0, who: 'typing', d: 1000 },
+          { t: 0, who: 'bot', label: D.bot, text: I.b1, answered: true, d: 1900 },
+          { t: 1, who: 'kundin', label: I.who, text: I.k2, fill: [1, 2], d: 1500 },
+          { t: 1, who: 'typing', d: 900 },
+          { t: 1, who: 'bot', label: D.bot, text: I.b2, d: 1900 },
+          { t: 1, who: 'kundin', label: I.who, text: I.k3, fill: [3, 4], status: 1, d: 1600 },
+          { t: 1, who: 'bot', label: D.bot, text: I.b3, d: 2200 },
+          { t: 2, who: 'sys', text: f(D.sys_chan), d: 800 },
+          { t: 2, who: 'note', label: D.msg_to_you, text: I.sum, status: 2, d: 2400 },
+          { t: 2, who: 'ok', text: f(D.confirm_to), d: 1700 },
+          { t: 3, who: 'sys', text: f(D.sys_morning), d: 800 },
+          { t: 3, who: 'note', label: D.your_callback, text: D.callback_text, status: 3, d: 2000 },
+          { t: 3, who: 'ok', text: I.ready, d: 0 }
+        ],
+        ohne: [
+          { t: 0, who: 'sys', text: f(D.sys_phone), d: 700 },
+          { t: 0, who: 'note', label: D.tel, text: D.incoming, status: 0, d: 1600 },
+          { t: 0, who: 'bad', text: f(D.nobody), d: 1900 },
+          { t: 1, who: 'sys', text: D.sys_site, d: 800 },
+          { t: 1, who: 'note', label: D.contact_page, text: I.contact, status: 1, d: 2000 },
+          { t: 1, who: 'bad', text: f(D.closes_page), d: 1700 },
+          { t: 2, who: 'sys', text: D.sys_google, d: 800 },
+          { t: 2, who: 'note', label: D.next_result, text: f(D.goes_other), status: 2, d: 2200 },
+          { t: 3, who: 'sys', text: f(D.sys_morning), d: 800 },
+          { t: 3, who: 'note', label: D.tel, text: D.missed, status: 3, d: 1800 },
+          { t: 3, who: 'bad', text: D.unknown_who, d: 0 }
+        ]
+      };
+    }
+    var cache = {};
+    function demo() { return cache[ind] || (cache[ind] = build(IND[ind])); }
+
+    var state = { mode: 'mit', beat: 1, playing: false };
+    var timer = null;
+    var drawnKey = '', drawnBeat = -1;
+
+    function script() { return demo()[state.mode]; }
+    function clamp() { state.beat = Math.max(0, Math.min(state.beat, script().length - 1)); }
+    function message(entry, fresh) {
+      var typing = entry.who === 'typing';
+      var box = el('div', 'dm-' + entry.who + (fresh && !typing ? ' dm-new' : ''));
+      if (typing) box.setAttribute('data-typing', '');
+      if (entry.label) box.appendChild(el('span', 'dm-lab', entry.label));
+      box.appendChild(document.createTextNode(typing ? D.typing : entry.text));
+      return box;
+    }
+    function renderThread(sc) {
+      var key = ind + ':' + state.mode;
+      var from = 0;
+      if (key === drawnKey && state.beat === drawnBeat) return;
+      if (key === drawnKey && state.beat > drawnBeat) {
+        from = drawnBeat + 1;
+        $$('[data-typing]', logEl).forEach(function (n) { n.remove(); });
+        $$('.dm-new', logEl).forEach(function (n) { n.classList.remove('dm-new'); });
+      } else {
+        fill(logEl, []);
+      }
+      for (var j = from; j <= state.beat; j += 1) {
+        if (sc[j].who === 'typing' && j !== state.beat) continue;
+        logEl.appendChild(message(sc[j], j === state.beat));
+      }
+      drawnKey = key;
+      drawnBeat = state.beat;
+    }
+    function render() {
+      clamp();
+      var I = IND[ind], data = demo(), sc = script();
+      var mit = state.mode === 'mit';
+      var beat = state.beat, t = sc[beat].t, done = beat >= sc.length - 1;
+
+      stage.setAttribute('data-mode', state.mode);
+      modeBtns.forEach(function (btn) { btn.setAttribute('aria-pressed', String(btn.getAttribute('data-d-mode') === state.mode)); });
+      playBtn.setAttribute('data-playing', String(state.playing));
+      playLabel.textContent = state.playing ? UI.pause : done ? UI.d_again : UI.d_play;
+
+      stops.forEach(function (stopBtn, i) {
+        var title = data.titles[state.mode][i];
+        stopBtn.setAttribute('data-s', i === t ? 'cur' : i < t ? 'past' : 'next');
+        stopBtn.setAttribute('aria-pressed', String(i === t));
+        stopBtn.setAttribute('aria-label', fmt(D.rail_aria, { t: TIMES[i], title: title }));
+        var label = $('.vd-railtitle', stopBtn);
+        if (label) label.textContent = title;
+      });
+      hintEl.hidden = !(beat <= 1 && !state.playing);
+      threadTitle.textContent = mit ? D.thread_mit : D.thread_ohne;
+      renderThread(sc);
+
+      var filled = {}, statusIx = 0, answered = false;
+      sc.forEach(function (entry, j) {
+        if (j > beat) return;
+        (entry.fill || []).forEach(function (k) { filled[k] = j; });
+        if (typeof entry.status === 'number') statusIx = entry.status;
+        if (entry.answered) answered = true;
+      });
+      var count = Object.keys(filled).length;
+
+      cardKind.textContent = mit ? D.kind_mit : I.phone;
+      cardTitle.textContent = mit ? I.card : D.title_ohne;
+      badge.textContent = TIMES[t];
+      fill(fieldsEl, I.fields.map(function (name, i) {
+        var has = mit && (i in filled);
+        var row = el('div', has && filled[i] === beat ? 'fill' : '');
+        row.appendChild(el('dt', '', name));
+        row.appendChild(el('dd', has ? 'has' : '', has ? I.values[i] : mit ? D.pending : D.unknown));
+        return row;
+      }));
+      barEls.forEach(function (bar, i) { bar.classList.toggle('on', i <= t); });
+      statusEl.textContent = data.status[state.mode][statusIx][0];
+      statusSub.textContent = data.status[state.mode][statusIx][1];
+
+      factsTitle.textContent = mit ? D.facts_mit : D.facts_ohne;
+      var facts = mit ? [
+        [answered ? D.f_under_min : '…', D.f_first_answer, answered ? '' : 'dim'],
+        [fmt(D.f_of5, { n: count }), D.f_details, count === 5 ? 'hl' : ''],
+        [D.f_zero_min, D.f_evening, '']
+      ] : [
+        [beat >= 2 ? D.f_none : '…', fmt(D.f_answer_for, I), beat >= 2 ? '' : 'dim'],
+        [fmt(D.f_of5, { n: 0 }), D.f_details, ''],
+        [done ? D.f_lost : D.f_open, D.f_order, done ? '' : 'dim']
+      ];
+      facts.forEach(function (fact, i) {
+        var n = $('[data-d-fact-n="' + i + '"]'), l = $('[data-d-fact-l="' + i + '"]');
+        n.textContent = fact[0];
+        n.setAttribute('data-c', fact[2]);
+        l.textContent = fact[1];
+      });
+      ctaMit.hidden = !mit;
+      ctaOhne.hidden = mit;
+    }
+    function stop() { window.clearTimeout(timer); timer = null; }
+    function tick() {
+      var sc = script();
+      if (state.beat >= sc.length - 1) { stop(); state.playing = false; render(); return; }
+      state.beat += 1;
+      render();
+      timer = window.setTimeout(tick, sc[state.beat].d || 1500);
+    }
+    function go(vals, autoplay) {
+      stop();
+      Object.assign(state, { playing: !!autoplay }, vals);
+      render();
+      if (autoplay) timer = window.setTimeout(tick, 700);
+    }
+    playBtn.addEventListener('click', function () {
+      var sc = script();
+      stop();
+      if (state.playing) { state.playing = false; render(); return; }
+      var done = state.beat >= sc.length - 1;
+      state.playing = true;
+      if (done) state.beat = 0;
+      render();
+      timer = window.setTimeout(tick, done ? 700 : 400);
+    });
+    nextBtn.addEventListener('click', function () {
+      go({ beat: state.beat >= script().length - 1 ? 0 : state.beat + 1 });
+    });
+    modeBtns.forEach(function (btn) {
+      btn.addEventListener('click', function () { go({ mode: btn.getAttribute('data-d-mode'), beat: 1 }); });
+    });
+    stops.forEach(function (stopBtn, i) {
+      stopBtn.addEventListener('click', function () {
+        var last = 0;
+        script().forEach(function (entry, j) { if (entry.t === i) last = j; });
+        go({ beat: last });
+      });
+    });
+    ctaOhne.addEventListener('click', function () { go({ mode: 'mit', beat: 0 }, true); });
+    indListeners.push(function () { go({ beat: 1 }); });
+    render();
+  })();
+
+  /* ---------- Forms ---------- */
+  var F = UI.form;
+
+  (function () {
+    var form = $('[data-check-form]');
+    if (!form) return;
+    var note = $('[data-check-note]');
+    var button = $('button[type="submit"]', form);
+    var sent = false;
+    form.addEventListener('focusin', prewarm);
+    form.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (sent || button.disabled) return;
+      var site = form.elements.website, mail = form.elements.email;
+      var url = site.value.trim(), email = mail.value.trim();
+      var badSite = !/^[^\s]+\.[^\s.]{2,}/.test(url);
+      var badMail = !EMAIL_RE.test(email);
+      markInvalid(site, badSite);
+      markInvalid(mail, !badSite && badMail);
+      if (badSite) { showNote(note, F.v_site); site.focus(); return; }
+      if (badMail) { showNote(note, F.v_email); mail.focus(); return; }
+      button.disabled = true;
+      showNote(note, F.sending);
+      sendLead({
+        firstName: '', lastName: '', phone: '', email: email,
+        source: F.src_check, website: url, message: F.lbl_site + ': ' + url
+      }).then(function () {
+        sent = true;
+        button.textContent = F.check_done;
+        showNote(note, F.check_ok);
+      }, function () {
+        button.disabled = false;
+        showNote(note, F.err);
+      });
+    });
+  })();
+
+  (function () {
+    if (!leadForm) return;
+    var note = $('[data-lead-note]');
+    var button = $('button[type="submit"]', leadForm);
+    leadForm.addEventListener('focusin', prewarm);
+    leadForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      if (button.disabled) return;
+      var f = leadForm.elements;
+      var name = f.name.value.trim();
+      var contact = parseContact(f.contact.value);
+      var badName = !name, badContact = !contact.email && !contact.phone;
+      markInvalid(f.name, badName);
+      markInvalid(f.contact, !badName && badContact);
+      if (badName) { showNote(note, F.v_name); f.name.focus(); return; }
+      if (badContact) { showNote(note, F.v_contact); f.contact.focus(); return; }
+      if (!f.consent.checked) { showNote(note, F.v_consent); f.consent.focus(); return; }
+
+      var interest = f.interest.value;
+      var lines = [F.lbl_interest + ': ' + interest];
+      if (typeof pick.pkg === 'number') lines.push(F.lbl_pick + ': ' + PKG[pick.pkg].name + ', ' + pkgLine(pick.pkg));
+      if (pick.context) lines.push(F.lbl_context + ': ' + pick.context);
+      var text = f.message.value.trim();
+      if (text) lines.push('', text);
+
+      button.disabled = true;
+      showNote(note, F.sending);
+      sendLead(Object.assign(splitName(name), {
+        phone: contact.phone, email: contact.email, source: F.src_form,
+        interest: interest, message: lines.join('\n').slice(0, 2000)
+      })).then(function () {
+        leadForm.reset();
+        pick.pkg = null;
+        pick.context = '';
+        renderPick();
+        button.disabled = false;
+        showNote(note, F.ok);
+      }, function () {
+        button.disabled = false;
+        showNote(note, F.err);
+      });
+    });
+  })();
+
+  /* ---------- Chat ---------- */
+  (function () {
+    var chat = $('#ax-chat');
+    if (!chat) return;
+    var C = UI.chat;
+    var panel = $('.chat-panel', chat), toggle = $('[data-chat-toggle]', chat), toggleLabel = $('[data-chat-toggle-label]', chat);
+    var body = $('[data-chat-body]', chat), logEl = $('[data-chat-log]', chat), typingEl = $('[data-chat-typing]', chat);
+    var chipsEl = $('[data-chat-chips]', chat), leadEl = $('[data-chat-lead]', chat), inputForm = $('[data-chat-form]', chat);
+    var input = inputForm.elements.q, sendBtn = $('button', inputForm);
+    var callbackLabel = $('button[type="submit"]', leadEl).textContent;
+
+    var STORE = 'aionex_chat_v2', SESSION = 'aionex_chat_session', LEAD_SENT = 'aionex_chat_lead_sent';
+    var messages = [];
+    var stage = 'start';
+    var busy = false;
+    var askTimer = null;
+
+    function clean(list) {
+      if (!Array.isArray(list)) return [];
+      return list.filter(function (m) {
+        return m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string' && m.content.trim();
+      }).map(function (m) { return { role: m.role, content: m.content.trim().slice(0, 2000) }; });
+    }
+    function save() { store(STORE, JSON.stringify(messages.slice(-60))); }
+    function sessionId() {
+      var id = store(SESSION);
+      if (!id) {
+        id = (window.crypto && window.crypto.randomUUID) ? window.crypto.randomUUID() : Math.random().toString(36).slice(2) + Date.now().toString(36);
+        store(SESSION, id);
+      }
+      return id;
+    }
+    function scrollDown() { body.scrollTop = body.scrollHeight; }
+    function bubble(role, text, fresh) {
+      var node = el('div', (role === 'user' ? 'me' : 'bot') + (fresh ? ' new' : ''), text);
+      logEl.appendChild(node);
+      scrollDown();
+      return node;
+    }
+    function push(role, text, keep) {
+      if (keep !== false) { messages.push({ role: role, content: text }); save(); }
+      return bubble(role, text, true);
+    }
+    function setTyping(on) { typingEl.hidden = !on; scrollDown(); }
+    function setBusy(on) {
+      busy = on;
+      input.disabled = on;
+      sendBtn.disabled = on;
+    }
+    function setStage(next) {
+      stage = next;
+      leadEl.hidden = stage !== 'form';
+      var chips = [];
+      if (stage === 'start') {
+        chips = C.qa.map(function (qa, i) { return { label: qa.q, go: function () { ask(i); } }; });
+      } else if (stage === 'offer') {
+        chips = [{ label: C.yes, go: function () { openLead(C.yes); } }, { label: C.more, go: function () { setStage('start'); } }];
+      } else if (stage === 'ai') {
+        chips = [{ label: callbackLabel, go: function () { openLead(callbackLabel); } }, { label: C.more, go: function () { setStage('start'); } }];
+      } else if (stage === 'done') {
+        chips = [{ label: C.more, go: function () { setStage('start'); } }];
+      }
+      fill(chipsEl, chips.map(function (chip) {
+        var btn = el('button', '', chip.label);
+        btn.type = 'button';
+        btn.addEventListener('click', chip.go);
+        return btn;
+      }));
+      scrollDown();
+    }
+    function ask(i) {
+      if (busy) return;
+      window.clearTimeout(askTimer);
+      push('user', C.qa[i].q);
+      setTyping(true);
+      setStage('wait');
+      askTimer = window.setTimeout(function () {
+        setTyping(false);
+        push('assistant', C.qa[i].a);
+        push('assistant', C.offer);
+        setStage('offer');
+      }, 1100);
+    }
+    function openLead(label) {
+      push('user', label);
+      push('assistant', C.where);
+      setStage('form');
+      var first = leadEl.elements.name;
+      if (first) first.focus();
+    }
+
+    /* Real assistant: free text goes to the backend and streams back. */
+    function payloadMessages() {
+      var merged = [];
+      messages.slice(-30).forEach(function (m) {
+        var last = merged[merged.length - 1];
+        if (last && last.role === m.role) last.content = (last.content + '\n\n' + m.content).slice(0, 2000);
+        else merged.push({ role: m.role, content: m.content });
+      });
+      while (merged.length && merged[0].role !== 'user') merged.shift();
+      return merged;
+    }
+    function readStream(response, onText) {
+      var reader = response.body.getReader();
+      var decoder = new TextDecoder();
+      var buffer = '';
+      function step() {
+        return reader.read().then(function (chunk) {
+          if (chunk.done) return undefined;
+          buffer += decoder.decode(chunk.value, { stream: true });
+          var lines = buffer.split('\n');
+          buffer = lines.pop() || '';
+          for (var i = 0; i < lines.length; i += 1) {
+            if (lines[i].indexOf('data: ') !== 0) continue;
+            var event;
+            try { event = JSON.parse(lines[i].slice(6)); } catch (e) { continue; }
+            if (event.error) throw new Error(event.error);
+            if (event.done) return undefined;
+            if (event.content) onText(event.content);
+          }
+          return step();
+        });
+      }
+      return step();
+    }
+    function requestChat(attempt) {
+      return postJson('/api/chat', { messages: payloadMessages(), sessionId: sessionId(), language: LANG }, 60000)
+        .then(function (response) {
+          if (!response.body) throw new Error('no stream');
+          return response;
+        })
+        .catch(function (error) {
+          if (attempt >= 2) throw error;
+          warmed = false;
+          prewarm();
+          return new Promise(function (resolve) { window.setTimeout(resolve, 2000); }).then(function () { return requestChat(attempt + 1); });
+        });
+    }
+    function sendFree(text) {
+      var content = text.trim();
+      if (!content || busy) return;
+      window.clearTimeout(askTimer);
+      setBusy(true);
+      input.value = '';
+      push('user', content);
+      autoLead();
+      setTyping(true);
+      setStage('wait');
+      var reply = '';
+      var node = null;
+      requestChat(1).then(function (response) {
+        return readStream(response, function (part) {
+          reply += part;
+          if (!node) { setTyping(false); node = bubble('assistant', '', true); }
+          node.textContent = reply;
+          scrollDown();
+        });
+      }).then(function () {
+        if (!reply.trim()) throw new Error('empty reply');
+        messages.push({ role: 'assistant', content: reply.trim() });
+        save();
+      }).catch(function () {
+        if (node) node.remove();
+        push('assistant', C.fail, false);
+      }).then(function () {
+        setTyping(false);
+        setBusy(false);
+        setStage('ai');
+        if (window.matchMedia && window.matchMedia('(hover: hover)').matches) input.focus();
+      });
+    }
+    // If a visitor writes both e-mail and phone into the chat, pass the request on once.
+    function autoLead() {
+      var id = sessionId();
+      if (store(LEAD_SENT + ':' + id)) return;
+      var transcript = messages.filter(function (m) { return m.role === 'user'; }).map(function (m) { return m.content; }).join('\n');
+      var contact = parseContact(transcript);
+      if (!contact.email || !contact.phone) return;
+      store(LEAD_SENT + ':' + id, new Date().toISOString());
+      sendLead({
+        firstName: '', lastName: '', phone: contact.phone, email: contact.email, source: 'AI Chat',
+        message: transcript.slice(-1800)
+      }).catch(function () { store(LEAD_SENT + ':' + id, null); });
+    }
+
+    inputForm.addEventListener('submit', function (event) {
+      event.preventDefault();
+      sendFree(input.value);
+    });
+    leadEl.addEventListener('submit', function (event) {
+      event.preventDefault();
+      var button = $('button[type="submit"]', leadEl);
+      if (button.disabled) return;
+      var f = leadEl.elements;
+      var name = f.name.value.trim();
+      var contact = parseContact(f.contact.value);
+      markInvalid(f.name, !name);
+      markInvalid(f.contact, !!name && !contact.email && !contact.phone);
+      if (!name) { f.name.focus(); return; }
+      if (!contact.email && !contact.phone) { f.contact.focus(); return; }
+      button.disabled = true;
+      var transcript = messages.map(function (m) { return (m.role === 'user' ? '> ' : '') + m.content; }).join('\n');
+      sendLead(Object.assign(splitName(name), {
+        phone: contact.phone, email: contact.email, source: UI.form.src_chat, message: transcript.slice(-1800)
+      })).then(function () {
+        store(LEAD_SENT + ':' + sessionId(), new Date().toISOString());
+        leadEl.reset();
+        push('assistant', C.thanks);
+      }, function () {
+        push('assistant', C.lead_fail, false);
+      }).then(function () {
+        button.disabled = false;
+        setStage('done');
+      });
+    });
+
+    function setOpen(open) {
+      chat.setAttribute('data-open', String(open));
+      panel.hidden = !open;
+      toggle.setAttribute('aria-expanded', String(open));
+      toggleLabel.textContent = open ? C.close : C.open;
+      if (open) {
+        chat.setAttribute('data-seen', 'true');
+        try { window.sessionStorage.setItem('aionex-chat-seen', '1'); } catch (e) { /* ignore */ }
+        prewarm();
+        scrollDown();
+        if (window.matchMedia && window.matchMedia('(hover: hover)').matches) input.focus();
+      }
+    }
+    toggle.addEventListener('click', function () { setOpen(panel.hidden); });
+    toggle.addEventListener('pointerenter', prewarm);
+    $$('[data-chat-open]').forEach(function (btn) { btn.addEventListener('click', function () { setOpen(true); }); });
+    document.addEventListener('keydown', function (event) {
+      if (event.key === 'Escape' && !panel.hidden) { setOpen(false); toggle.focus(); }
+    });
+
+    try { messages = clean(JSON.parse(store(STORE) || '[]')); } catch (e) { messages = []; store(STORE, null); }
+    try { if (window.sessionStorage.getItem('aionex-chat-seen')) chat.setAttribute('data-seen', 'true'); } catch (e) { /* ignore */ }
+    bubble('assistant', C.hello, false);
+    messages.forEach(function (m) { bubble(m.role, m.content, false); });
+    var last = messages[messages.length - 1];
+    setStage(!last ? 'start' : last.content === C.offer ? 'offer' : 'ai');
+  })();
+
+  if ('requestIdleCallback' in window) window.requestIdleCallback(prewarm, { timeout: 4000 });
+  else window.setTimeout(prewarm, 2500);
+})();

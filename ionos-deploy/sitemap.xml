@@ -3,20 +3,32 @@
   xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://aionex.studio/</loc>
-    <lastmod>2026-06-26</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://aionex.studio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aionex.studio/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aionex.studio/ru.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aionex.studio/"/>
   </url>
   <url>
     <loc>https://aionex.studio/en.html</loc>
-    <lastmod>2026-06-26</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
     <xhtml:link rel="alternate" hreflang="de" href="https://aionex.studio/"/>
     <xhtml:link rel="alternate" hreflang="en" href="https://aionex.studio/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aionex.studio/ru.html"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://aionex.studio/"/>
+  </url>
+  <url>
+    <loc>https://aionex.studio/ru.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+    <xhtml:link rel="alternate" hreflang="de" href="https://aionex.studio/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://aionex.studio/en.html"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://aionex.studio/ru.html"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://aionex.studio/"/>
   </url>
   <url>
@@ -27,13 +39,13 @@
   </url>
   <url>
     <loc>https://aionex.studio/datenschutz.html</loc>
-    <lastmod>2026-06-26</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>
   <url>
     <loc>https://aionex.studio/cookies.html</loc>
-    <lastmod>2026-06-26</lastmod>
+    <lastmod>2026-12-11</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.2</priority>
   </url>

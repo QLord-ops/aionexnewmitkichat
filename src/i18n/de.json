@@ -1,0 +1,895 @@
+{
+  "lang": "de",
+  "file": "index.html",
+  "meta": {
+    "title": "AIONEX – Websites, KI-Assistenten & Automatisierung",
+    "description": "AIONEX baut Websites, KI-Assistenten und Automatisierung für Handwerk, Praxen und Kanzleien. Zum Festpreis ab 1.290 €, damit keine Anfrage verloren geht.",
+    "og_description": "Websites, KI-Assistenten und Automatisierung für Betriebe in Deutschland. Zum Festpreis ab 1.290 €.",
+    "og_locale": "de_DE"
+  },
+  "t": {
+    "logo_alt": "AIONEX, Digital Systems & Automation",
+    "nav_label": "Navigation",
+    "menu": "Menü",
+    "nav": {
+      "services": "Leistungen",
+      "reference": "Referenz",
+      "industries": "Branchen",
+      "packages": "Pakete",
+      "faq": "FAQ",
+      "contact": "Kontakt"
+    },
+    "theme_toggle": "Farbschema wechseln",
+    "to_top": "Nach oben",
+    "cta_short": "Erstgespräch",
+    "example_for": "Beispiel für",
+    "hero": {
+      "h1": "Digitale Systeme, die für Sie arbeiten.",
+      "p": "AIONEX baut Websites, KI-Assistenten und Automatisierung für Handwerk, Praxen und Kanzleien. Damit keine Anfrage verloren geht, auch nicht nach Feierabend.",
+      "cta1": "Kostenloses Erstgespräch",
+      "cta2": "Kostenloser Website-Check",
+      "stats": [
+        {
+          "n": "ab 1.290 €",
+          "l": "Festpreis, schriftlich vor Projektstart"
+        },
+        {
+          "n": "24 Stunden",
+          "l": "bis zu Ihrer persönlichen Antwort"
+        },
+        {
+          "n": "3 Sprachen",
+          "l": "Deutsch, English, Русский"
+        },
+        {
+          "n": "1 bis 2 Wochen",
+          "l": "bis Ihre Website online ist"
+        }
+      ],
+      "checks": [
+        "Festpreis, schriftlich vor dem Start",
+        "Domain, Code und Daten gehören Ihnen",
+        "Impressum, Datenschutz und Cookie-Banner inklusive",
+        "Ein persönlicher Ansprechpartner in Göttingen"
+      ]
+    },
+    "marquee": [
+      "Website",
+      "KI-Assistent",
+      "CRM",
+      "Automatisierung"
+    ],
+    "statement": {
+      "a": "Die meisten Websites sind digitale Visitenkarten.",
+      "b": "Unsere nehmen Anfragen an, fragen nach und melden sich bei Ihnen,",
+      "c": "sobald ein Auftrag wartet.",
+      "side": "Seit dem ersten Projekt gilt bei AIONEX: Eine Website ist erst fertig, wenn sie Ihnen Arbeit abnimmt."
+    },
+    "svc": {
+      "h2": "Vier Leistungen, ein System",
+      "p": "Wählen Sie Ihre Branche und eine Leistung. Das Handy zeigt Schritt für Schritt, wie sie für Ihre Kunden und für Sie aussieht.",
+      "cta": "Passendes Paket finden",
+      "back": "Zurück",
+      "next": "Weiter"
+    },
+    "cfg": {
+      "h3": "Ihr System zusammenstellen",
+      "p": "Wählen Sie, was Ihre Website können soll. Sie sehen sofort das passende Paket.",
+      "always_a": "Website",
+      "always_b": "ist immer dabei",
+      "result_label": "Passendes Paket",
+      "cta": "Dieses Paket anfragen"
+    },
+    "ref": {
+      "h2": "Referenz: Sezam",
+      "p": "Keine erfundenen Logos und keine Fantasie-Zahlen. Das ist eine echte Website, die AIONEX gebaut hat.",
+      "rows": [
+        {
+          "k": "Kunde",
+          "v": "Sezam, Metalltüren aus Charkiw"
+        },
+        {
+          "k": "Am Markt",
+          "v": "seit 27 Jahren"
+        },
+        {
+          "k": "Kunden",
+          "v": "über 10.000"
+        },
+        {
+          "k": "Leistung",
+          "v": "Website"
+        }
+      ],
+      "cta": "Website von Sezam öffnen",
+      "img_alt": "Website von Sezam, gebaut von AIONEX"
+    },
+    "flow": {
+      "h2": "Eine Anfrage, von 21:47 bis 8:00 Uhr",
+      "p": "Spielen Sie das Beispiel für Ihre Branche ab. So läuft eine Anfrage über Ihre Website, Nachricht für Nachricht, und so sieht sie am Morgen bei Ihnen aus.",
+      "compare_label": "Vergleich",
+      "without": "Ohne System",
+      "with": "Mit AIONEX",
+      "step_next": "Schritt weiter",
+      "hint": "Drücken Sie auf „Beispiel abspielen“. Die Anfrage entsteht dann Nachricht für Nachricht vor Ihren Augen.",
+      "facts_sub": "in diesem Beispiel",
+      "cta_with": "So soll es bei mir laufen",
+      "cta_without": "Mit AIONEX abspielen"
+    },
+    "test": {
+      "h2": "Erst testen, dann entscheiden",
+      "p": "Zwei Wege, uns kennenzulernen, ohne etwas zu bestellen. Beide kosten nichts."
+    },
+    "check": {
+      "h3": "Kostenloser Website-Check",
+      "p": "Schicken Sie uns Ihre Adresse. Innerhalb von 24 Stunden bekommen Sie eine kurze, ehrliche Einschätzung per E-Mail.",
+      "items": [
+        "Wie Sie bei Google für Ihre Leistungen gefunden werden",
+        "Wie schnell die Seite auf dem Handy lädt",
+        "Wo Besucher abspringen, statt anzufragen"
+      ],
+      "url_label": "Ihre Website",
+      "url_ph": "www.ihr-betrieb.de",
+      "email_label": "Ihre E-Mail",
+      "btn": "Check anfordern"
+    },
+    "try": {
+      "h3": "Unseren Assistenten ausprobieren",
+      "p": "Derselbe KI-Assistent, den wir für Ihre Website einrichten, arbeitet auch hier. Stellen Sie ihm eine Frage.",
+      "q": "Was kostet eine Website?",
+      "a": "Ab 1.290 € als Festpreis. Soll ich Ihnen die Pakete zeigen?",
+      "note": "Antwortet auf Deutsch, Englisch und Russisch.",
+      "btn": "Chat öffnen"
+    },
+    "ind": {
+      "h2": "Eingerichtet für Ihre Branche",
+      "p": "Der Assistent kennt die Fragen, die Ihre Kunden wirklich stellen, und weiß, was Sie für ein Angebot brauchen.",
+      "btn": "Beispiel ansehen",
+      "cards": [
+        {
+          "h": "Handwerk und Bau",
+          "q": "„Können Sie nächste Woche unsere Heizung warten?“",
+          "n": "Der Assistent klärt Gerät, Ort und Termin."
+        },
+        {
+          "h": "Arzt- und Zahnarztpraxen",
+          "q": "„Nehmen Sie neue Patienten auf?“",
+          "n": "Er klärt Versicherung, Anliegen und Wunschzeit."
+        },
+        {
+          "h": "Kanzleien und Beratung",
+          "q": "„Ich brauche Hilfe bei einer Kündigung.“",
+          "n": "Er erfasst Rechtsgebiet, Fristen und Rückrufwunsch."
+        },
+        {
+          "h": "Russischsprachige Unternehmen",
+          "q": "„Можно консультацию на русском?“",
+          "n": "Beratung auf Russisch, Website auf Deutsch und Russisch."
+        }
+      ]
+    },
+    "pk": {
+      "h2": "Drei Pakete, klare Festpreise",
+      "p": "Sie bekommen den Preis schriftlich, bevor wir anfangen. Der Monatsbeitrag deckt Hosting, KI-Kosten, Updates und Support.",
+      "btn": "Paket anfragen",
+      "items": [
+        {
+          "badge": "",
+          "name": "Website Start",
+          "price": "1.290 €",
+          "sub": "einmalig, ab",
+          "list": [
+            "Website oder Landingpage, mobil und schnell",
+            "SEO-Grundlagen und Google-Profil",
+            "Kontaktformular und WhatsApp-Button",
+            "Impressum, Datenschutz, Cookie-Banner"
+          ]
+        },
+        {
+          "badge": "Empfehlung für die meisten Betriebe",
+          "name": "Website + KI-Assistent",
+          "price": "2.490 €",
+          "sub": "einmalig, ab, plus 49 € im Monat",
+          "list": [
+            "Alles aus Website Start",
+            "KI-Assistent in Deutsch, Englisch, Russisch",
+            "Fertige Anfragen per WhatsApp oder E-Mail",
+            "Hosting, Updates und Support inklusive"
+          ]
+        },
+        {
+          "badge": "",
+          "name": "Komplettsystem",
+          "price": "4.900 €",
+          "sub": "einmalig, ab, plus 149 € im Monat",
+          "list": [
+            "Alles aus Website + KI-Assistent",
+            "CRM mit allen Anfragen an einem Ort",
+            "Automatische Erinnerungen und Angebote",
+            "Anbindung an E-Mail, Kalender, WhatsApp"
+          ]
+        }
+      ],
+      "fine": "Alle Preise netto zzgl. MwSt."
+    },
+    "pilot": {
+      "strong": "Ehrlich gesagt: AIONEX ist ein junges Studio.",
+      "text": "Deshalb bekommen die ersten 3 Kunden 25 % Rabatt, im Gegenzug für eine ehrliche Google-Bewertung und die Erlaubnis, das Projekt als Referenz zu zeigen.",
+      "link": "Pilotplatz anfragen",
+      "context": "Pilotplatz (25 % Rabatt)"
+    },
+    "steps": {
+      "h2": "In vier Schritten zum Start",
+      "p": "Der erste Schritt kostet nichts und verpflichtet zu nichts.",
+      "cta": "Erstgespräch vereinbaren",
+      "items": [
+        {
+          "h": "Erstgespräch",
+          "p": "Kostenlos, ca. 30 Minuten. Wir sprechen über Ihren Betrieb und darüber, wo heute Anfragen verloren gehen."
+        },
+        {
+          "h": "Angebot zum Festpreis",
+          "p": "Innerhalb weniger Tage bekommen Sie Umfang, Zeitplan und Preis schriftlich."
+        },
+        {
+          "h": "Umsetzung",
+          "p": "Sie sehen Zwischenstände und geben Texte und Antworten des Assistenten frei."
+        },
+        {
+          "h": "Launch und Betreuung",
+          "p": "Die Website geht live. Danach wird sie überwacht und der Assistent an neue Fragen angepasst."
+        }
+      ]
+    },
+    "faq": {
+      "h2": "Häufige Fragen",
+      "p": "Ihre Frage ist nicht dabei? Rufen Sie an oder schreiben Sie per WhatsApp.",
+      "items": [
+        {
+          "q": "Was kostet eine Website bei AIONEX?",
+          "a": "Ab 1.290 € netto als Festpreis. Den genauen Preis bekommen Sie schriftlich, bevor wir anfangen."
+        },
+        {
+          "q": "Was passiert, wenn der Assistent etwas falsch beantwortet?",
+          "a": "Er antwortet nur auf Grundlage der Informationen, die Sie freigeben. Alles Unklare leitet er an Sie weiter, statt zu raten."
+        },
+        {
+          "q": "Wie schnell kann es losgehen?",
+          "a": "Eine Website ist in der Regel in 1 bis 2 Wochen online. Den Zeitplan bekommen Sie nach dem Erstgespräch schriftlich."
+        },
+        {
+          "q": "Kann ich mit der Website starten und später erweitern?",
+          "a": "Ja. KI-Assistent, CRM und Automatisierung lassen sich jederzeit ergänzen, ohne die Website neu zu bauen."
+        },
+        {
+          "q": "Gehört mir die Website?",
+          "a": "Ja. Domain, Code und Daten gehören Ihnen, auch wenn Sie die Zusammenarbeit beenden."
+        }
+      ]
+    },
+    "contact": {
+      "h2": "Sprechen wir über Ihren Betrieb.",
+      "p": "Sie bekommen innerhalb von 24 Stunden eine persönliche Antwort, mit einer ehrlichen Einschätzung, ob sich eine neue Website für Sie lohnt.",
+      "phone": "Telefon",
+      "wa_link": "Chat öffnen",
+      "email": "E-Mail",
+      "address": "Adresse"
+    },
+    "form": {
+      "pick_label": "Ihre Auswahl:",
+      "name": "Name",
+      "contact": "Telefon oder E-Mail",
+      "interest": "Was interessiert Sie?",
+      "options": [
+        "Website",
+        "Website + KI-Assistent",
+        "Komplettsystem",
+        "Weiß ich noch nicht"
+      ],
+      "about": "Worum geht es?",
+      "about_ph": "z. B. Wir sind ein Malerbetrieb mit 6 Mitarbeitern und bekommen kaum Anfragen über die Website.",
+      "consent_a": "Ich bin einverstanden, dass meine Angaben zur Bearbeitung der Anfrage gespeichert werden. Mehr in der ",
+      "consent_link": "Datenschutzerklärung",
+      "consent_c": ".",
+      "submit": "Anfrage senden",
+      "fine": "Kostenlos und unverbindlich. Ihre Daten werden nicht weitergegeben."
+    },
+    "footer": {
+      "tagline": "Websites, KI-Assistenten und Automatisierung für Betriebe in Deutschland.",
+      "nav_label": "Seiten",
+      "impressum": "Impressum",
+      "privacy": "Datenschutz",
+      "cookie_settings": "Cookie-Einstellungen"
+    },
+    "chat": {
+      "dialog_label": "Chat mit dem AIONEX Assistenten",
+      "title": "AIONEX Assistent",
+      "status": "KI-Assistent, antwortet sofort",
+      "typing": "schreibt …",
+      "callback_btn": "Rückruf anfragen",
+      "input_ph": "Ihre Frage schreiben",
+      "send": "Senden",
+      "disclaimer": "Antworten eines KI-Assistenten. Verbindlich ist Ihr schriftliches Angebot.",
+      "disclaimer_link": "Datenschutz",
+      "tease": "Fragen zu Website, KI-Assistent oder Preisen? Ich antworte sofort.",
+      "open": "Chat starten"
+    }
+  },
+  "js": {
+    "ui": {
+      "step": "Schritt {n} von {m}",
+      "play": "Abspielen",
+      "pause": "Pause",
+      "again": "Noch einmal",
+      "d_play": "Beispiel abspielen",
+      "d_again": "Noch einmal abspielen",
+      "implied": "ist im Komplettsystem enthalten",
+      "p": {
+        "site": "ihr-betrieb.de",
+        "google": "google.de",
+        "search": "Suche",
+        "service_page": "Ihre Leistungsseite",
+        "request": "Anfrage",
+        "cap_search": "{whoThe} sucht abends bei Google nach einem Angebot in der Nähe.",
+        "cap_land": "{whoThe} landet direkt auf der passenden Seite, nicht auf einer allgemeinen Startseite.",
+        "cap_sent": "Mit zwei Tipps ist die Anfrage abgeschickt, auch um 21:47 Uhr.",
+        "btn_request": "Jetzt anfragen",
+        "btn_wa": "Per WhatsApp schreiben",
+        "how": "So läuft es ab",
+        "your_request": "Ihre Anfrage",
+        "sent_at": "Gesendet um 21:47 Uhr",
+        "bot_sub": "KI-Assistent, antwortet sofort",
+        "write_msg": "Nachricht schreiben",
+        "cap_chat1": "{whoThe} stellt die Frage im Chat auf Ihrer Website.",
+        "cap_chat2": "Der Assistent antwortet sofort und fragt nach, was Sie für den Rückruf brauchen.",
+        "cap_chat3": "Die Antwort kommt in eigenen Worten. Der Assistent versteht Deutsch, Englisch und Russisch.",
+        "cap_chat4": "Die fertige Anfrage geht an Sie. {whoThe} weiß, dass ein Rückruf kommt.",
+        "sent_to_you": "Anfrage an Sie gesendet",
+        "crm_title": "Anfragen",
+        "st_new": "Neu",
+        "st_cb": "Rückruf",
+        "st_wip": "In Arbeit",
+        "st_cb_open": "Rückruf offen",
+        "cap_crm1": "Am Morgen sehen Sie alle Anfragen an einem Ort, jede mit ihrem Status.",
+        "cap_crm2": "Die Anfrage aus dem Chat steht von selbst ganz oben, mit allen Angaben.",
+        "cap_crm3": "Nach dem Rückruf ändern Sie den Status mit einem Tipp. Nichts geht unter.",
+        "notif_title": "Mitteilungen",
+        "notif_sub": "Ihr System arbeitet im Hintergrund",
+        "confirm_sent": "Bestätigung gesendet",
+        "reminder_head": "Erinnerung, Mittwoch 09:00",
+        "cap_auto1": "Direkt nach der Anfrage geht automatisch eine Bestätigung raus.",
+        "cap_auto2": "Ist ein Rückruf noch offen, erinnert Sie das System am nächsten Morgen."
+      },
+      "d": {
+        "time": "{t} Uhr",
+        "titles_mit": [
+          "{who} schreibt",
+          "Assistent fragt nach",
+          "Sie werden informiert",
+          "Sie rufen zurück"
+        ],
+        "titles_ohne": [
+          "{who} ruft an",
+          "Suche auf Ihrer Website",
+          "Anfrage geht woanders hin",
+          "Verpasster Anruf"
+        ],
+        "status_mit": [
+          [
+            "Eingegangen",
+            "Der Assistent hat die Frage angenommen."
+          ],
+          [
+            "Vollständig",
+            "Alle Angaben sind abgefragt."
+          ],
+          [
+            "Bei Ihnen angekommen",
+            "{arrive}"
+          ],
+          [
+            "Bereit für Ihren Rückruf",
+            "Sie rufen an und müssen nichts nachfragen."
+          ]
+        ],
+        "status_ohne": [
+          [
+            "Anruf nicht angenommen",
+            "{closed}"
+          ],
+          [
+            "Keine Antwort auf der Website",
+            "{whoThe} findet nur eine Telefonnummer."
+          ],
+          [
+            "Anfrage geht woanders hin",
+            "Dort kommt sofort eine Antwort."
+          ],
+          [
+            "1 verpasster Anruf",
+            "Keine Nachricht, kein Name, kein Anliegen."
+          ]
+        ],
+        "sys_chat": "21:47 Uhr, Chat auf Ihrer Website",
+        "sys_chan": "21:52 Uhr, {chan}",
+        "sys_morning": "8:00 Uhr, {place}",
+        "sys_phone": "21:47 Uhr, {phone}",
+        "sys_site": "21:48 Uhr, Ihre Website",
+        "sys_google": "21:52 Uhr, Google-Suche",
+        "bot": "KI-Assistent",
+        "typing": "KI-Assistent schreibt …",
+        "msg_to_you": "Nachricht an Sie",
+        "confirm_to": "Bestätigung an {whoAcc} gesendet",
+        "your_callback": "Ihr Rückruf",
+        "callback_text": "Sie rufen an und haben alle Angaben vor sich. Nichts muss nachgefragt werden.",
+        "tel": "Telefon",
+        "incoming": "Eingehender Anruf.",
+        "nobody": "Niemand nimmt ab. {closed}",
+        "contact_page": "Kontaktseite",
+        "closes_page": "{whoThe} schließt die Seite.",
+        "next_result": "Nächstes Suchergebnis",
+        "goes_other": "Die Anfrage geht an {other}, wo sofort eine Antwort kommt.",
+        "missed": "1 verpasster Anruf, keine Nachricht.",
+        "unknown_who": "Wer es war und worum es ging, wissen Sie nicht.",
+        "thread_mit": "So läuft es mit AIONEX",
+        "thread_ohne": "So läuft es ohne System",
+        "kind_mit": "Anfrage über Ihre Website",
+        "title_ohne": "Unbekannter Anruf",
+        "pending": "wird abgefragt",
+        "unknown": "unbekannt",
+        "facts_mit": "Was Ihnen das bringt",
+        "facts_ohne": "Was Sie das kostet",
+        "f_under_min": "unter 1 Minute",
+        "f_first_answer": "bis zur ersten Antwort",
+        "f_of5": "{n} von 5",
+        "f_details": "Angaben für Ihren Rückruf",
+        "f_zero_min": "0 Minuten",
+        "f_evening": "Ihrer Zeit am Abend",
+        "f_none": "keine",
+        "f_answer_for": "Antwort für {whoAcc}",
+        "f_lost": "verloren",
+        "f_open": "offen",
+        "f_order": "der Auftrag",
+        "rail_aria": "{t} Uhr, {title}"
+      },
+      "form": {
+        "sending": "Anfrage wird gesendet …",
+        "ok": "Vielen Dank! Ihre Anfrage ist angekommen. Sie bekommen innerhalb von 24 Stunden eine persönliche Antwort.",
+        "err": "Die Anfrage konnte nicht gesendet werden. Bitte schreiben Sie direkt an info@aionex.studio oder rufen Sie an: +49 162 2674557.",
+        "v_name": "Bitte geben Sie Ihren Namen an.",
+        "v_contact": "Bitte geben Sie eine Telefonnummer oder E-Mail-Adresse an.",
+        "v_consent": "Bitte stimmen Sie der Speicherung Ihrer Angaben zu.",
+        "v_site": "Bitte geben Sie die Adresse Ihrer Website an.",
+        "v_email": "Bitte geben Sie eine gültige E-Mail-Adresse an.",
+        "check_ok": "Danke! Ihre Einschätzung kommt innerhalb von 24 Stunden per E-Mail.",
+        "check_done": "Check angefordert",
+        "src_form": "Website-Formular",
+        "src_check": "Website-Check",
+        "src_chat": "KI-Chat Rückruf",
+        "lbl_interest": "Interesse",
+        "lbl_pick": "Auswahl",
+        "lbl_site": "Website",
+        "lbl_context": "Anlass"
+      },
+      "chat": {
+        "hello": "Guten Tag! Ich bin der KI-Assistent von AIONEX. Womit kann ich helfen?",
+        "qa": [
+          {
+            "q": "Was kostet eine Website?",
+            "a": "Eine Website gibt es ab 1.290 € als Festpreis, mit KI-Assistent ab 2.490 € plus 49 € im Monat. Den genauen Preis bekommen Sie schriftlich vor dem Start."
+          },
+          {
+            "q": "Wie schnell geht es los?",
+            "a": "Eine Website ist in der Regel in 1 bis 2 Wochen online. Den Zeitplan bekommen Sie nach dem Erstgespräch schriftlich."
+          },
+          {
+            "q": "Говорите по-русски?",
+            "a": "Да, конечно. Консультация и поддержка на русском, а сайт можно сделать на немецком и русском."
+          }
+        ],
+        "offer": "Soll ich ein kostenloses Erstgespräch für Sie anfragen?",
+        "yes": "Ja, Rückruf anfragen",
+        "more": "Noch eine Frage",
+        "where": "Gern. Wohin dürfen wir uns melden?",
+        "thanks": "Danke! Sie bekommen innerhalb von 24 Stunden eine persönliche Antwort von Yevhenii.",
+        "lead_fail": "Das hat gerade nicht geklappt. Bitte schreiben Sie direkt an info@aionex.studio oder rufen Sie an: +49 162 2674557.",
+        "fail": "Ich bin gerade nicht erreichbar. Bitte versuchen Sie es in ein paar Sekunden noch einmal, oder fragen Sie unten einen Rückruf an.",
+        "open": "Chat starten",
+        "close": "Schließen"
+      }
+    },
+    "svc": [
+      {
+        "name": "Website",
+        "sub": "Gefunden werden und überzeugen",
+        "desc": "Schnell, mobil und für Google gebaut, mit Google-Unternehmensprofil, Impressum, Datenschutz und Cookie-Banner.",
+        "price": "ab 1.290 €"
+      },
+      {
+        "name": "KI-Assistent",
+        "sub": "Anfragen annehmen, rund um die Uhr",
+        "desc": "Antwortet sofort auf der Website und per WhatsApp, in Deutsch, Englisch und Russisch, und nur mit dem, was Sie freigegeben haben.",
+        "price": "ab 2.490 €"
+      },
+      {
+        "name": "CRM",
+        "sub": "Jede Anfrage im Blick",
+        "desc": "Alle Anfragen an einem Ort, mit Verlauf, Notizen und Angeboten direkt am Kontakt.",
+        "price": "ab 4.900 €"
+      },
+      {
+        "name": "Automatisierung",
+        "sub": "Routine läuft von selbst",
+        "desc": "Verbunden mit Kalender, E-Mail und WhatsApp. Sie legen einmal fest, was passieren soll.",
+        "price": "ab 4.900 €"
+      }
+    ],
+    "opts": [
+      {
+        "key": "ki",
+        "label": "KI-Assistent",
+        "hint": "beantwortet Anfragen rund um die Uhr"
+      },
+      {
+        "key": "crm",
+        "label": "CRM",
+        "hint": "alle Anfragen an einem Ort"
+      },
+      {
+        "key": "auto",
+        "label": "Automatisierung",
+        "hint": "Erinnerungen und Angebote von selbst"
+      }
+    ],
+    "pkg": [
+      {
+        "name": "Website Start",
+        "price": "ab 1.290 €",
+        "sub": "einmalig",
+        "note": "Website mit SEO-Grundlagen, Kontaktformular und WhatsApp-Button. Später jederzeit erweiterbar."
+      },
+      {
+        "name": "Website + KI-Assistent",
+        "price": "ab 2.490 €",
+        "sub": "einmalig, plus 49 € im Monat",
+        "note": "Website und KI-Assistent in drei Sprachen. Hosting, Updates und Support sind inklusive."
+      },
+      {
+        "name": "Komplettsystem",
+        "price": "ab 4.900 €",
+        "sub": "einmalig, plus 149 € im Monat",
+        "note": "Alle vier Leistungen: Website, KI-Assistent, CRM und Automatisierung."
+      }
+    ],
+    "ind": [
+      {
+        "chip": "Handwerk",
+        "firm": "Bad & Heizung Brandt",
+        "who": "Kundin",
+        "whoThe": "Die Kundin",
+        "whoAcc": "die Kundin",
+        "other": "einen anderen Betrieb",
+        "phone": "Ihr Bürotelefon",
+        "place": "Ihr Büro",
+        "closed": "Das Büro ist seit 17 Uhr zu.",
+        "query": "badsanierung göttingen",
+        "path": "badsanierung",
+        "resTitle": "Badsanierung in Göttingen, zum Festpreis",
+        "resSnip": "Vom Aufmaß bis zur Übergabe aus einer Hand. Jetzt online anfragen.",
+        "heroTitle": "Badsanierung in Göttingen",
+        "heroSub": "Zum Festpreis, vom Aufmaß bis zur Übergabe.",
+        "proc": "Aufmaß, Festpreis-Angebot, Umbau, Übergabe",
+        "req": "Badsanierung, ca. 8 m², Göttingen-Weende",
+        "q1": "Guten Abend, was kostet eine Badsanierung?",
+        "a1": "Gern! Wie groß ist das Bad ungefähr, und in welchem Ort?",
+        "q2": "Ca. 8 m², Göttingen-Weende. Fotos schicke ich mit.",
+        "a2": "Danke! Ich gebe alles weiter. Sie bekommen morgen früh einen Rückruf.",
+        "crmNew": [
+          "Badsanierung, ca. 8 m²",
+          "Frau Keller, Weende, 21:47 Uhr, 3 Fotos"
+        ],
+        "crmDone": "Rückruf erledigt, Angebot in Arbeit",
+        "crm": [
+          [
+            "Rohrbruch",
+            "Herr Aydin, Bovenden, 06:58 Uhr"
+          ],
+          [
+            "Heizungswartung",
+            "Familie Roth, Rosdorf, gestern"
+          ],
+          [
+            "Fliesen Küche",
+            "Frau Lang, Göttingen, Montag"
+          ]
+        ],
+        "n1": [
+          "WhatsApp, Dienstag 21:48",
+          "„Danke für Ihre Anfrage. Wir melden uns morgen früh.“"
+        ],
+        "n2": [
+          "Rückruf offen: Badsanierung",
+          "Frau Keller wartet auf Ihren Anruf."
+        ],
+        "n3": [
+          "E-Mail, Freitag 10:00",
+          "Angebot automatisch nachgefasst",
+          "„Haben Sie noch Fragen zu unserem Angebot?“"
+        ],
+        "n3cap": "Bleibt Ihr Angebot unbeantwortet, fasst das System nach drei Tagen von selbst nach.",
+        "card": "Badsanierung",
+        "fields": [
+          "Anliegen",
+          "Größe",
+          "Ort",
+          "Fotos",
+          "Wunschtermin"
+        ],
+        "values": [
+          "Badsanierung",
+          "ca. 8 m²",
+          "Göttingen-Weende",
+          "3 Stück",
+          "Start im März"
+        ],
+        "k1": "Guten Abend, was kostet bei Ihnen eine Badsanierung?",
+        "b1": "Gern! Wie groß ist das Bad ungefähr, und in welchem Ort?",
+        "k2": "Ca. 8 m², in Göttingen-Weende.",
+        "b2": "Danke. Haben Sie Fotos, und wann soll es losgehen?",
+        "k3": "3 Fotos anbei. Am liebsten im März.",
+        "b3": "Perfekt, ich gebe alles weiter. Sie bekommen morgen früh einen Rückruf.",
+        "chan": "WhatsApp auf Ihrem Handy",
+        "sum": "Neue Anfrage: Badsanierung, ca. 8 m², Göttingen-Weende, 3 Fotos, Start im März. Rückruf erwünscht.",
+        "arrive": "Per WhatsApp gesendet. Die Kundin hat eine Bestätigung.",
+        "ready": "Bereit für das Angebot",
+        "contact": "Erreichbar Mo bis Fr, 8 bis 17 Uhr. Kein Preisrahmen, kein Chat."
+      },
+      {
+        "chip": "Praxis",
+        "firm": "Zahnarztpraxis am Wall",
+        "who": "Patientin",
+        "whoThe": "Die Patientin",
+        "whoAcc": "die Patientin",
+        "other": "eine andere Praxis",
+        "phone": "Ihr Praxistelefon",
+        "place": "Ihre Praxis",
+        "closed": "Die Praxis ist seit 18 Uhr geschlossen.",
+        "query": "zahnarzt göttingen neue patienten",
+        "path": "neue-patienten",
+        "resTitle": "Zahnarzt in Göttingen, neue Patienten willkommen",
+        "resSnip": "Termine online anfragen, auch abends und am Wochenende.",
+        "heroTitle": "Ihre Zahnarztpraxis in Göttingen",
+        "heroSub": "Neue Patientinnen und Patienten sind willkommen.",
+        "proc": "Anfrage, Rückruf, Termin, Behandlung",
+        "req": "Neue Patientin, Kontrolle, gesetzlich versichert",
+        "q1": "Guten Abend, nehmen Sie neue Patienten auf?",
+        "a1": "Ja, gern! Worum geht es, und wie sind Sie versichert?",
+        "q2": "Kontrolle und Zahnreinigung, gesetzlich. Am liebsten vormittags.",
+        "a2": "Danke! Die Praxis meldet sich morgen früh mit einem Terminvorschlag.",
+        "crmNew": [
+          "Neue Patientin, Kontrolle",
+          "Frau Demir, gesetzlich, vormittags, 21:47 Uhr"
+        ],
+        "crmDone": "Rückruf erledigt, Termin vergeben",
+        "crm": [
+          [
+            "Zahnschmerzen",
+            "Herr Vogel, heute 07:12 Uhr"
+          ],
+          [
+            "Zahnreinigung",
+            "Frau Busch, bittet um Rückruf"
+          ],
+          [
+            "Kostenplan Krone",
+            "Herr Ernst, gesendet am Montag"
+          ]
+        ],
+        "n1": [
+          "E-Mail, Dienstag 21:48",
+          "„Danke für Ihre Anfrage. Die Praxis meldet sich morgen früh.“"
+        ],
+        "n2": [
+          "Rückruf offen: neue Patientin",
+          "Frau Demir wartet auf einen Terminvorschlag."
+        ],
+        "n3": [
+          "SMS, Donnerstag 10:00",
+          "Terminerinnerung gesendet",
+          "„Ihr Termin ist morgen um 9:30 Uhr.“"
+        ],
+        "n3cap": "Am Tag vor dem Termin geht die Erinnerung von selbst raus. Weniger Ausfälle, kein Telefonieren.",
+        "card": "Neue Patientin",
+        "fields": [
+          "Anliegen",
+          "Behandlung",
+          "Versicherung",
+          "Wunschzeit",
+          "Rückruf"
+        ],
+        "values": [
+          "Neue Patientin",
+          "Kontrolle, Zahnreinigung",
+          "gesetzlich",
+          "vormittags",
+          "per Telefon"
+        ],
+        "k1": "Guten Abend, nehmen Sie neue Patienten auf?",
+        "b1": "Ja, gern! Worum geht es, und wie sind Sie versichert?",
+        "k2": "Kontrolle und Zahnreinigung. Ich bin gesetzlich versichert.",
+        "b2": "Danke. Wann passt es Ihnen, und wie erreichen wir Sie?",
+        "k3": "Vormittags. Bitte per Telefon zurückrufen.",
+        "b3": "Perfekt, ich gebe alles weiter. Die Praxis meldet sich morgen früh.",
+        "chan": "Nachricht im Praxis-Postfach",
+        "sum": "Neue Patientin: Kontrolle und Zahnreinigung, gesetzlich versichert, vormittags. Rückruf per Telefon.",
+        "arrive": "Im Praxis-Postfach. Die Patientin hat eine Bestätigung.",
+        "ready": "Bereit für den Terminvorschlag",
+        "contact": "Sprechzeiten Mo bis Fr. Keine Online-Anfrage, kein Chat."
+      },
+      {
+        "chip": "Kanzlei",
+        "firm": "Kanzlei Sommer & Partner",
+        "who": "Mandant",
+        "whoThe": "Der Mandant",
+        "whoAcc": "den Mandanten",
+        "other": "eine andere Kanzlei",
+        "phone": "Ihr Kanzleitelefon",
+        "place": "Ihre Kanzlei",
+        "closed": "Die Kanzlei ist seit 17 Uhr geschlossen.",
+        "query": "anwalt arbeitsrecht göttingen kündigung",
+        "path": "arbeitsrecht",
+        "resTitle": "Kündigung erhalten? Arbeitsrecht in Göttingen",
+        "resSnip": "Ersteinschätzung online anfragen, Rückruf am nächsten Werktag.",
+        "heroTitle": "Arbeitsrecht in Göttingen",
+        "heroSub": "Kündigung erhalten? Wir prüfen Ihre Möglichkeiten.",
+        "proc": "Anfrage, Rückruf, Erstgespräch, Mandat",
+        "req": "Kündigung erhalten, Rückruf morgen früh",
+        "q1": "Guten Abend, ich habe heute eine Kündigung bekommen. Können Sie helfen?",
+        "a1": "Das tut mir leid. Seit wann arbeiten Sie dort, und wann kam das Schreiben?",
+        "q2": "Seit 6 Jahren. Das Schreiben kam heute per Post.",
+        "a2": "Danke. Ich gebe alles an die Kanzlei weiter. Sie werden morgen früh zurückgerufen.",
+        "crmNew": [
+          "Kündigung, Arbeitsrecht",
+          "Herr Nowak, Schreiben von heute, 21:47 Uhr"
+        ],
+        "crmDone": "Rückruf erledigt, Erstgespräch vereinbart",
+        "crm": [
+          [
+            "Mietminderung",
+            "Frau Arslan, heute 07:40 Uhr"
+          ],
+          [
+            "Vertragsprüfung",
+            "Herr Jung, bittet um Rückruf"
+          ],
+          [
+            "Erbschaft",
+            "Frau Peters, Unterlagen angefordert"
+          ]
+        ],
+        "n1": [
+          "E-Mail, Dienstag 21:48",
+          "„Danke für Ihre Anfrage. Die Kanzlei ruft Sie morgen früh zurück.“"
+        ],
+        "n2": [
+          "Rückruf offen: Kündigung",
+          "Herr Nowak wartet auf Ihren Anruf."
+        ],
+        "n3": [
+          "E-Mail, Mittwoch 09:30",
+          "Unterlagen automatisch angefordert",
+          "„Bitte senden Sie uns das Kündigungsschreiben als Foto.“"
+        ],
+        "n3cap": "Nach dem Rückruf fordert das System die Unterlagen von selbst an.",
+        "card": "Kündigung erhalten",
+        "fields": [
+          "Anliegen",
+          "Rechtsgebiet",
+          "Beschäftigt seit",
+          "Schreiben",
+          "Rückruf"
+        ],
+        "values": [
+          "Kündigung erhalten",
+          "Arbeitsrecht",
+          "6 Jahren",
+          "heute per Post",
+          "morgen früh"
+        ],
+        "k1": "Guten Abend, ich habe heute eine Kündigung bekommen. Können Sie helfen?",
+        "b1": "Das tut mir leid. In welcher Branche arbeiten Sie, und seit wann?",
+        "k2": "In einem Logistikbetrieb, seit 6 Jahren.",
+        "b2": "Danke. Wann haben Sie das Schreiben erhalten, und wann sind Sie erreichbar?",
+        "k3": "Heute per Post. Morgen früh passt.",
+        "b3": "Ich gebe alles weiter. Die Kanzlei ruft Sie morgen früh zurück.",
+        "chan": "E-Mail an die Kanzlei",
+        "sum": "Neue Anfrage: Kündigung erhalten, Arbeitsrecht, seit 6 Jahren beschäftigt, Schreiben von heute. Rückruf morgen früh.",
+        "arrive": "Per E-Mail in der Kanzlei. Der Mandant hat eine Bestätigung.",
+        "ready": "Bereit für das Erstgespräch",
+        "contact": "Erreichbar Mo bis Do, 9 bis 17 Uhr. Keine Online-Anfrage."
+      },
+      {
+        "chip": "Russischsprachig",
+        "firm": "Kosmetikstudio Alina",
+        "who": "Kundin",
+        "whoThe": "Die Kundin",
+        "whoAcc": "die Kundin",
+        "other": "ein anderes Studio",
+        "phone": "Ihr Studiotelefon",
+        "place": "Ihr Studio",
+        "closed": "Das Studio ist seit 19 Uhr geschlossen.",
+        "query": "косметолог гёттинген",
+        "path": "ru",
+        "resTitle": "Kosmetikstudio in Göttingen, Beratung auf Russisch",
+        "resSnip": "Termine online anfragen. Говорим по-русски.",
+        "heroTitle": "Kosmetikstudio in Göttingen",
+        "heroSub": "Beratung auf Deutsch und Russisch.",
+        "proc": "Anfrage, Rückruf, Termin, Behandlung",
+        "req": "Gesichtsreinigung, Samstag, auf Russisch",
+        "q1": "Здравствуйте! Можно записаться на чистку лица?",
+        "a1": "Здравствуйте! Конечно. На какой день вам удобно, и были ли вы у нас раньше?",
+        "q2": "В субботу утром. Я у вас впервые.",
+        "a2": "Спасибо! Передаю заявку. Вам перезвонят завтра утром.",
+        "crmNew": [
+          "Gesichtsreinigung, neue Kundin",
+          "Frau Petrowa, Samstag, Russisch, 21:47 Uhr"
+        ],
+        "crmDone": "Rückruf erledigt, Termin vergeben",
+        "crm": [
+          [
+            "Maniküre",
+            "Frau Hahn, heute 08:05 Uhr"
+          ],
+          [
+            "Gutschein",
+            "Herr Lorenz, bittet um Rückruf"
+          ],
+          [
+            "Wimpern",
+            "Frau Sokolowa, Termin am Freitag"
+          ]
+        ],
+        "n1": [
+          "WhatsApp, Dienstag 21:48",
+          "„Спасибо за заявку! Мы перезвоним завтра утром.“"
+        ],
+        "n2": [
+          "Rückruf offen: Gesichtsreinigung",
+          "Frau Petrowa wartet auf Ihren Anruf."
+        ],
+        "n3": [
+          "WhatsApp, Freitag 10:00",
+          "Terminerinnerung gesendet",
+          "„Напоминаем: ваша запись в субботу в 10:00.“"
+        ],
+        "n3cap": "Am Tag vor dem Termin geht die Erinnerung von selbst raus, in der Sprache der Kundin.",
+        "card": "Gesichtsreinigung",
+        "fields": [
+          "Anliegen",
+          "Wunschtag",
+          "Kundin",
+          "Sprache",
+          "Rückruf"
+        ],
+        "values": [
+          "Gesichtsreinigung",
+          "Samstag, vormittags",
+          "neu",
+          "Russisch",
+          "morgen früh"
+        ],
+        "k1": "Здравствуйте! Можно записаться на чистку лица?",
+        "b1": "Здравствуйте! Конечно. На какой день вам удобно, и были ли вы у нас раньше?",
+        "k2": "В субботу утром. Я у вас впервые.",
+        "b2": "Спасибо. Как с вами лучше связаться?",
+        "k3": "По телефону, завтра утром. Лучше на русском.",
+        "b3": "Отлично, передаю заявку. Вам перезвонят завтра утром.",
+        "chan": "WhatsApp auf Ihrem Handy",
+        "sum": "Новая заявка: чистка лица, суббота утром, новая клиентка. Перезвонить завтра утром, на русском.",
+        "arrive": "Per WhatsApp gesendet. Die Kundin hat eine Bestätigung.",
+        "ready": "Bereit für den Terminvorschlag",
+        "contact": "Erreichbar Di bis Sa, 10 bis 19 Uhr. Keine Online-Anfrage."
+      }
+    ]
+  }
+}

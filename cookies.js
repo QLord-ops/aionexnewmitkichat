@@ -54,29 +54,98 @@ function saveCookieConsent(options) {
   applyCookieConsent(consent);
 }
 
+const COOKIE_TEXT = {
+  de: {
+    aria: 'Cookie-Hinweis',
+    title: 'Datenschutz-Einstellungen',
+    intro: 'Wir verwenden technisch notwendige Speicherungen sowie – mit Ihrer Zustimmung – Komfortfunktionen und den AIONEX Pixel zur Messung von Kampagnen.',
+    necessary: 'Nur notwendige',
+    settings: 'Einstellungen',
+    all: 'Alle akzeptieren',
+    close: 'Schließen',
+    kicker: 'Datenschutz',
+    heading: 'Cookie-Einstellungen',
+    lead: 'Sie entscheiden, welche optionalen Speicherungen erlaubt sind. Ihre Auswahl kann jederzeit im Footer geändert werden.',
+    optNecessary: 'Technisch notwendig',
+    optNecessaryHint: 'Speichert Ihre Einwilligungsentscheidung und ermöglicht grundlegende Funktionen.',
+    optPreferences: 'Komfort & Präferenzen',
+    optPreferencesHint: 'Speichert Theme-Auswahl, Chat-Sitzung und Chatverlauf lokal in Ihrem Browser.',
+    optMarketing: 'Marketing & AIONEX Pixel',
+    optMarketingHint: 'Erlaubt den Meta Pixel mit Dataset ID {id} zur Kampagnenmessung.',
+    detail: 'Der KI-Chat kann Nachrichten an den AIONEX-Server und an OpenAI übertragen. Der AIONEX Pixel wird nur nach Zustimmung geladen. Details finden Sie in der {link}.',
+    detailLink: 'Datenschutzerklärung',
+    save: 'Auswahl speichern',
+  },
+  en: {
+    aria: 'Cookie notice',
+    title: 'Privacy settings',
+    intro: 'We use technically necessary storage and, with your consent, comfort features and the AIONEX pixel to measure campaigns.',
+    necessary: 'Necessary only',
+    settings: 'Settings',
+    all: 'Accept all',
+    close: 'Close',
+    kicker: 'Privacy',
+    heading: 'Cookie settings',
+    lead: 'You decide which optional storage is allowed. You can change your choice at any time in the footer.',
+    optNecessary: 'Technically necessary',
+    optNecessaryHint: 'Stores your consent decision and enables basic functions.',
+    optPreferences: 'Comfort & preferences',
+    optPreferencesHint: 'Stores the colour scheme, chat session and chat history locally in your browser.',
+    optMarketing: 'Marketing & AIONEX pixel',
+    optMarketingHint: 'Allows the Meta pixel with dataset ID {id} for campaign measurement.',
+    detail: 'The AI chat can transfer messages to the AIONEX server and to OpenAI. The AIONEX pixel is only loaded after you consent. Details are in the {link}.',
+    detailLink: 'privacy policy (in German)',
+    save: 'Save selection',
+  },
+  ru: {
+    aria: 'Уведомление о cookies',
+    title: 'Настройки конфиденциальности',
+    intro: 'Мы используем технически необходимое хранение данных, а с вашего согласия также функции удобства и пиксель AIONEX для оценки рекламных кампаний.',
+    necessary: 'Только необходимые',
+    settings: 'Настройки',
+    all: 'Принять все',
+    close: 'Закрыть',
+    kicker: 'Конфиденциальность',
+    heading: 'Настройки cookies',
+    lead: 'Вы решаете, какое дополнительное хранение данных разрешено. Изменить выбор можно в любой момент внизу страницы.',
+    optNecessary: 'Технически необходимые',
+    optNecessaryHint: 'Сохраняют ваше решение о согласии и обеспечивают базовые функции.',
+    optPreferences: 'Удобство и предпочтения',
+    optPreferencesHint: 'Сохраняют выбранную тему, сессию чата и историю чата локально в вашем браузере.',
+    optMarketing: 'Маркетинг и пиксель AIONEX',
+    optMarketingHint: 'Разрешает Meta Pixel с Dataset ID {id} для оценки рекламных кампаний.',
+    detail: 'ИИ-чат может передавать сообщения на сервер AIONEX и в OpenAI. Пиксель AIONEX загружается только после вашего согласия. Подробности в {link}.',
+    detailLink: 'политике конфиденциальности (на немецком)',
+    save: 'Сохранить выбор',
+  },
+};
+
 function createCookieUi() {
+  const lang = (document.documentElement.lang || 'de').slice(0, 2).toLowerCase();
+  const t = COOKIE_TEXT[lang] || COOKIE_TEXT.de;
+  const detail = t.detail.replace('{link}', `<a href="datenschutz.html">${t.detailLink}</a>`);
   const wrapper = document.createElement('div');
   wrapper.innerHTML = `
-    <aside class="cookie-banner" aria-label="Cookie-Hinweis">
-      <div><strong>Datenschutz-Einstellungen</strong>
-      <p>Wir verwenden technisch notwendige Speicherungen sowie – mit Ihrer Zustimmung – Komfortfunktionen und den AIONEX Pixel zur Messung von Kampagnen.</p></div>
+    <aside class="cookie-banner" aria-label="${t.aria}">
+      <div><strong>${t.title}</strong>
+      <p>${t.intro}</p></div>
       <div class="cookie-actions">
-        <button type="button" data-cookie-action="necessary">Nur notwendige</button>
-        <button type="button" data-cookie-action="settings">Einstellungen</button>
-        <button type="button" class="cookie-primary" data-cookie-action="all">Alle akzeptieren</button>
+        <button type="button" data-cookie-action="necessary">${t.necessary}</button>
+        <button type="button" data-cookie-action="settings">${t.settings}</button>
+        <button type="button" class="cookie-primary" data-cookie-action="all">${t.all}</button>
       </div>
     </aside>
     <div class="cookie-modal" aria-hidden="true">
       <div class="cookie-backdrop" data-cookie-close></div>
       <section class="cookie-dialog" role="dialog" aria-modal="true" aria-labelledby="cookie-title">
-        <button type="button" class="cookie-close" data-cookie-close aria-label="Schließen">×</button>
-        <span>Datenschutz</span><h2 id="cookie-title">Cookie-Einstellungen</h2>
-        <p>Sie entscheiden, welche optionalen Speicherungen erlaubt sind. Ihre Auswahl kann jederzeit im Footer geändert werden.</p>
-        <label class="cookie-option"><span><b>Technisch notwendig</b><small>Speichert Ihre Einwilligungsentscheidung und ermöglicht grundlegende Funktionen.</small></span><input type="checkbox" checked disabled></label>
-        <label class="cookie-option"><span><b>Komfort & Präferenzen</b><small>Speichert Theme-Auswahl, Chat-Sitzung und Chatverlauf lokal in Ihrem Browser.</small></span><input class="cookie-preferences" type="checkbox"></label>
-        <label class="cookie-option"><span><b>Marketing & AIONEX Pixel</b><small>Erlaubt den Meta Pixel mit Dataset ID 1039100638649248 zur Kampagnenmessung.</small></span><input class="cookie-marketing" type="checkbox" checked></label>
-        <p class="cookie-detail">Der KI-Chat kann Nachrichten an den AIONEX-Server und an OpenAI übertragen. Der AIONEX Pixel wird nur nach Zustimmung geladen. Details finden Sie in der <a href="datenschutz.html">Datenschutzerklärung</a>.</p>
-        <button type="button" class="cookie-save cookie-primary">Auswahl speichern</button>
+        <button type="button" class="cookie-close" data-cookie-close aria-label="${t.close}">×</button>
+        <span>${t.kicker}</span><h2 id="cookie-title">${t.heading}</h2>
+        <p>${t.lead}</p>
+        <label class="cookie-option"><span><b>${t.optNecessary}</b><small>${t.optNecessaryHint}</small></span><input type="checkbox" checked disabled></label>
+        <label class="cookie-option"><span><b>${t.optPreferences.replace('&', '&amp;')}</b><small>${t.optPreferencesHint}</small></span><input class="cookie-preferences" type="checkbox"></label>
+        <label class="cookie-option"><span><b>${t.optMarketing.replace('&', '&amp;')}</b><small>${t.optMarketingHint.replace('{id}', AIONEX_PIXEL_ID)}</small></span><input class="cookie-marketing" type="checkbox" checked></label>
+        <p class="cookie-detail">${detail}</p>
+        <button type="button" class="cookie-save cookie-primary">${t.save}</button>
       </section>
     </div>`;
   document.body.appendChild(wrapper);
@@ -116,6 +185,7 @@ function createCookieUi() {
   banner.querySelector('[data-cookie-action="settings"]').addEventListener('click', openSettings);
   modal.querySelector('.cookie-save').addEventListener('click', () => finish({ preferences: preferences.checked, marketing: marketing.checked }));
   modal.querySelectorAll('[data-cookie-close]').forEach(item => item.addEventListener('click', closeSettings));
+  document.addEventListener('keydown', event => { if (event.key === 'Escape' && modal.classList.contains('open')) closeSettings(); });
 }
 
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', createCookieUi);
