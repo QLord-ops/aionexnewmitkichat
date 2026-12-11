@@ -1,34 +1,83 @@
 # AIONEX Website
 
-Готовый статический лендинг по предоставленным референсам.
-
-## Запуск
-
-Откройте `index.html` в браузере или запустите папку через любой локальный веб-сервер.
+Статический лендинг AIONEX на трёх языках (DE, EN, RU) и backend для формы заявки,
+ИИ-чата, WhatsApp и телефонного ассистента.
 
 ## Структура
 
-- `index.html` — разметка сайта
-- `styles.css` — дизайн и адаптив
-- `script.js` — мобильное меню, FAQ, анимации и сайт-демо ассистентов
-- `assets/consultant.png` — оригинальное hero-изображение с прозрачным фоном
-- `backend/server.py` — API для сайта, WhatsApp и реального AI-Telefonassistent
-- `start-chatbot.ps1` — запуск backend чат-бота
+- `src/page.html` — шаблон страницы (один на все языки)
+- `src/i18n/de.json`, `en.json`, `ru.json` — все тексты, цены, шаги демо и ответы чата
+- `scripts/build-site.py` — сборка: из шаблона и текстов получает `index.html` (DE),
+  `en.html`, `ru.html` и обновляет папку `ionos-deploy/`
+- `styles.css` — дизайн (светлая тема по умолчанию и тёмная с оранжевым акцентом)
+- `script.js` — тема, меню, демо на телефоне, конфигуратор пакетов, пример заявки,
+  формы и чат
+- `cookies.js`, `cookies.css` — баннер и настройки cookies (DE, EN, RU)
+- `impressum.html`, `datenschutz.html`, `cookies.html`, `legal.css` — юридические
+  страницы (только на немецком, правятся вручную)
+- `assets/` — логотип, иконки, шрифты Montserrat и Manrope (лицензия OFL)
+- `backend/server.py` — API сайта (`/api/lead`, `/api/chat`), WhatsApp и телефонный бот
+- `ionos-deploy/` — готовый набор файлов для статического хостинга
 
-## Запуск KI-Assistent
+## Как менять тексты и цены
 
-1. Скопируйте `backend/.env.example` в `backend/.env`.
-2. Добавьте в `.env` значение `OPENAI_API_KEY`.
-3. Запустите `start-chatbot.ps1`.
-4. Откройте сайт и нажмите круглую кнопку `AI` в правом нижнем углу.
+`index.html`, `en.html` и `ru.html` создаются сборкой, вручную их не правят.
 
-Для опубликованного сайта укажите адрес backend перед `script.js`:
+1. Измените текст в `src/i18n/<язык>.json` (структура в трёх файлах одинаковая)
+   или разметку в `src/page.html`.
+2. Запустите сборку (нужен только Python 3, без зависимостей):
 
-```html
-<script>window.AIONEX_CHAT_API = "https://bot.example.com";</script>
+   ```bash
+   python3 scripts/build-site.py
+   ```
+
+3. Сборка обновит страницы, ключи версий `?v=` у CSS/JS и папку `ionos-deploy/`.
+
+Сборку нужно запускать и после правок в `styles.css`, `script.js`, `cookies.css`,
+`cookies.js` или `legal.css`: статические файлы кэшируются на год (`.htaccess`),
+и браузер получит новую версию только при новом ключе `?v=`.
+
+Цены есть в трёх местах, менять их нужно вместе: тексты в `src/i18n/*.json`,
+а в `backend/server.py` — `SYSTEM_PROMPT`, `PUBLISHED_PRICES_EUR` и
+`website_price_reply` (чат на сайте называет только эти опубликованные цены,
+любую другую сумму сервер заменяет стандартным ответом).
+
+## Локальный запуск
+
+Только сайт (формы и чат обращаются к `http://127.0.0.1:8000`):
+
+```bash
+python3 -m http.server 5500
 ```
 
-Контактные данные, ссылки на Impressum/Datenschutz и реальные логотипы компаний сейчас используются как демонстрационные и требуют замены перед публикацией.
+Сайт вместе с backend: скопируйте `backend/.env.example` в `backend/.env`, добавьте
+`OPENAI_API_KEY` и запустите `start-chatbot.ps1` (Windows) или
+
+```bash
+cd backend && python3 -m uvicorn server:app --host 127.0.0.1 --port 8000
+```
+
+Сайт откроется на `http://127.0.0.1:8000`.
+
+## Backend сайта
+
+- `POST /api/lead` — заявка с формы, проверки сайта и чата. Обязателен телефон
+  или e-mail, остальные поля (`firstName`, `lastName`, `interest`, `website`,
+  `language`, `message`, `source`) необязательны. Письмо уходит на `LEAD_TO_EMAIL`
+  через Resend (`RESEND_API_KEY`) или SMTP.
+- `POST /api/chat` — ответы ИИ-ассистента (нужен `OPENAI_API_KEY`).
+- `GET /api/health` — проверка настроек.
+
+На опубликованном сайте по умолчанию используется
+`https://aionexnewmitkichat.onrender.com`. Другой адрес backend задаётся перед
+`script.js`:
+
+```html
+<script>window.AIONEX_CHAT_API = "https://api.example.com";</script>
+```
+
+Новый сайт и новый backend выкладываются вместе: старая версия backend требовала
+в заявке и телефон, и e-mail и отклонит заявки новой формы.
 
 ## Автоматизация WhatsApp
 
